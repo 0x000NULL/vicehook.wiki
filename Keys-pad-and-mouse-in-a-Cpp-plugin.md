@@ -64,13 +64,35 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
 |---|---|
 | `keyboardHandlerRegister(handler)` | Calls `handler` for each key press and release, on the script thread. Any thread, `DllMain` included. |
 | `keyboardHandlerUnregister(handler)` | Stops that. Call it when your DLL unloads. Any thread. |
+| `keyIsDown(vk)` | TRUE while that key is held. Takes a key code from 1 to 254, also a mouse button (`VK_LBUTTON`) or a pad button (`VK_GAMEPAD_A`). Any thread. Since 0.32.0. |
 | `keyToText(vk, out, cap)` | The text a key types with the Shift, Ctrl and Alt held right now, in the player's keyboard layout. For a text box of your own. 0 for a key that types nothing. Any thread. Since 0.10.0. Since 0.31.0 it uses the layout of the game's window, before that the one of the thread that calls it. |
 
 - The handler gets keys only while the game is in front, and none while ViceHook's console is open.
 - You get one call when a key goes down and one when it comes up. A held key doesn't repeat. `isUp` and `wasDown` are both TRUE for the release.
+- When the console opens, a key that's held gets its release. One that's still held when the console closes gets no new press. Since 0.32.0.
 - If your handler crashes, ViceHook stops calling it and names your plugin in `ViceHook.log`.
 - Pad buttons come to the same handler, as `VK_GAMEPAD_A` and the rest from `winuser.h`: A, B, X, Y, the shoulders, the triggers, the d-pad, the two stick buttons, Menu and View. Those also come while another program is in front, as long as the game is in plain view.
 - `GetAsyncKeyState` works too, but it also sees keys meant for another window. While a key is kept from the game, it says that key is up, also to your plugin.
+
+### Is a key held
+
+`keyIsDown` says if a key is held now, so you don't need a handler for that. Since 0.32.0. This shows a line while Shift and W are both held:
+
+```cpp
+if (keyIsDown(VK_SHIFT) && keyIsDown('W')) drawText("Sprinting", 0.02f, 0.95f, 0.025f, 0xFFFFFFFF, 0);
+```
+
+- It still reads a key or pad button that you keep from the game with `blockGameKey` or `holdGamePad`.
+- It's FALSE while another program is in front, while ViceHook's console is open, and while another plugin has the input with `inputOwnerPush` above yours. It works while ViceMenu is open. A pad button also counts while the game is in plain view behind another program.
+- It is as the last frame read it. When no frame ran for half a second, as in the pause menu, it's FALSE.
+- A key that's still held when the console closes reads TRUE again at once.
+
+A plugin that calls it like this doesn't load on an older ViceHook. To run on those too, ask for it by name:
+
+```cpp
+const auto isDown = reinterpret_cast<BOOL (*)(int)>(GetProcAddress(GetModuleHandleW(L"ViceHook.dll"), "keyIsDown"));
+if (isDown && isDown('W')) drawText("W is held", 0.02f, 0.95f, 0.025f, 0xFFFFFFFF, 0);
+```
 
 ## Pad
 
@@ -174,6 +196,7 @@ From `main.h`. Each name opens its own page.
 |---|---|---|
 | [`keyboardHandlerRegister`](https://vicehook.com/api/c/keyboardHandlerRegister.html) | 0.1.0 | `void keyboardHandlerRegister(KeyboardHandler handler)` |
 | [`keyboardHandlerUnregister`](https://vicehook.com/api/c/keyboardHandlerUnregister.html) | 0.1.0 | `void keyboardHandlerUnregister(KeyboardHandler handler)` |
+| [`keyIsDown`](https://vicehook.com/api/c/keyIsDown.html) | 0.32.0 | `BOOL keyIsDown(int vk)` |
 | [`blockGameInput`](https://vicehook.com/api/c/blockGameInput.html) | 0.2.0 | `void blockGameInput(uint32_t what)` |
 | [`blockGameKey`](https://vicehook.com/api/c/blockGameKey.html) | 0.9.0 | `void blockGameKey(int vk)` |
 | [`holdGamePad`](https://vicehook.com/api/c/holdGamePad.html) | 0.31.0 | `BOOL holdGamePad(HMODULE module, const char* owner, uint32_t mask)` |

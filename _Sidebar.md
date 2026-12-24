@@ -99,6 +99,7 @@
 - [JavaScript](JavaScript-and-TypeScript-scripts)
 - [Luau](VISE-s-Luau-scripts-on-ViceHook)
 - [Porting](Move-a-mod-to-ViceHook-from-another-loader)
+- [Bring a GTA V mod to GTA VI](Bring-a-GTA-V-mod-to-GTA-VI)
 - [From ScriptHook VI](Moving-from-ScriptHook-VI)
 - [From gta6-mod-sdk](Running-gta6-mod-sdk-mods-on-ViceHook)
 - [From gta6master](Moving-a-gta6master-Lua-script)

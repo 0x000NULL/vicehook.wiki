@@ -55,8 +55,10 @@ public class SpawnCar : Script
 | `Game.Player` | The player's `Ped` |
 | `Game.IsKeyDown(vk)`, `Game.IsKeyPressed(vk)` | A key held, or pressed this frame (a virtual-key code) |
 | `World.CreateVehicle(model, at, heading)` | A new vehicle, or null. It takes a few frames |
-| `new Model("banshee")` | A model by name, as the game keys it. `new Model(0x4892BE1F9E76DE37)` by key |
-| `entity.Position`, `Heading`, `Exists`, `GetOffsetPosition(offset)`, `IsInvincible` | Any entity |
+| `new Model("banshee")` | A model by name, as the game keys it. `new Model(0x4892BE1F9E76DE37)` by key. `Key` gives you that key |
+| `entity.Position`, `Heading`, `Exists`, `GetOffsetPosition(offset)`, `IsInvincible` | Any entity. `Exists` asks the game. `IsValid` only says the handle isn't empty |
+| `entity.A`, `entity.B` | The two halves of the 16 bytes the game knows an entity by. Both are 0 when it's empty. You only need them to compare or to log |
+| `vector.ToString()`, `model.ToString()` | Text for a log line: `X Y Z` with one decimal, and the model's key as `0x` and 16 hex digits |
 | `ped.CurrentVehicle` | The vehicle a ped is in or getting into, or null |
 | `Log.Write(text)`, `Notification.Show(text)` | A line in `ViceHook.log`, a message on screen |
 

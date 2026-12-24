@@ -82,6 +82,8 @@ When a native crashes on what you gave it, ViceHook catches that. The answer is 
 |---|---|
 | `holdGameSaves(ms)` | Keeps the game from saving for `ms` more milliseconds. 0 lets it save. Returns what is waiting: 1 and 2 are story saves, 4 is the autosave, 0xFFFFFFFF means it can't hold. Script only. Since 0.9.1. |
 | `dropHeldSaves(bits)` | Forgets the waiting saves in `bits`, so they aren't made later. Any thread. Since 0.9.1. |
+| `holdPauseSave(ms, why)` | Refuses the pause menu's Save for `ms` more milliseconds. 0 lets go. FALSE when the game's save function wasn't found. Script only. Since 0.32.0. |
+| `pauseSavesRefused()` | How many pause menu saves were refused since the game started. Script only. Since 0.32.0. |
 | `autosaveRunning()` | 1 while the autosave is waiting or being written, 0 when not, -1 when ViceHook can't tell. Any thread. Since 0.9.1. |
 
 ### Know when the game saves
@@ -100,7 +102,7 @@ eventSubscribe(g_module, "save_done", [](const char*, const char*, void*) { show
 Hold saves when a save made right now would be a bad one, for example while the player is another ped.
 
 - **How long:** for the milliseconds you give, counted from the call. Each call sets a new end time. So call it every frame with a short time, like 1000. If your script stops, the hold ends by itself.
-- **What is held:** the autosave and the story's own saves. A save from the pause menu is never held.
+- **What is held:** the autosave and the story's own saves. A save from the pause menu isn't. For that one, [refuse it](#refuse-a-save-from-the-pause-menu).
 - **What happens to a held save:** it isn't lost. ViceHook makes it at the end of the first tick after the hold ends. Two autosaves asked for during one hold become one. If the game refuses it, ViceHook tries again each tick and drops it after 10 seconds.
 
 ```cpp
@@ -116,6 +118,100 @@ if (waiting != 0xFFFFFFFFu && waiting & 4) showNotification("The autosave waited
 If the reason for a waiting save is gone, call `dropHeldSaves(waiting)` right after, and it isn't made.
 
 There's one hold for everyone and the last call wins. ViceMenu uses it while [Change model](ViceMenu-Player-options-god-mode-wanted-level-models-money) is on, so don't call it then.
+
+### Refuse a save from the pause menu
+
+A save made while your plugin has the game in a state that can't be loaded again is a broken save. Refuse the pause menu's Save for that time, and hold the game's own saves too. Since 0.32.0.
+
+```cpp
+const ULONGLONG raceEnd = GetTickCount64() + 30000;
+while (GetTickCount64() < raceEnd) {
+    holdGameSaves(1000);  // the autosave waits, and is made when the race ends
+    holdPauseSave(1000, "Not saved: end the race first");
+    WAIT(0);
+}
+```
+
+- A refused save is **not** made later. The game leaves its save screen, and your text shows as one line at the bottom left.
+- Keep the text under about 55 characters. ViceHook copies it, and null gives a plain line. The line stays 8 seconds, or until the hold ends or the plugins reload.
+- Call it every frame. The time runs only while scripts run. Both holds end by themselves about a second after the last call.
+- A save screen that was already open when the hold began isn't refused. Load still works.
+- ViceMenu uses this one too while Change model is on, so don't call it then.
+
+### Copies of the saves
+
+ViceHook copies the player's saves at startup, and can put a copy back at the next start. [Files and logs](Files-and-logs-what-each-file-is-for#copies-of-your-saves) has the player's side. A plugin can list the copies and ask for both.
+
+| Export | |
+|---|---|
+| `savesList(out, cap)` | The copies, one JSON object per line, the newest first. Since 0.32.0. |
+| `savesBackup()` | Makes a copy now. Since 0.32.0. |
+| `savesRestore(id)` | Checks a copy and queues it for the next start. `id` is from the list. Since 0.32.0. |
+| `savesCancel()` | Takes the queued one back. Since 0.32.0. |
+| `savesState()` | What goes on now, as a `VH_SAVES_` value. Since 0.32.0. |
+| `savesInfo(out, cap)` | The save folder, the queued id and what the last call did, each on its own line. Since 0.32.0. |
+
+```cpp
+char list[8192];
+savesList(list, sizeof(list));
+if (savesRestore("20261222-183005"))  // an id from the list; 0: savesInfo says why
+    while (savesState() == VH_SAVES_BUSY) WAIT(100);
+if (savesState() == VH_SAVES_PENDING) showNotification("The copy goes in when the game starts again");
+```
+
+| State | |
+|---|---|
+| `VH_SAVES_OFF` | The save folder isn't known |
+| `VH_SAVES_IDLE` | Nothing goes on |
+| `VH_SAVES_BUSY` | Copying, checking or cleaning up |
+| `VH_SAVES_PENDING` | A copy goes in at the next start |
+| `VH_SAVES_FINISHING` | A start put a copy in, or stopped halfway, and the old saves aren't kept as a copy yet. It's too late to cancel |
+| `VH_SAVES_ASKING` | A copy is queued, but the saves are more than a day newer than that, or the PC's clock was set back. The next start changes nothing. Ask the player, then call `savesRestore` with the same id, or `savesCancel` |
+
+- **Ask the player before you call `savesRestore`.** It replaces all their saves.
+- The saves of the running game don't change.
+- Each call reads the queue file and the dates of the saves, so don't call `savesState` in every frame.
+- ViceMenu's [Save backups](Turn-mods-on-and-off-in-ViceMenu-and-check-for-updates#save-backups) page uses these calls. The restore is tested in the game on larp only.
+
+## Is the player free
+
+| Export | |
+|---|---|
+| `gameState(&known)` | What stands between the player and the game, as bits. 0 when none of the states below is on. Any thread. Since 0.32.0. |
+
+```cpp
+phoneScreenOpen();  // once, when your plugin starts: the phone can be told from the first time it opens after that
+uint32_t known = 0;
+const uint32_t state = gameState(&known);
+if (state == 0) showNotification("The player is free");
+if ((state & ~(VH_STATE_PHONE | VH_STATE_MENU)) == 0) drawText("My HUD", 0.02f, 0.95f, 0.025f, 0xFFFFFFFF, 0);
+```
+
+Each state is a bit. The lowest bit that is set is the best one to show as the reason.
+
+| Bit | On while |
+|---|---|
+| `VH_STATE_LOADING` | a loading screen is up |
+| `VH_STATE_FADED_OUT` | the picture is black |
+| `VH_STATE_FADING` | the picture fades in or out |
+| `VH_STATE_MAP` | the map is open |
+| `VH_STATE_PAUSE_MENU` | the pause menu is open |
+| `VH_STATE_PAUSED` | the game is paused by anything |
+| `VH_STATE_SWITCHING` | the game switches between its characters |
+| `VH_STATE_CUTSCENE` | a cutscene plays |
+| `VH_STATE_DEAD` | the player is dead or dying |
+| `VH_STATE_SHOP_MENU` | the menu of a shop's rack is open |
+| `VH_STATE_PHONE` | the phone is open. Call `phoneScreenOpen()` once first |
+| `VH_STATE_MENU` | a mod's menu holds the input with `inputOwnerPush`. ViceMenu does while it is open |
+| `VH_STATE_NOT_READY` | nothing says yet that the player is in the world |
+
+- `known` gets the bits that can be told now. A bit that is missing from it means "can't tell". Pass null if you don't need it.
+- With the pause menu up no script runs. A thread of your own gets `VH_STATE_PAUSED` and `VH_STATE_NOT_READY` there once the last frame is 250 ms old. It can't tell the map or the pause menu then.
+- The map, pause menu, paused, switching, cutscene and shop menu bits come from reading the game's code. No test run has seen them on yet.
+- It can't say that a mission took the controls away, or that the player stands in a shop with no menu open.
+- The first call starts the reading, once a frame.
+
+Lua has [`vh.game_state()`](Timers-waiting-and-events-in-a-Lua-mod) with a field for each state.
 
 ## Watch the game's own calls
 
@@ -227,8 +323,17 @@ From `main.h`. Each name opens its own page.
 | [`holdGameSaves`](https://vicehook.com/api/c/holdGameSaves.html) | 0.9.1 | `uint32_t holdGameSaves(DWORD ms)` |
 | [`dropHeldSaves`](https://vicehook.com/api/c/dropHeldSaves.html) | 0.9.1 | `void dropHeldSaves(uint32_t bits)` |
 | [`autosaveRunning`](https://vicehook.com/api/c/autosaveRunning.html) | 0.9.1 | `int autosaveRunning()` |
+| [`holdPauseSave`](https://vicehook.com/api/c/holdPauseSave.html) | 0.32.0 | `BOOL holdPauseSave(DWORD ms, const char* why)` |
+| [`pauseSavesRefused`](https://vicehook.com/api/c/pauseSavesRefused.html) | 0.32.0 | `int pauseSavesRefused()` |
 | [`nativeWatch`](https://vicehook.com/api/c/nativeWatch.html) | 0.10.0 | `BOOL nativeWatch(uint64_t id, NativeWatcher watcher)` |
 | [`scriptList`](https://vicehook.com/api/c/scriptList.html) | 0.19.0 | `int scriptList(uint32_t* ids, uint32_t* hashes, int cap)` |
 | [`scriptStatics`](https://vicehook.com/api/c/scriptStatics.html) | 0.19.0 | `void* scriptStatics(uint32_t threadId, uint32_t module)` |
 | [`scriptFunctionCall`](https://vicehook.com/api/c/scriptFunctionCall.html) | 0.19.0 | `BOOL scriptFunctionCall(uint32_t program, uint32_t offset, const uint64_t* args, int argc, uint64_t* ret, int retc)` |
 | [`scriptNativeAs`](https://vicehook.com/api/c/scriptNativeAs.html) | 0.19.0 | `BOOL scriptNativeAs(uint32_t threadId, uint64_t native, const uint64_t* args, int argc, uint64_t* ret, int retc)` |
+| [`gameState`](https://vicehook.com/api/c/gameState.html) | 0.32.0 | `uint32_t gameState(uint32_t* known)` |
+| [`savesState`](https://vicehook.com/api/c/savesState.html) | 0.32.0 | `int savesState()` |
+| [`savesInfo`](https://vicehook.com/api/c/savesInfo.html) | 0.32.0 | `int savesInfo(char* out, int cap)` |
+| [`savesList`](https://vicehook.com/api/c/savesList.html) | 0.32.0 | `int savesList(char* out, int cap)` |
+| [`savesBackup`](https://vicehook.com/api/c/savesBackup.html) | 0.32.0 | `int savesBackup()` |
+| [`savesRestore`](https://vicehook.com/api/c/savesRestore.html) | 0.32.0 | `int savesRestore(const char* id)` |
+| [`savesCancel`](https://vicehook.com/api/c/savesCancel.html) | 0.32.0 | `int savesCancel()` |

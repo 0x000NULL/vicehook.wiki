@@ -1,6 +1,7 @@
 How to put a mod in one zip that ViceHook's installer can put in and take out. The zip can hold a plugin, a Lua mod and
 changed game data, or any one of them. `install.bat -Mod <zip>` installs it into every mods folder, and
-`install.bat -RemoveMod <id>` takes it out again. Players can also drop the zip on `install.bat` (since 0.30.0).
+`install.bat -RemoveMod <id>` takes it out again. It doesn't take out a plain Lua mod, a zip with only `scripts/<id>/`
+in it. Delete its folder, `scripts\<id>`, for that. Players can also drop the zip on `install.bat` (since 0.30.0).
 
 ## The zip
 
@@ -62,7 +63,8 @@ powershell -ExecutionPolicy Bypass -File tools\vicemod.ps1 -Manifest vicemod.jso
 3. `scripts/<id>/`: as for a Lua mod. Files the mod saved there stay.
 4. `data/`: `vicerpf mod install <game folder> <data> --mods <mods folder>`, with `vicerpf_mods.dll` put in the mods
    folder when it isn't there. It needs:
-   - vicerpf: `-Vicerpf <vicerpf.exe>`, else on PATH, else beside install.bat. With none, it offers to download
+   - vicerpf: `-Vicerpf <vicerpf.exe>`, else on PATH, else the newer of the one beside install.bat and the one
+     your last install or update put in `%LOCALAPPDATA%\ViceHook\vicerpf`. With none, it offers to download
      the vicerpf release the installer is pinned to from GitHub and checks the zip's SHA-256 before using it (`-GetVicerpf` downloads without asking).
    - the game folder: `-GameDir <folder>`, asked once and remembered in `%LOCALAPPDATA%\ViceHook\installer.json`.
    - 40 GB free on the mods folder's drive (`-MinFreeGB`), since a rebuild of a big archive can write tens of GB.
@@ -75,7 +77,8 @@ powershell -ExecutionPolicy Bypass -File tools\vicemod.ps1 -Manifest vicemod.jso
 
 An update takes out what the last version had and the new one doesn't: plugins, loose files, and data through
 `vicerpf mod uninstall`. The mod's `scripts\<id>` folder goes to `ViceHook-backup` beside the mods folder, with what the
-mod saved in it. A file you changed since stays, and a plugin you turned off stays off.
+mod saved in it. A file you changed since stays, and a plugin you turned off stays off. A plugin or file another package has too
+stays, with `-RemoveMod` as well, until the last package that has it goes.
 
 ### Loose files
 

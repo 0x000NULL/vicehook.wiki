@@ -9,10 +9,11 @@ Since 0.12.0. Open **Mods** from the main page.
 |---|---|
 | Install from a zip | Opens [the list of zips](#install-from-a-zip) you can install. |
 | Check for newer versions | Asks GitHub about every Lua mod that names its GitHub repo. |
+| Save backups | Opens [the copies of your saves](#save-backups). Since 0.32.0. |
 | Lua mods | A heading. Your Lua mods are under it. |
 | A Lua mod, like "Speedo 1.0.0: 0.04 ms" | Opens [that mod's page](#a-lua-mods-page). It ends in its time per frame, "off" or "error". |
 | Plugins (.asi) | A heading. Your plugins are under it. |
-| A plugin, like "MyMod.asi: 0.02 ms" | Opens [that plugin's page](#a-plugins-page). It ends in its time per frame, "on", "off", "not loaded" or "switched off by ViceHook". |
+| A plugin, like "MyMod.asi: 0.02 ms" | Opens [that plugin's page](#a-plugins-page). It ends in its time per frame, "on", "off", "not loaded" or "switched off by ViceHook". Since 0.32.0 also "set aside" and "off for this start". |
 | Data mods (they change with the game closed) | A heading. It's only there if you have a mod that changes the game's files. |
 | "... : install.bat -RemoveMod ..." | One line per data mod. Close the game and run that command to remove it. |
 
@@ -29,7 +30,7 @@ Since 0.12.0. Open **Mods** from the main page.
 | Check for a newer version | One request to GitHub. The row is there if the mod's `manifest.ini` has `repo = owner/name`. |
 | Remove (to the Recycle Bin) | Moves the mod's folder to the Recycle Bin, so you can get it back. |
 
-Time is built into ViceMenu. You can switch it off, but not remove it.
+Time is built into ViceMenu. You can switch it off, but not remove it. Its page says "Built into ViceMenu: it can be switched off, not removed". Once it has saved something, it says "Built into ViceMenu: scripts\time holds what it saved".
 
 ### A plugin's page
 
@@ -39,9 +40,52 @@ Time is built into ViceMenu. You can switch it off, but not remove it.
 | Time per frame | The average, and the most it took. |
 | ViceHook switched it off after its code faulted three times | The plugin kept crashing, so ViceHook stopped it. |
 | Not loaded: Windows error | Windows couldn't load the file. `ViceHook.log` has more. |
+| Set aside | The plugin crashed the game or kept faulting, so ViceHook leaves it out. **On** loads it again. See [set aside after a crash](How-ViceHook-loads-asi-plugins#set-aside-after-a-crash). Since 0.32.0. |
+| Off for this start | [Safe mode](Add-mods#safe-mode) or the [search for a bad mod](Add-mods#find-the-mod-behind-a-problem) left it out. Since 0.32.0. |
 | Remove (to the Recycle Bin) | Moves the `.asi` to the Recycle Bin. |
 
-Switching or removing a plugin loads all plugins again, ViceMenu too, so the menu closes for a moment. ViceMenu's own page has no switch. To stop it, close the game and remove `ViceMenu.asi`.
+Switching or removing a plugin loads all plugins again, ViceMenu too, so the menu closes for a moment. ViceMenu's own page has no switch, only "ViceMenu itself: remove ViceMenu.asi to stop it". Close the game before you do that.
+
+## Save backups
+
+Since 0.32.0. This page shows the [copies ViceHook makes of your saves](Files-and-logs-what-each-file-is-for#copies-of-your-saves), the newest first, and says when the last one was made.
+
+| Row | What it does |
+|---|---|
+| Back up now | Makes a copy now, if anything is new since the last one. |
+| A copy | Puts that copy back. The menu asks first, and it opens on **No, keep my saves**. |
+| Cancel the restore | Drops it, until the start that puts it in. |
+| Put the chosen backup back | It's there when your saves are newer than your choice, so the page asks again. |
+
+After a yes, the copy goes in at the next start. Your saves from before that are kept as a copy too, marked `before a restore`. A notice then says once if it worked, or why not.
+
+Lines you may see on this page:
+
+| Line | What it means |
+|---|---|
+| Last backup: ..., 1 save | When the newest copy was made, and how many saves are in it. |
+| Reading the backups..., Working on the backups... | Wait a moment. |
+| No backups yet | There's no copy. **Back up now** makes the first one. |
+| A new backup is made | It's done. |
+| Nothing is new since the last backup | Your saves haven't changed, so there's no new copy. |
+| No backup made: ViceHook.log says why | It didn't work. The reason is in [the log](Files-and-logs-what-each-file-is-for). |
+| Choose one to put it back: | A heading. Your copies are under it. |
+| Backups | The same heading, when you can't choose one right now. |
+| Chosen backup: ... | The copy that waits to be put back. |
+| Restart the game to finish | A copy is waiting for the next start. |
+| Not put back yet: your saves are newer than your choice, or the PC's clock was set back | It asks again before it goes over newer saves. |
+| The next start finishes the restore. It is too late to cancel it. | Restart the game. |
+| The record of the restore can't be read | Pick **Cancel the restore** to delete it. |
+| The restore is cancelled, Your saves are back in place | The restore is dropped, or it's done. |
+| Off: ViceHook doesn't know the save folder | ViceHook can't tell where your launcher keeps the saves, so it makes no copies. |
+| Any other line | ViceHook's own words about the last restore, the same as in [the log](Files-and-logs-what-each-file-is-for). |
+
+- While a copy is queued, you can't choose another one. Cancel the restore first.
+- If the page tells you to close the game without saving, do that. Your saves are set aside then. The next start puts them back first, finishes the restore and keeps them as a copy.
+- A restore that still waits is told once. ViceMenu keeps that in `ViceMenu.ini`, as `told` under `[saves]`.
+- The row isn't there when your `ViceHook.dll` is too old for it.
+
+[Put a copy back](Files-and-logs-what-each-file-is-for#put-a-copy-back) says when a restore waits.
 
 ## Install from a zip
 
@@ -66,7 +110,7 @@ A plugin it replaces is copied to `ViceHook-backup` first. That folder is next t
 install.bat -RemoveMod <id>
 ```
 
-A package that changes the game's files can't be installed here, because the game has them open. Close the game and use `install.bat -Mod`. Since 0.31.0, that goes for an update too, if the version you have put in game data or loose files. See [adding mods](Add-mods).
+A package that changes the game's files can't be installed here, because the game has them open. The page says so too: "A package with game data: install.bat -Mod". Close the game and use `install.bat -Mod`. Since 0.31.0, that goes for an update too, if the version you have put in game data or loose files. See [adding mods](Add-mods).
 
 Since 0.31.0, an update takes out the plugins the new version doesn't have, unless you changed them. A Lua part it doesn't have goes to `ViceHook-backup`.
 
@@ -85,17 +129,19 @@ Since 0.9.0. **Lua mods** on the main page is the short way to your mods' own pa
 | Reload Lua mods | Loads every Lua mod again. Use it after you add or change one. |
 | Time per frame | Shows how long each running mod takes. Since 0.12.0. |
 
-If you have none, it says where to put one: `scripts\<name>\main.lua` beside `ViceMenu.asi`. To write one, see [your first Lua mod](Your-first-Lua-mod).
+If you have none, it says where to put one: `No Lua mods: each goes in scripts\<name>\main.lua beside ViceMenu.asi`. To write one, see [your first Lua mod](Your-first-Lua-mod).
 
 ## Plugins
 
-Since 0.12.0. **Plugins** on the main page lists the pages your `.asi` plugins added to the menu. If no plugin added one, it says so. A page goes away when its plugin does, and comes back when the plugin loads again.
+Since 0.12.0. **Plugins** on the main page lists the pages your `.asi` plugins added to the menu. If no plugin added one, it says so: `No plugin has added a page (menuPageAdd in docs/PLUGINS.md)`. A page goes away when its plugin does, and comes back when the plugin loads again. A page that says "(empty)" is there, but its mod put nothing on it.
+
+If it says "This ViceHook has no menu pages for plugins (0.12.0 and newer)", your `ViceHook.dll` is older than your ViceMenu. [Update both](Install-ViceHook).
 
 What's on those pages is up to each plugin. To add one from your own plugin, see [menu pages in C++](Add-menu-pages-from-a-Cpp-plugin).
 
 ## Update check
 
-The update check is off until you say yes. The first time you open the menu it asks "Check for new versions at start?". Pick Yes or No. If you press Back, it asks again the next time you start the game.
+The update check is off until you say yes. The first time you open the menu it asks "Check for new versions at start?". Under it are the lines "Yes: at each start, ViceHook asks GitHub" and "for the latest release; nothing else is sent". Pick Yes or No. If you press Back, it asks again the next time you start the game.
 
 You can change it later with **Misc > Check for a new version at start**. The answer is `check` under `[updates]` in [ViceHook.ini](ViceHook-ini-every-setting). Other menus on ViceHook share it.
 
@@ -111,6 +157,7 @@ With it on, ViceHook asks GitHub once per game start for the newest ViceHook rel
 | "... is out (this is ...)" | A newer one is out. Its file, SHA-256 and web address are under it. |
 | "...: no answer from GitHub" | GitHub didn't answer. Try again later. |
 | Check now | Asks again. Once a minute at most. |
+| This ViceHook has no update check | Your `ViceHook.dll` is older than your ViceMenu. [Update both](Install-ViceHook). |
 
 To compare the SHA-256 with your file, see [check your download](Check-your-download-and-what-to-do-about-antivirus-warnings).
 

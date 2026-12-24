@@ -160,6 +160,8 @@ vh.page("Weather now"):action("What is the weather?", function()
 end)
 ```
 
+For a ray or a point on the screen you need no buffer. Since 0.32.0, use [`vh.raycast` and `vh.world_to_screen`](Spawn-cars-people-and-objects-from-a-Lua-mod#find-what-is-between-two-points).
+
 Make the buffer as big as the native needs, and bigger when you aren't sure. A native that writes past its end overwrites other memory and can crash the game.
 
 The [stand-in game](Test-a-Lua-mod-without-the-game) for tests takes a buffer only in a call by id, so the first mod on this page uses `vh.native_id`. In the game a call by name takes one too.
@@ -192,11 +194,11 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.native`](https://vicehook.com/api/lua/vh.native.html) | `name: vh.NativeName\|integer` | `any` |
-| [`vh.buffer`](https://vicehook.com/api/lua/vh.buffer.html) |  | `vh.Buffer` |
-| [`vh.joaat`](https://vicehook.com/api/lua/vh.joaat.html) | `exact: boolean?` | `integer` |
-| [`vh.model_hash`](https://vicehook.com/api/lua/vh.model_hash.html) |  | `integer` |
-| [`vh.mem_read`](https://vicehook.com/api/lua/vh.mem_read.html) |  | `string?` |
+| [`vh.native`](https://vicehook.com/api/lua/vh.native.html) | `name: vh.NativeName\|integer`, `...` | `any` |
+| [`vh.buffer`](https://vicehook.com/api/lua/vh.buffer.html) | `size` | `vh.Buffer` |
+| [`vh.joaat`](https://vicehook.com/api/lua/vh.joaat.html) | `text`, `exact: boolean` or nil | `integer` |
+| [`vh.model_hash`](https://vicehook.com/api/lua/vh.model_hash.html) | `name` | `integer` |
+| [`vh.mem_read`](https://vicehook.com/api/lua/vh.mem_read.html) | `address`, `size` | `string` or nil |
 | [`vh.game_base`](https://vicehook.com/api/lua/vh.game_base.html) |  | `integer` |
-| [`vh.native_id`](https://vicehook.com/api/lua/vh.native_id.html) |  |  |
-| [`vh.mem_string`](https://vicehook.com/api/lua/vh.mem_string.html) |  |  |
+| [`vh.native_id`](https://vicehook.com/api/lua/vh.native_id.html) | `name` |  |
+| [`vh.mem_string`](https://vicehook.com/api/lua/vh.mem_string.html) | `address` |  |

@@ -111,15 +111,15 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.ui.window`](https://vicehook.com/api/lua/vh.ui.window.html) | `fn: fun()` | `boolean` |
-| [`vh.ui.focus`](https://vicehook.com/api/lua/vh.ui.focus.html) | `title: string?` |  |
-| [`vh.ui.label`](https://vicehook.com/api/lua/vh.ui.label.html) |  |  |
-| [`vh.ui.button`](https://vicehook.com/api/lua/vh.ui.button.html) |  | `boolean` |
-| [`vh.ui.checkbox`](https://vicehook.com/api/lua/vh.ui.checkbox.html) |  | `boolean` |
-| [`vh.ui.slider`](https://vicehook.com/api/lua/vh.ui.slider.html) |  | `number` |
-| [`vh.ui.text_input`](https://vicehook.com/api/lua/vh.ui.text_input.html) |  | `string` |
-| [`vh.ui.list`](https://vicehook.com/api/lua/vh.ui.list.html) | `options: string[]` | `integer` |
+| [`vh.ui.window`](https://vicehook.com/api/lua/vh.ui.window.html) | `title`, `x`, `y`, `width`, `fn: fun()` | `boolean` |
+| [`vh.ui.focus`](https://vicehook.com/api/lua/vh.ui.focus.html) | `title: string` or nil |  |
+| [`vh.ui.label`](https://vicehook.com/api/lua/vh.ui.label.html) | `text`, `color` |  |
+| [`vh.ui.button`](https://vicehook.com/api/lua/vh.ui.button.html) | `text` | `boolean` |
+| [`vh.ui.checkbox`](https://vicehook.com/api/lua/vh.ui.checkbox.html) | `text`, `on` | `boolean` |
+| [`vh.ui.slider`](https://vicehook.com/api/lua/vh.ui.slider.html) | `text`, `value`, `min`, `max`, `step` | `number` |
+| [`vh.ui.text_input`](https://vicehook.com/api/lua/vh.ui.text_input.html) | `text`, `value` | `string` |
+| [`vh.ui.list`](https://vicehook.com/api/lua/vh.ui.list.html) | `text`, `options: string[]`, `index` | `integer` |
 | [`vh.ui.separator`](https://vicehook.com/api/lua/vh.ui.separator.html) |  |  |
 | [`vh.ui.same_line`](https://vicehook.com/api/lua/vh.ui.same_line.html) |  |  |
-| [`vh.ui.push_color`](https://vicehook.com/api/lua/vh.ui.push_color.html) |  |  |
-| [`vh.ui.pop_color`](https://vicehook.com/api/lua/vh.ui.pop_color.html) |  |  |
+| [`vh.ui.push_color`](https://vicehook.com/api/lua/vh.ui.push_color.html) | `name`, `rgba` |  |
+| [`vh.ui.pop_color`](https://vicehook.com/api/lua/vh.ui.pop_color.html) | `count` |  |

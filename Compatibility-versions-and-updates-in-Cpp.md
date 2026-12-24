@@ -97,7 +97,9 @@ All of these take any thread too.
 | `getLayerName(out, cap)` | What runs the game, like `larp`, and the files it uses. Since 0.9.0. |
 | `getPatterns(out, cap)` | How many of the engine functions ViceHook looks for it found, and the names of the missing ones. Since 0.9.0. |
 | `getNativeCount()` | How many natives ViceHook found in this game. Since 0.9.0. |
-| `setPerfLog(on)` | TRUE writes timings to the log every 10 seconds: ViceHook's and the plugins' share of a frame, and the overlay. Since 0.9.1. |
+| `setPerfLog(on)` | TRUE writes timings to the log every 10 seconds: ViceHook's and the plugins' share of a frame, and the overlay. Since 0.9.1. Since 0.32.0 the line also counts ViceHook's own `VirtualQuery` calls. |
+
+To see what a feature costs, call `setPerfLog(TRUE)`, use the feature for 20 seconds, call `setPerfLog(FALSE)` and read the `perf: game thread` lines.
 
 The support zip has the versions, the list of mods, the logs, the last crash report and the settings files. The player's Windows folder shows as `%USERPROFILE%` in them. Nothing is sent. The player attaches the file to the [bug report](Report-a-bug-or-ask-for-help).
 
@@ -108,9 +110,11 @@ The support zip has the versions, the list of mods, the logs, the last crash rep
 | `getPluginCount()` | How many `.asi` files ViceHook tried at the last load, loaded or not. Since 0.9.0. |
 | `getPluginInfo(index, name, cap, error)` | The file name of one, and why it didn't load. Returns the name's length, or -1 past the end. Since 0.9.0. |
 | `getPluginTime(index, most)` | How many ms of a frame it takes, averaged over about a second. `most` is the worst frame of the last 2 seconds and can be null. -1 when it isn't loaded. Since 0.12.0. |
-| `getPluginNeeds(index, out, cap)` | What its manifest asks for that isn't there. 0 when nothing is missing. Since 0.21.0. |
+| `getPluginNeeds(index, out, cap)` | What its manifest asks for that isn't there. Since 0.32.0 it gives the reason for every plugin that isn't loaded. 0 when nothing is missing. Since 0.21.0. |
+| `turnPluginOn(file)` | Turns a plugin that was [set aside](How-ViceHook-loads-asi-plugins#set-aside-after-a-crash) back on, by its file name. The next plugin load tries it. 1; 2 when it's on for this run only, because `ViceHook-setaside.txt` can't be written; 0 when it wasn't set aside. Any thread. Since 0.32.0. |
+| `getModAside(id, why, cap)` | If ViceHook leaves a mod out, by its file (`Foo.asi`) or a Lua mod's folder (`scripts\foo`). 1 is set aside, 2 off for this start only, 0 it may run. The reason goes into `why`. Any thread. Since 0.32.0. |
 
-`error` is 0 for a plugin that loaded. It's `VH_PLUGIN_SWITCHED_OFF` after [three crashes](How-ViceHook-loads-asi-plugins#when-a-plugin-crashes), `VH_PLUGIN_NEEDS` when its manifest asks for something that is missing, and a Windows error number otherwise.
+`error` is 0 for a plugin that loaded. It's `VH_PLUGIN_SWITCHED_OFF` after [three crashes](How-ViceHook-loads-asi-plugins#when-a-plugin-crashes), `VH_PLUGIN_NEEDS` when its manifest asks for something that is missing or it needs a game restart, and a Windows error number otherwise. Since 0.32.0 there are two more: `VH_PLUGIN_SET_ASIDE` for a plugin that is set aside after a crash, and `VH_PLUGIN_HELD` for one that [safe mode](Add-mods#safe-mode) or the [search for a bad mod](Add-mods#find-the-mod-behind-a-problem) leaves out of this start.
 
 ```cpp
 for (int i = 0; i < getPluginCount(); i++) {
@@ -211,7 +215,7 @@ These answer `VISE_ERR_NOT_SUPPORTED`: `register_ui`, the pause menu entries and
 
 Since 0.29.2, a VISE plugin that asks Windows for a key itself, with `GetAsyncKeyState`, also sees a key from the console's `key` line and from a pad combo under `[padkeys]` in [ViceHook.ini](ViceHook-ini-every-setting).
 
-ViceHook runs at most 16 VISE plugins at once. One more isn't started, and the log says there's no room. On a reload, ViceHook calls the plugin's `vise_plugin_shutdown` and then takes away everything it registered.
+ViceHook runs at most 16 VISE plugins at once. One more isn't started, and the log says there's no room. On a reload, ViceHook calls the plugin's `vise_plugin_shutdown` and then takes away everything it registered. Since 0.32.0 that function can call natives. It can't wait: no frame passes in it, so a loop that waits for the game to change never ends. It doesn't run when the game exits.
 
 A callback that crashes is dropped, and it counts toward the three crashes that switch a plugin off.
 
@@ -237,7 +241,7 @@ These aren't there. They answer `SHVI_E_UNSUPPORTED`, or null for a pointer:
 - Contexts and tasks
 - The subtitle and the help box
 
-On a reload, ViceHook calls the plugin's `shvi_plugin_unload`.
+On a reload, ViceHook calls the plugin's `shvi_plugin_unload`. Since 0.32.0 that function can call natives. It can't wait: no frame passes in it, so a loop that waits for the game to change never ends. It doesn't run when the game exits.
 
 A plugin that exports both `vise_plugin_init` and `shvi_plugin_load` starts once, as a VISE plugin.
 
@@ -273,6 +277,8 @@ From `main.h`. Each name opens its own page.
 | [`getPluginCount`](https://vicehook.com/api/c/getPluginCount.html) | 0.9.0 | `int getPluginCount()` |
 | [`getPluginTime`](https://vicehook.com/api/c/getPluginTime.html) | 0.12.0 | `float getPluginTime(int index, float* most)` |
 | [`getPluginNeeds`](https://vicehook.com/api/c/getPluginNeeds.html) | 0.21.0 | `int getPluginNeeds(int index, char* out, int cap)` |
+| [`turnPluginOn`](https://vicehook.com/api/c/turnPluginOn.html) | 0.32.0 | `int turnPluginOn(const char* file)` |
+| [`getModAside`](https://vicehook.com/api/c/getModAside.html) | 0.32.0 | `int getModAside(const char* id, char* why, int cap)` |
 | [`getPluginInfo`](https://vicehook.com/api/c/getPluginInfo.html) | 0.9.0 | `int getPluginInfo(int index, char* name, int cap, uint32_t* error)` |
 | [`getHookBuild`](https://vicehook.com/api/c/getHookBuild.html) | 0.9.1 | `int getHookBuild(char* out, int cap)` |
 | [`supportBundle`](https://vicehook.com/api/c/supportBundle.html) | 0.21.0 | `BOOL supportBundle(char* outPath, int cap)` |

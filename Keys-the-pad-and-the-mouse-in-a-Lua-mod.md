@@ -31,12 +31,13 @@ end)
 |---|---|
 | `vh.hotkey(key, fn)` | Since 0.9.0. Runs `fn()` when `key` goes down while the menu is closed. nil in place of `fn` takes the key off again. |
 | `vh.on_frame(fn)` | Since 0.9.0. Runs `fn()` every frame, also while the menu is open. |
-| `vh.key_down(key) -> bool` | Since 0.12.0. The key is held now. It sees every key, also while the menu is open. |
+| `vh.key_down(key) -> bool` | Since 0.12.0. The key is held now. It sees every key, also while the menu is open. Since 0.32.0, it's false once ViceHook's console opens, and a key still held when the console closes stays false until it's pressed again. In older versions a key let go in the console stays true until its next press. |
 | `vh.key_pressed(key) -> bool` | Since 0.12.0. The key went down since the frame before. True in one frame for each press. |
-| `vh.on_key(fn)` | Since 0.12.0. Runs `fn(key, down)` for each key that goes down or up, with the key's name. Keys the menu is using are left out: while it is open, or while the player types. Pad buttons come too, as `0xC3` and so on. Past 256 changes in one frame, the rest are dropped. |
+| `vh.on_key(fn)` | Since 0.12.0. Runs `fn(key, down)` for each key that goes down or up, with the key's name. Shift, Ctrl, Alt and the mouse buttons come by their numbers, such as `0x10` for Shift. Keys the menu is using are left out: while it is open, or while the player types. Pad buttons come too, as `0xC3` and so on. Past 256 changes in one frame, the rest are dropped. |
 | `vh.pad() -> table or nil` | Since 0.12.0. The pad's buttons and sticks now. nil without a pad. |
 | `vh.mouse() -> table or nil` | Since 0.12.0. The cursor and its buttons now. nil while the game's window isn't in front. |
 | `vh.block_input(what)` | Since 0.12.0. Keeps input from the game for this frame. |
+| `vh.block_pad(name, ...) -> true, or nil and why` | Since 0.32.0. Keeps single parts of the pad from the game for this frame. The rest still reaches it. |
 | `vh.input_claim(keys, label) -> id or nil, conflicts` | Since 0.20.0. Says that the mod uses these keys, and tells you what else does. |
 | `vh.input_release(id) -> bool` | Since 0.20.0. Takes back one of the mod's own claims. |
 | `vh.input_claims() -> text` | Since 0.20.0. Every key that is claimed or known to be in use, one a line. |
@@ -61,6 +62,8 @@ The names are the ones in `ViceMenu.ini`. Capitals don't matter. An unknown name
 | Number pad | `NUMPAD0` to `NUMPAD9`, `MULTIPLY`, `ADD`, `SUBTRACT`, `DIVIDE`, `DECIMAL` |
 | Arrows | `UP`, `DOWN`, `LEFT`, `RIGHT` |
 | Others | `ENTER` or `RETURN`, `ESCAPE`, `SPACE`, `TAB`, `BACK` (Backspace), `INSERT`, `DELETE`, `HOME`, `END`, `PAGEUP` or `PRIOR`, `PAGEDOWN` or `NEXT` |
+| Shift, Ctrl, Alt | `SHIFT`, `CTRL`, `ALT`. Since 0.32.0 |
+| Mouse buttons | `LBUTTON`, `RBUTTON`, `MBUTTON`. Since 0.32.0 |
 | Any other | its Windows virtual-key code: `0x10` is Shift, `0x11` Ctrl, `0x12` Alt |
 
 ### Keys that are free
@@ -150,6 +153,25 @@ vh.on_frame(function()
 end)
 ```
 
+### Keep one button or stick from the game
+
+`vh.block_input("pad")` takes the d-pad, A and B together. Since 0.32.0, `vh.block_pad` takes only the parts you name. This keeps the right stick and LB while you hold LB, for a wheel of your own:
+
+```lua
+vh.on_frame(function()
+  local pad = vh.pad()
+  if pad and pad.lb and vh.block_pad then vh.block_pad("rs", "lb", "rstick") end
+end)
+```
+
+The names are the button and trigger names in `vh.pad()`, plus `"lstick"` and `"rstick"` for the sticks. An unknown name is an error. So is `"start"`, so the pause menu always opens.
+
+- Call it every frame you need it. When you stop, a stick reaches the game again at once. A button or trigger that is still down reaches it with its next press.
+- `vh.pad()` still sees what you keep from the game.
+- While a call in any Lua mod waits for the game, as `vh.spawn_vehicle` does for a few frames, no mod's `vh.on_frame` runs. The game then gets what the mods kept from it until the call is done.
+- `pad HOLDS` in [the console](The-console-and-its-commands) lists which mod keeps what. `pad FREE` gives the game the whole pad. After that `vh.block_pad` still gives true but keeps nothing. `pad_holds=0` under `[input]` in [ViceHook.ini](ViceHook-ini-every-setting) does the same.
+- A pad the game reads itself, not through xinput1_4.dll or SDL, isn't held.
+
 ## Say which keys you use
 
 `vh.input_claim` puts your keys on the list in Keys in use and tells you who else has them. It takes 1 to 3 virtual-key codes that are held together, as numbers: `{0x12, 0x50}` is Alt+P, and `{0x76}` is F7. A fourth key is left out, and nothing tells you.
@@ -201,17 +223,18 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.hotkey`](https://vicehook.com/api/lua/vh.hotkey.html) | `key: string`, `fn?: fun()` |  |
+| [`vh.hotkey`](https://vicehook.com/api/lua/vh.hotkey.html) | `key: string`, `fn: fun()` or nil |  |
 | [`vh.on_frame`](https://vicehook.com/api/lua/vh.on_frame.html) | `fn: fun()` |  |
-| [`vh.key_down`](https://vicehook.com/api/lua/vh.key_down.html) |  | `boolean` |
-| [`vh.key_pressed`](https://vicehook.com/api/lua/vh.key_pressed.html) |  | `boolean` |
+| [`vh.key_down`](https://vicehook.com/api/lua/vh.key_down.html) | `key` | `boolean` |
+| [`vh.key_pressed`](https://vicehook.com/api/lua/vh.key_pressed.html) | `key` | `boolean` |
 | [`vh.on_key`](https://vicehook.com/api/lua/vh.on_key.html) | `fn: fun(key: string, down: boolean)` |  |
-| [`vh.pad`](https://vicehook.com/api/lua/vh.pad.html) |  | `{a: boolean, b: boolean, x: boolean, y: boolean, lb: boolean, rb: boolean, up: boolean, down: boolean, left: boolean, right: boolean, start: boolean, back: boolean, ls: boolean, rs: boolean, lx: number, ly: number, rx: number, ry: number, lt: number, rt: number, buttons: integer, kind?: "xbox"\|"playstation"\|"other"}?` |
-| [`vh.mouse`](https://vicehook.com/api/lua/vh.mouse.html) |  | `{x: number, y: number, inside: boolean, left: boolean, right: boolean, middle: boolean}?` |
+| [`vh.pad`](https://vicehook.com/api/lua/vh.pad.html) |  | `{a: boolean, b: boolean, x: boolean, y: boolean, lb: boolean, rb: boolean, up: boolean, down: boolean, left: boolean, right: boolean, start: boolean, back: boolean, ls: boolean, rs: boolean, lx: number, ly: number, rx: number, ry: number, lt: number, rt: number, buttons: integer, kind?: "xbox"\|"playstation"\|"other"}` or nil |
+| [`vh.mouse`](https://vicehook.com/api/lua/vh.mouse.html) |  | `{x: number, y: number, inside: boolean, left: boolean, right: boolean, middle: boolean}` or nil |
 | [`vh.block_input`](https://vicehook.com/api/lua/vh.block_input.html) | `what: "keyboard"\|"pad"\|string` |  |
-| [`vh.input_owner`](https://vicehook.com/api/lua/vh.input_owner.html) | `name: string`, `block?: string` | `integer?` |
-| [`vh.input_owner_close`](https://vicehook.com/api/lua/vh.input_owner_close.html) |  | `boolean` |
-| [`vh.input_is_top`](https://vicehook.com/api/lua/vh.input_is_top.html) |  | `boolean` |
-| [`vh.input_claim`](https://vicehook.com/api/lua/vh.input_claim.html) | `keys: integer[]`, `label: string?` | `integer?`, `string` |
+| [`vh.block_pad`](https://vicehook.com/api/lua/vh.block_pad.html) | `...: string` | `boolean` or nil, `string` or nil |
+| [`vh.input_owner`](https://vicehook.com/api/lua/vh.input_owner.html) | `name: string`, `block: string` or nil | `integer` or nil, `string` or nil |
+| [`vh.input_owner_close`](https://vicehook.com/api/lua/vh.input_owner_close.html) | `owner` | `boolean` |
+| [`vh.input_is_top`](https://vicehook.com/api/lua/vh.input_is_top.html) | `owner` | `boolean` |
+| [`vh.input_claim`](https://vicehook.com/api/lua/vh.input_claim.html) | `keys: integer[]`, `label: string` or nil | `integer` or nil, `string` |
 | [`vh.input_release`](https://vicehook.com/api/lua/vh.input_release.html) | `id: integer` | `boolean` |
 | [`vh.input_claims`](https://vicehook.com/api/lua/vh.input_claims.html) |  | `string` |

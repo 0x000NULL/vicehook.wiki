@@ -89,12 +89,52 @@ build()
 
 To keep values only until the game closes, use [`vh.keep`](Modules-other-mods-and-editing-while-the-game-runs#keep-values-over-a-reload). It writes no file.
 
+## A settings file the player can edit
+
+Since 0.32.0. `vh.config` reads and changes `config.ini` in your mod's folder. It's a text file, so the player can edit it. Use it for what a player sets, and `vh.store` for what the mod itself keeps.
+
+```ini
+; config.ini
+[car]
+speed = 60   ; km/h
+siren = on
+```
+
+This reads both, and F13 changes the speed in the file:
+
+```lua
+local speed = vh.config.get("car", "speed", 50)
+local siren = vh.config.get("car", "siren", false)
+
+vh.hotkey("F13", function()
+  speed = speed + 10
+  local ok, why = vh.config.set("car", "speed", speed)
+  if not ok then vh.log("not saved: " .. why) end
+  vh.log_file("speed is now", speed, "siren", siren)
+end)
+```
+
+| Function | What it does |
+|---|---|
+| `vh.config.get(section, key, default) -> value` | Since 0.32.0. The key's value. The type of `default` says how it's read: a number, a boolean (`1` or `0`, `true` or `false`, `on` or `off`) or text. You get `default` when the file or the key isn't there, or the text doesn't fit. With no default you get the text, or nil. |
+| `vh.config.set(section, key, value) -> true, or nil and why` | Since 0.32.0. Changes only that key. Comments, order and the other lines stay. `value` is a string, a number or a boolean, which is written as `1` or `0`. nil takes the key out. |
+
+- The file is UTF-8 text, up to 4 MB. The section `""` is the part before the first `[section]`.
+- Capitals don't matter in section and key names. When a key is there twice, the last one counts.
+- A `;` after a space starts a comment. A `#` does that only at the start of a line.
+- `set` counts at once and is written to the disk within about half a second. A key set just before the game closes can be lost.
+- An edit the player makes while the game runs is read about a second later. If your mod sets a key at that moment, it goes into the edited text. An edit saved in the very instant ViceHook replaces the file is lost.
+- `vh.write_file("config.ini", ...)` counts as such an edit too.
+- `set` gives nil and the reason for a name or a value an .ini can't hold, such as a line break.
+- **A newer version of your mod keeps the player's `config.ini`**, also when its zip has one. So a key you add later isn't in the file they already have. Give it a default in your code.
+
 ## Files
 
 | Function | What it does |
 |---|---|
 | `vh.read_file(name) -> text or nil` | Since 0.9.0. The whole file as text. nil when it isn't there or is over 4 MB. |
 | `vh.write_file(name, text)` | Since 0.9.0. Writes the file. What was in it before is gone. An error when it can't be written. |
+| `vh.log_file(...) -> true, or nil and why` | Since 0.32.0. Writes a line with the date and time to `mod.log` in the mod's folder. It doesn't wait for the disk. The values are joined as `vh.log` joins them. |
 
 ```lua
 local text = vh.read_file("notes.txt") or ""
@@ -116,7 +156,9 @@ A mod reads and writes only in its own folder. The name is a plain file name:
 
 Any other name is an error. So is a file over 4 MB when you write it.
 
-The text goes to a temporary file first, which then takes the old one's place. If the game crashes in between, you still have the old file. An update of your mod replaces the files that came with it and keeps the ones it wrote.
+The text goes to a temporary file first, which then takes the old one's place. If the game crashes in between, you still have the old file. An update of your mod replaces the files that are in its zip and keeps the rest. It also keeps `store.json`, and since 0.32.0 a `config.ini` at the top of the mod's folder.
+
+When `mod.log` gets over 1 MB, it becomes `mod.old.log` and a new one starts. The support zip leaves both out, so ask the player to send yours separately.
 
 ## JSON
 
@@ -148,13 +190,16 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.read_file`](https://vicehook.com/api/lua/vh.read_file.html) | `name: string` | `string?` |
+| [`vh.log_file`](https://vicehook.com/api/lua/vh.log_file.html) | `...` | `true` or nil, `string` or nil |
+| [`vh.read_file`](https://vicehook.com/api/lua/vh.read_file.html) | `name: string` | `string` or nil |
 | [`vh.write_file`](https://vicehook.com/api/lua/vh.write_file.html) | `name: string`, `text: string` |  |
-| [`vh.settings`](https://vicehook.com/api/lua/vh.settings.html) | `list: {key: string, label: string, default: any, options: any[]?, min: number?, max: number?, step: number?}[]`, `on_change: fun(key: string, value: any)?` | `table<string, any>` |
-| [`vh.json.encode`](https://vicehook.com/api/lua/vh.json.encode.html) |  | `string` |
-| [`vh.json.decode`](https://vicehook.com/api/lua/vh.json.decode.html) |  | `any, string?` |
-| [`vh.store.get`](https://vicehook.com/api/lua/vh.store.get.html) |  | `any` |
-| [`vh.store.set`](https://vicehook.com/api/lua/vh.store.set.html) |  |  |
-| [`vh.store.delete`](https://vicehook.com/api/lua/vh.store.delete.html) |  |  |
+| [`vh.settings`](https://vicehook.com/api/lua/vh.settings.html) | `list: {key: string, label: string, default: any, options: any[]?, min: number?, max: number?, step: number?}[]`, `on_change: fun(key: string, value: any)` or nil | `table<string, any>` |
+| [`vh.json.encode`](https://vicehook.com/api/lua/vh.json.encode.html) | `value` | `string` |
+| [`vh.json.decode`](https://vicehook.com/api/lua/vh.json.decode.html) | `text` | `any`, `string` or nil |
+| [`vh.store.get`](https://vicehook.com/api/lua/vh.store.get.html) | `key`, `default` | `any` |
+| [`vh.store.set`](https://vicehook.com/api/lua/vh.store.set.html) | `key`, `value` |  |
+| [`vh.store.delete`](https://vicehook.com/api/lua/vh.store.delete.html) | `key` |  |
+| [`vh.config.get`](https://vicehook.com/api/lua/vh.config.get.html) | `section: string` or nil, `key: string`, `default: T` or nil | `T` |
+| [`vh.config.set`](https://vicehook.com/api/lua/vh.config.set.html) | `section: string` or nil, `key: string`, `value: string\|number\|boolean` or nil | `true` or nil, `string` or nil |
 | [`vh.store.keys`](https://vicehook.com/api/lua/vh.store.keys.html) |  |  |
 | [`vh.store.clear`](https://vicehook.com/api/lua/vh.store.clear.html) |  |  |

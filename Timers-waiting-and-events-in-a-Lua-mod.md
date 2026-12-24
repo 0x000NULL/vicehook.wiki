@@ -108,6 +108,30 @@ These come from the game, ViceHook and ViceMenu:
 - The mission events make ViceHook look for missions, which takes some time from the game. It only looks while a mod listens to one of them or to `"*"`.
 - There is no event for a new person or a new vehicle in the world.
 
+## Is the player free?
+
+Since 0.32.0. `vh.game_state()` says whether the player can move and play now. Ask it before you open a window or start something:
+
+```lua
+vh.page("Race"):action("Start", function()
+  local state, why = vh.game_state()
+  if not state then return vh.notify("Can't tell: " .. why) end
+  if not state.free then return vh.notify("Not now: " .. tostring(state.reason)) end
+  vh.notify("Go!")
+end)
+```
+
+| Function | What it does |
+|---|---|
+| `vh.game_state() -> state, or nil and why` | Since 0.32.0. `state.free` is true when none of the states below is on. `state.reason` is the name of the first one that is. Each state is a field too, true or false. |
+
+The states are `loading`, `faded_out`, `fading`, `map`, `pause_menu`, `paused`, `switching`, `cutscene`, `dead`, `shop_menu`, `phone`, `menu` and `not_ready`. `menu` is a mod's menu that holds the input, such as ViceMenu.
+
+- A state that can't be told has no field. `phone` has none until the phone has been opened once after the first `vh.phone.is_open()`.
+- `switching`, `cutscene` and `shop_menu` come from reading the game's code. We haven't checked them in a test run yet.
+- No Lua runs while the pause menu is up.
+- It can't tell that a mission took the controls away, or that the player stands in a shop with no menu open.
+
 ## Know when the game saves
 
 `save_started` comes when the game starts to write its autosave and `save_done` when it's written. Both are there since 0.12.0.
@@ -129,7 +153,7 @@ vh.page("Saves"):action("Is it saving now?", function()
 end)
 ```
 
-A save you make from the pause menu sends no event, and `vh.autosave_running` doesn't see it. `vh.hold_saves` doesn't stop it. ViceMenu holds the saves itself while its Change model is in use, but not the pause menu's. So [don't save there](Spawn-cars-people-and-objects-from-a-Lua-mod#change-the-players-model) until the player is their own character again.
+A save you make from the pause menu sends no event, and `vh.autosave_running` doesn't see it. `vh.hold_saves` doesn't stop it. ViceMenu holds the saves itself while its Change model is in use. Since 0.32.0, it refuses the pause menu's Save for that time too. Older versions don't, so [don't save there](Spawn-cars-people-and-objects-from-a-Lua-mod#change-the-players-model) until the player is their own character again.
 
 To clean up when your own mod closes, use [`vh.on_unload`](Modules-other-mods-and-editing-while-the-game-runs#clean-up-when-the-mod-closes), not an event.
 
@@ -144,14 +168,15 @@ From the type stubs an editor reads. Each name opens its own page.
 | Function | Takes | Gives back |
 |---|---|---|
 | [`vh.ticks`](https://vicehook.com/api/lua/vh.ticks.html) |  | `integer` |
-| [`vh.after`](https://vicehook.com/api/lua/vh.after.html) |  | `integer` |
-| [`vh.every`](https://vicehook.com/api/lua/vh.every.html) |  | `integer` |
-| [`vh.cancel`](https://vicehook.com/api/lua/vh.cancel.html) |  | `boolean` |
-| [`vh.wait`](https://vicehook.com/api/lua/vh.wait.html) | `ms?: integer` |  |
+| [`vh.after`](https://vicehook.com/api/lua/vh.after.html) | `ms`, `fn` | `integer` |
+| [`vh.every`](https://vicehook.com/api/lua/vh.every.html) | `ms`, `fn` | `integer` |
+| [`vh.cancel`](https://vicehook.com/api/lua/vh.cancel.html) | `id` | `boolean` |
+| [`vh.wait`](https://vicehook.com/api/lua/vh.wait.html) | `ms: integer` or nil |  |
 | [`vh.game_time`](https://vicehook.com/api/lua/vh.game_time.html) |  | `integer` |
-| [`vh.on`](https://vicehook.com/api/lua/vh.on.html) | `fn: fun(name: string, value: any)` | `integer` |
-| [`vh.off`](https://vicehook.com/api/lua/vh.off.html) |  | `boolean` |
-| [`vh.emit`](https://vicehook.com/api/lua/vh.emit.html) |  | `boolean` |
-| [`vh.hold_saves`](https://vicehook.com/api/lua/vh.hold_saves.html) |  | `integer?` |
-| [`vh.autosave_running`](https://vicehook.com/api/lua/vh.autosave_running.html) |  | `boolean?` |
+| [`vh.game_state`](https://vicehook.com/api/lua/vh.game_state.html) |  | `vh.GameState` or nil, `string` or nil |
+| [`vh.on`](https://vicehook.com/api/lua/vh.on.html) | `name`, `fn: fun(name: string, value: any)` | `integer` |
+| [`vh.off`](https://vicehook.com/api/lua/vh.off.html) | `id` | `boolean` |
+| [`vh.emit`](https://vicehook.com/api/lua/vh.emit.html) | `name`, `value` | `boolean` |
+| [`vh.hold_saves`](https://vicehook.com/api/lua/vh.hold_saves.html) | `ms` | `integer` or nil |
+| [`vh.autosave_running`](https://vicehook.com/api/lua/vh.autosave_running.html) |  | `boolean` or nil |
 | [`vh.cancel_all`](https://vicehook.com/api/lua/vh.cancel_all.html) |  |  |

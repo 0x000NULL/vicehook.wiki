@@ -73,7 +73,7 @@ Every text of the game has a label. You can change what a label says, while it i
 
 | Function | What it does |
 |---|---|
-| `vh.text_label(label, text) -> bool` | Since 0.16.0. Changes the text of a label, up to 511 bytes. `label` is its name or its hash. |
+| `vh.text_label(label, text) -> bool` | Since 0.16.0. Changes the text of a label, up to 511 bytes. `label` is its name or its hash. false when it wasn't set. All mods and plugins together have room for 896 labels since 0.32.0, and about 256 before. Since 0.32.0, `[text] labels=0` in [ViceHook.ini](ViceHook-ini-every-setting) turns them all off. |
 | `vh.text_label_clear(label)` | Since 0.16.0. Gives the game's text back. Since 0.31.0, only for a text your mod set. |
 | `vh.text_label_get(label) -> text or nil` | Since 0.16.0. What the game would show now, yours or its own. nil when there is no such label. |
 
@@ -142,7 +142,7 @@ end)
 
 ### The tile
 
-- There is room for 14 tiles from all mods together, since 0.29.2. It was 6 before. One more gives false.
+- There is room for 14 tiles from all mods together, since 0.29.2. It was 6 before. One more gives false. Since 0.32.0, every one does with `[phone] tiles=0` in [ViceHook.ini](ViceHook-ini-every-setting).
 - Tiles go when the mod reloads or is turned off.
 - To give the tile your own icon, add a picture to the game's UI with vicerpf, or [swap a stock one](#swap-the-phones-icons-and-wallpaper).
 
@@ -373,53 +373,53 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.phone.show`](https://vicehook.com/api/lua/vh.phone.show.html) | `layer: integer` | `boolean?, string?` |
+| [`vh.phone.show`](https://vicehook.com/api/lua/vh.phone.show.html) | `layer: integer` | `boolean` or nil, `string` or nil |
 | [`vh.phone.hide`](https://vicehook.com/api/lua/vh.phone.hide.html) |  | `boolean` |
 | [`vh.phone.is_open`](https://vicehook.com/api/lua/vh.phone.is_open.html) |  | `boolean` |
 | [`vh.phone.screen`](https://vicehook.com/api/lua/vh.phone.screen.html) |  | `{w: integer, h: integer}` |
-| [`vh.phone.home_apps`](https://vicehook.com/api/lua/vh.phone.home_apps.html) |  | `integer[]?, string?` |
-| [`vh.phone.home_status`](https://vicehook.com/api/lua/vh.phone.home_status.html) |  | `{id: integer, badge: boolean}[]?, string?` |
-| [`vh.phone.threads`](https://vicehook.com/api/lua/vh.phone.threads.html) |  | `{thread: integer, messages: integer, newest: integer, unread: integer?}[]?, string?` |
-| [`vh.phone.messages`](https://vicehook.com/api/lua/vh.phone.messages.html) | `thread: integer` | `integer[]?, string?` |
-| [`vh.phone.message_state`](https://vicehook.com/api/lua/vh.phone.message_state.html) | `key: integer` | `{read: boolean, reply: "none"\|"waiting"\|"replied", choice: integer?, flags: integer}?, string?` |
-| [`vh.phone.contacts`](https://vicehook.com/api/lua/vh.phone.contacts.html) |  | `{contact: integer, sims: integer[], sim_count: integer}[]?, string?` |
-| [`vh.phone.sims`](https://vicehook.com/api/lua/vh.phone.sims.html) |  | `{sim: integer, lead: integer?, newest: integer}[]?, string?` |
-| [`vh.phone.sim_threads`](https://vicehook.com/api/lua/vh.phone.sim_threads.html) | `sim: integer` | `integer[]?, string?` |
-| [`vh.phone.reminders`](https://vicehook.com/api/lua/vh.phone.reminders.html) |  | `{source: integer, title: string?, action: string?, kind: "text"\|"social"\|"news"\|nil, title_key: integer, action_key: integer?}[]?, string?` |
-| [`vh.phone.wallpaper_set`](https://vicehook.com/api/lua/vh.phone.wallpaper_set.html) | `dictionary: string`, `texture: string` | `boolean?, string?` |
+| [`vh.phone.home_apps`](https://vicehook.com/api/lua/vh.phone.home_apps.html) |  | `integer[]` or nil, `string` or nil |
+| [`vh.phone.home_status`](https://vicehook.com/api/lua/vh.phone.home_status.html) |  | `{id: integer, badge: boolean}[]` or nil, `string` or nil |
+| [`vh.phone.threads`](https://vicehook.com/api/lua/vh.phone.threads.html) |  | `{thread: integer, messages: integer, newest: integer, unread: integer?}[]` or nil, `string` or nil |
+| [`vh.phone.messages`](https://vicehook.com/api/lua/vh.phone.messages.html) | `thread: integer` | `integer[]` or nil, `string` or nil |
+| [`vh.phone.message_state`](https://vicehook.com/api/lua/vh.phone.message_state.html) | `key: integer` | `{read: boolean, reply: "none"\|"waiting"\|"replied", choice: integer?, flags: integer}` or nil, `string` or nil |
+| [`vh.phone.contacts`](https://vicehook.com/api/lua/vh.phone.contacts.html) |  | `{contact: integer, sims: integer[], sim_count: integer}[]` or nil, `string` or nil |
+| [`vh.phone.sims`](https://vicehook.com/api/lua/vh.phone.sims.html) |  | `{sim: integer, lead: integer?, newest: integer}[]` or nil, `string` or nil |
+| [`vh.phone.sim_threads`](https://vicehook.com/api/lua/vh.phone.sim_threads.html) | `sim: integer` | `integer[]` or nil, `string` or nil |
+| [`vh.phone.reminders`](https://vicehook.com/api/lua/vh.phone.reminders.html) |  | `{source: integer, title: string?, action: string?, kind: "text"\|"social"\|"news"\|nil, title_key: integer, action_key: integer?}[]` or nil, `string` or nil |
+| [`vh.phone.wallpaper_set`](https://vicehook.com/api/lua/vh.phone.wallpaper_set.html) | `dictionary: string`, `texture: string` | `boolean` or nil, `string` or nil |
 | [`vh.phone.wallpaper_restore`](https://vicehook.com/api/lua/vh.phone.wallpaper_restore.html) |  | `boolean` |
-| [`vh.phone.state`](https://vicehook.com/api/lua/vh.phone.state.html) |  | `{open: boolean, focused_app: integer?, focused_slot: integer?, focused_kind: string, generation: integer}?, string?` |
-| [`vh.phone.selected_app`](https://vicehook.com/api/lua/vh.phone.selected_app.html) |  | `integer?, string?` |
-| [`vh.pause.row_add`](https://vicehook.com/api/lua/vh.pause.row_add.html) | `label: string`, `text: string?`, `fn: fun(id: integer)?` | `integer?, string?` |
+| [`vh.phone.state`](https://vicehook.com/api/lua/vh.phone.state.html) |  | `{open: boolean, focused_app: integer?, focused_slot: integer?, focused_kind: string, generation: integer}` or nil, `string` or nil |
+| [`vh.phone.selected_app`](https://vicehook.com/api/lua/vh.phone.selected_app.html) |  | `integer` or nil, `string` or nil |
+| [`vh.pause.row_add`](https://vicehook.com/api/lua/vh.pause.row_add.html) | `label: string`, `text: string` or nil, `fn: fun(id: integer)` or nil | `integer` or nil, `string` or nil |
 | [`vh.pause.row_remove`](https://vicehook.com/api/lua/vh.pause.row_remove.html) | `id: integer` | `boolean` |
-| [`vh.pause.row_state`](https://vicehook.com/api/lua/vh.pause.row_state.html) | `id: integer` | `{ready: boolean, in_list: boolean, focused: boolean, opened: integer, page_open: boolean}?, string?` |
-| [`vh.pause.row_pass`](https://vicehook.com/api/lua/vh.pause.row_pass.html) | `id: integer`, `on: boolean` | `boolean?, string?` |
-| [`vh.alert.open`](https://vicehook.com/api/lua/vh.alert.open.html) | `heading: string`, `body: string`, `buttons: string[]?` | `integer?, string?` |
-| [`vh.alert.update`](https://vicehook.com/api/lua/vh.alert.update.html) | `id: integer`, `heading: string?`, `body: string`, `buttons: string[]?` | `boolean?, string?` |
-| [`vh.alert.poll`](https://vicehook.com/api/lua/vh.alert.poll.html) | `id: integer` | `integer?, string?` |
-| [`vh.alert.state`](https://vicehook.com/api/lua/vh.alert.state.html) | `id: integer` | `{open: boolean, pressed: boolean}?, string?` |
-| [`vh.alert.close`](https://vicehook.com/api/lua/vh.alert.close.html) | `id: integer` | `boolean, string?` |
-| [`vh.phone_app_add`](https://vicehook.com/api/lua/vh.phone_app_add.html) |  | `boolean` |
-| [`vh.phone_app_remove`](https://vicehook.com/api/lua/vh.phone_app_remove.html) |  | `boolean` |
-| [`vh.phone_app_shown`](https://vicehook.com/api/lua/vh.phone_app_shown.html) |  | `integer?` |
-| [`vh.hud.objective`](https://vicehook.com/api/lua/vh.hud.objective.html) |  | `boolean` |
+| [`vh.pause.row_state`](https://vicehook.com/api/lua/vh.pause.row_state.html) | `id: integer` | `{ready: boolean, in_list: boolean, focused: boolean, opened: integer, page_open: boolean}` or nil, `string` or nil |
+| [`vh.pause.row_pass`](https://vicehook.com/api/lua/vh.pause.row_pass.html) | `id: integer`, `on: boolean` | `boolean` or nil, `string` or nil |
+| [`vh.alert.open`](https://vicehook.com/api/lua/vh.alert.open.html) | `heading: string`, `body: string`, `buttons: string[]` or nil | `integer` or nil, `string` or nil |
+| [`vh.alert.update`](https://vicehook.com/api/lua/vh.alert.update.html) | `id: integer`, `heading: string` or nil, `body: string`, `buttons: string[]` or nil | `boolean` or nil, `string` or nil |
+| [`vh.alert.poll`](https://vicehook.com/api/lua/vh.alert.poll.html) | `id: integer` | `integer` or nil, `string` or nil |
+| [`vh.alert.state`](https://vicehook.com/api/lua/vh.alert.state.html) | `id: integer` | `{open: boolean, pressed: boolean}` or nil, `string` or nil |
+| [`vh.alert.close`](https://vicehook.com/api/lua/vh.alert.close.html) | `id: integer` | `boolean`, `string` or nil |
+| [`vh.phone_app_add`](https://vicehook.com/api/lua/vh.phone_app_add.html) | `id`, `icon` | `boolean` |
+| [`vh.phone_app_remove`](https://vicehook.com/api/lua/vh.phone_app_remove.html) | `id` | `boolean` |
+| [`vh.phone_app_shown`](https://vicehook.com/api/lua/vh.phone_app_shown.html) | `id` | `integer` or nil |
+| [`vh.hud.objective`](https://vicehook.com/api/lua/vh.hud.objective.html) | `text`, `seconds` | `boolean` |
 | [`vh.hud.objective_clear`](https://vicehook.com/api/lua/vh.hud.objective_clear.html) |  |  |
 | [`vh.hud.objective_text`](https://vicehook.com/api/lua/vh.hud.objective_text.html) |  | `string` |
-| [`vh.hud.hint`](https://vicehook.com/api/lua/vh.hud.hint.html) |  | `integer?` |
-| [`vh.hud.subtitle`](https://vicehook.com/api/lua/vh.hud.subtitle.html) |  | `integer?` |
-| [`vh.hud.tip`](https://vicehook.com/api/lua/vh.hud.tip.html) |  | `integer?` |
-| [`vh.hud.toast`](https://vicehook.com/api/lua/vh.hud.toast.html) |  | `integer?` |
-| [`vh.hud.prompt`](https://vicehook.com/api/lua/vh.hud.prompt.html) |  | `integer?` |
-| [`vh.hud.pressed`](https://vicehook.com/api/lua/vh.hud.pressed.html) |  | `boolean` |
-| [`vh.hud.choices`](https://vicehook.com/api/lua/vh.hud.choices.html) | `choices: string[]`, `title: string?` | `integer?` |
-| [`vh.hud.chosen`](https://vicehook.com/api/lua/vh.hud.chosen.html) |  | `integer?` |
-| [`vh.hud.clear`](https://vicehook.com/api/lua/vh.hud.clear.html) | `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"` |  |
-| [`vh.text_label`](https://vicehook.com/api/lua/vh.text_label.html) |  | `boolean` |
-| [`vh.text_label_clear`](https://vicehook.com/api/lua/vh.text_label_clear.html) |  |  |
-| [`vh.text_label_get`](https://vicehook.com/api/lua/vh.text_label_get.html) |  | `string?` |
-| [`vh.settings_tab_add`](https://vicehook.com/api/lua/vh.settings_tab_add.html) | `label: string` | `integer?, string?` |
+| [`vh.hud.hint`](https://vicehook.com/api/lua/vh.hud.hint.html) | `body`, `title`, `seconds` | `integer` or nil |
+| [`vh.hud.subtitle`](https://vicehook.com/api/lua/vh.hud.subtitle.html) | `text`, `seconds` | `integer` or nil |
+| [`vh.hud.tip`](https://vicehook.com/api/lua/vh.hud.tip.html) | `text`, `seconds` | `integer` or nil |
+| [`vh.hud.toast`](https://vicehook.com/api/lua/vh.hud.toast.html) | `text`, `seconds` | `integer` or nil |
+| [`vh.hud.prompt`](https://vicehook.com/api/lua/vh.hud.prompt.html) | `text` | `integer` or nil |
+| [`vh.hud.pressed`](https://vicehook.com/api/lua/vh.hud.pressed.html) | `id` | `boolean` |
+| [`vh.hud.choices`](https://vicehook.com/api/lua/vh.hud.choices.html) | `choices: string[]`, `title: string` or nil | `integer` or nil |
+| [`vh.hud.chosen`](https://vicehook.com/api/lua/vh.hud.chosen.html) | `id` | `integer` or nil |
+| [`vh.hud.clear`](https://vicehook.com/api/lua/vh.hud.clear.html) | `id`, `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"` |  |
+| [`vh.text_label`](https://vicehook.com/api/lua/vh.text_label.html) | `label`, `text` | `boolean` |
+| [`vh.text_label_clear`](https://vicehook.com/api/lua/vh.text_label_clear.html) | `label` |  |
+| [`vh.text_label_get`](https://vicehook.com/api/lua/vh.text_label_get.html) | `label` | `string` or nil |
+| [`vh.settings_tab_add`](https://vicehook.com/api/lua/vh.settings_tab_add.html) | `label: string` | `integer` or nil, `string` or nil |
 | [`vh.settings_tab_remove`](https://vicehook.com/api/lua/vh.settings_tab_remove.html) | `id: integer` | `boolean` |
-| [`vh.settings_row_add`](https://vicehook.com/api/lua/vh.settings_row_add.html) | `tab: integer`, `label: string`, `fn?: fun(id: integer)` | `integer?, string?` |
+| [`vh.settings_row_add`](https://vicehook.com/api/lua/vh.settings_row_add.html) | `tab: integer`, `label: string`, `fn: fun(id: integer)` or nil | `integer` or nil, `string` or nil |
 | [`vh.settings_row_remove`](https://vicehook.com/api/lua/vh.settings_row_remove.html) | `id: integer` | `boolean` |
-| [`vh.ui_picture_swap`](https://vicehook.com/api/lua/vh.ui_picture_swap.html) | `key: string\|integer` | `boolean?, string?` |
-| [`vh.ui_picture_restore`](https://vicehook.com/api/lua/vh.ui_picture_restore.html) | `key?: string\|integer` | `boolean` |
+| [`vh.ui_picture_swap`](https://vicehook.com/api/lua/vh.ui_picture_swap.html) | `key: string\|integer`, `dictionary`, `texture` | `boolean` or nil, `string` or nil |
+| [`vh.ui_picture_restore`](https://vicehook.com/api/lua/vh.ui_picture_restore.html) | `key: string\|integer` or nil | `boolean` |

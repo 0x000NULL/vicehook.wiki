@@ -47,6 +47,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.pad`](https://vicehook.com/api/lua/vh.pad.html) | 0.12.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
 | [`vh.mouse`](https://vicehook.com/api/lua/vh.mouse.html) | 0.12.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
 | [`vh.block_input`](https://vicehook.com/api/lua/vh.block_input.html) | 0.12.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
+| [`vh.block_pad`](https://vicehook.com/api/lua/vh.block_pad.html) | 0.32.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
 | [`vh.input_owner`](https://vicehook.com/api/lua/vh.input_owner.html) | 0.21.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
 | [`vh.input_owner_close`](https://vicehook.com/api/lua/vh.input_owner_close.html) | 0.21.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
 | [`vh.input_is_top`](https://vicehook.com/api/lua/vh.input_is_top.html) | 0.21.0 | [Keys and frames](Keys-the-pad-and-the-mouse-in-a-Lua-mod#functions) |
@@ -59,6 +60,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | Function | Since | More |
 |---|---|---|
 | [`vh.text_width`](https://vicehook.com/api/lua/vh.text_width.html) | 0.12.0 | [Drawing](Draw-on-the-screen-from-a-Lua-mod#shapes-and-text) |
+| [`vh.text_height`](https://vicehook.com/api/lua/vh.text_height.html) | 0.32.0 | [Drawing](Draw-on-the-screen-from-a-Lua-mod#shapes-and-text) |
 | [`vh.texture`](https://vicehook.com/api/lua/vh.texture.html) | 0.12.0 | [Drawing](Draw-on-the-screen-from-a-Lua-mod#your-own-picture-on-the-screen) |
 | [`vh.thumb`](https://vicehook.com/api/lua/vh.thumb.html) | 0.22.0 | [Drawing](Draw-on-the-screen-from-a-Lua-mod#your-own-picture-on-the-screen) |
 | [`vh.draw.rect`](https://vicehook.com/api/lua/vh.draw.rect.html) | 0.12.0 | [Drawing](Draw-on-the-screen-from-a-Lua-mod#shapes-and-text) |
@@ -108,6 +110,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 
 | Function | Since | More |
 |---|---|---|
+| [`vh.log_file`](https://vicehook.com/api/lua/vh.log_file.html) | 0.32.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#files) |
 | [`vh.read_file`](https://vicehook.com/api/lua/vh.read_file.html) | 0.9.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#files) |
 | [`vh.write_file`](https://vicehook.com/api/lua/vh.write_file.html) | 0.9.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#files) |
 | [`vh.settings`](https://vicehook.com/api/lua/vh.settings.html) | 0.12.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#settings) |
@@ -116,6 +119,8 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.store.get`](https://vicehook.com/api/lua/vh.store.get.html) | 0.12.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#store) |
 | [`vh.store.set`](https://vicehook.com/api/lua/vh.store.set.html) | 0.12.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#store) |
 | [`vh.store.delete`](https://vicehook.com/api/lua/vh.store.delete.html) | 0.12.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#store) |
+| [`vh.config.get`](https://vicehook.com/api/lua/vh.config.get.html) | 0.32.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#a-settings-file-the-player-can-edit) |
+| [`vh.config.set`](https://vicehook.com/api/lua/vh.config.set.html) | 0.32.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#a-settings-file-the-player-can-edit) |
 | [`vh.store.keys`](https://vicehook.com/api/lua/vh.store.keys.html) | 0.16.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#store) |
 | [`vh.store.clear`](https://vicehook.com/api/lua/vh.store.clear.html) | 0.16.0 | [Settings and files](Save-settings-and-files-in-a-Lua-mod#store) |
 
@@ -129,6 +134,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.cancel`](https://vicehook.com/api/lua/vh.cancel.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#timers) |
 | [`vh.wait`](https://vicehook.com/api/lua/vh.wait.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#timers) |
 | [`vh.game_time`](https://vicehook.com/api/lua/vh.game_time.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#timers) |
+| [`vh.game_state`](https://vicehook.com/api/lua/vh.game_state.html) | 0.32.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#is-the-player-free) |
 | [`vh.on`](https://vicehook.com/api/lua/vh.on.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#send-events-between-mods-the-event-bus) |
 | [`vh.off`](https://vicehook.com/api/lua/vh.off.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#send-events-between-mods-the-event-bus) |
 | [`vh.emit`](https://vicehook.com/api/lua/vh.emit.html) | 0.12.0 | [Timers and events](Timers-waiting-and-events-in-a-Lua-mod#send-events-between-mods-the-event-bus) |
@@ -152,6 +158,8 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.flow_state`](https://vicehook.com/api/lua/vh.flow_state.html) | 0.12.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#the-story) |
 | [`vh.flow_active`](https://vicehook.com/api/lua/vh.flow_active.html) | 0.12.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#the-story) |
 | [`vh.flow`](https://vicehook.com/api/lua/vh.flow.html) | 0.12.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#the-story) |
+| [`vh.weapons`](https://vicehook.com/api/lua/vh.weapons.html) | 0.32.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#weapons-and-ammo) |
+| [`vh.find_weapon`](https://vicehook.com/api/lua/vh.find_weapon.html) | 0.32.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#weapons-and-ammo) |
 | [`vh.give_weapon`](https://vicehook.com/api/lua/vh.give_weapon.html) | 0.12.0 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#weapons-and-ammo) |
 | [`vh.wheel_item_add`](https://vicehook.com/api/lua/vh.wheel_item_add.html) | 0.29.2 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#weapons-and-ammo) |
 | [`vh.wheel_item_remove`](https://vicehook.com/api/lua/vh.wheel_item_remove.html) | 0.29.2 | [The game and player](Map-markers-weapons-clothes-and-story-in-a-Lua-mod#weapons-and-ammo) |
@@ -266,6 +274,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.bone_rotation_clear`](https://vicehook.com/api/lua/vh.bone_rotation_clear.html) | 0.20.0 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#turn-move-or-grow-a-bone) |
 | [`vh.bone_transform`](https://vicehook.com/api/lua/vh.bone_transform.html) | 0.28.1 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#turn-move-or-grow-a-bone) |
 | [`vh.bone_transform_clear`](https://vicehook.com/api/lua/vh.bone_transform_clear.html) | 0.28.1 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#turn-move-or-grow-a-bone) |
+| [`vh.bones`](https://vicehook.com/api/lua/vh.bones.html) | 0.32.0 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#turn-move-or-grow-a-bone) |
 | [`vh.radio.add`](https://vicehook.com/api/lua/vh.radio.add.html) | 0.31.0 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#your-own-radio-station) |
 | [`vh.radio.remove`](https://vicehook.com/api/lua/vh.radio.remove.html) | 0.31.0 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#your-own-radio-station) |
 | [`vh.radio.icon`](https://vicehook.com/api/lua/vh.radio.icon.html) | 0.31.0 | [Animation and sound](Animations-bones-and-sound-in-a-Lua-mod#your-own-radio-station) |
@@ -305,6 +314,10 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.spawn_ped`](https://vicehook.com/api/lua/vh.spawn_ped.html) | 0.9.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#spawn-a-car-a-person-or-an-object) |
 | [`vh.spawn_object`](https://vicehook.com/api/lua/vh.spawn_object.html) | 0.9.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#spawn-a-car-a-person-or-an-object) |
 | [`vh.delete_entity`](https://vicehook.com/api/lua/vh.delete_entity.html) | 0.31.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#delete-what-you-spawned) |
+| [`vh.nearby`](https://vicehook.com/api/lua/vh.nearby.html) | 0.32.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-what-is-near-you) |
+| [`vh.world`](https://vicehook.com/api/lua/vh.world.html) | 0.32.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-what-is-near-you) |
+| [`vh.raycast`](https://vicehook.com/api/lua/vh.raycast.html) | 0.32.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-what-is-between-two-points) |
+| [`vh.world_to_screen`](https://vicehook.com/api/lua/vh.world_to_screen.html) | 0.32.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-what-is-between-two-points) |
 | [`vh.model_key`](https://vicehook.com/api/lua/vh.model_key.html) | 0.9.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-a-models-name) |
 | [`vh.model_name`](https://vicehook.com/api/lua/vh.model_name.html) | 0.9.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-a-models-name) |
 | [`vh.find_model`](https://vicehook.com/api/lua/vh.find_model.html) | 0.9.0 | [Spawning](Spawn-cars-people-and-objects-from-a-Lua-mod#find-a-models-name) |

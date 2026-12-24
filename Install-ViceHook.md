@@ -5,7 +5,7 @@ ViceHook is for story mode only. It works with one version of the game, the Xbox
 ## Download the right file
 
 1. Open <https://github.com/0x000NULL/vicehook/releases/latest>.
-2. Under **Assets**, click `ViceHook-<version>-windows-x64.zip`. For 0.29.2 that's `ViceHook-0.29.2-windows-x64.zip`.
+2. Under **Assets**, click `ViceHook-<version>-windows-x64.zip`. `<version>` is the release's number.
 
 That's the only file you need. The others on that page are for something else:
 
@@ -27,6 +27,8 @@ That's the only file you need. The others on that page are for something else:
 5. It asks `Menu: Kerosene (default) / ViceMenu / none`. Type `v` and press Enter for ViceMenu. The next section says what the choice means.
 6. Read the end of the window. `Changed:` lists the folders it put ViceHook in. Then press any key to close it.
 7. Start the game like you always do. Once you can walk around, press **F4**.
+
+If Windows shows a blue window, "Windows protected your PC", see [what to do](Check-your-download-and-what-to-do-about-antivirus-warnings#windows-protected-your-pc).
 
 If nothing opens, go to [Troubleshooting](Troubleshooting).
 
@@ -109,7 +111,7 @@ Or let the installer you already have do it. Open a command prompt in the ViceHo
 install.bat -Update
 ```
 
-It downloads the latest release and checks its SHA-256 before it installs anything. It doesn't replace `install.bat` itself. To get the new installer too, download the zip.
+It downloads the latest release and checks its SHA-256 before it installs anything. It doesn't replace `install.bat` itself. To get the new installer too, download the zip. Since 0.32.0, a mod that changes game files also uses the new vicerpf after an `-Update`. Your old `install.bat` can't do that, so download the zip once.
 
 ViceMenu can tell you when there's a new version. The first time you open it, it asks **Check for new versions at start?** You can change that answer later in [vicehook.ini](ViceHook-ini-every-setting#updates).
 
@@ -200,6 +202,7 @@ Run these from a command prompt in the ViceHook folder. Put a path with spaces i
 | `-Update` | Downloads and installs the latest release |
 | `-Uninstall` | Removes what the installer put there |
 | `-Doctor` | Checks each mods folder |
+| `-ListFolders` | Lists the mods folders it would install into, one per line, and changes nothing |
 | `-Toggle <file>` | Turns an `.asi` or `.dll` off, or back on |
 | `-Replace` | Installs over a `ViceHook.dll` it would normally keep |
 | `-NoPrompt` | Asks nothing. You get Kerosene in a folder with no menu. A Kerosene you turned off stays off |
@@ -214,7 +217,9 @@ Run these from a command prompt in the ViceHook folder. Put a path with spaces i
 | `-Vicerpf <file>`, `-GetVicerpf` | Uses the `vicerpf.exe` you name, or downloads one without asking |
 | `-Loader <folder>`, `-LoaderFrom <folder>`, `-RemoveLoader <folder>` | Adds or removes the [ViceHook loader](ViceHook-with-your-launcher-mods-folder-setup-and-what-was-tested#gimzzys-larp-build) |
 
-You can only use one of `-Mod` (or `-FromList`), `-RemoveMod`, `-Update`, `-Uninstall`, `-Doctor` and `-Toggle` at a time.
+The script takes a few more, like `-UpdateUrl` and `-LocalAppData`. Those are for our tests, and you don't need them.
+
+You can only use one of `-Mod` (or `-FromList`), `-RemoveMod`, `-Update`, `-Uninstall`, `-Doctor`, `-Toggle` and `-ListFolders` at a time.
 
 ## Next
 

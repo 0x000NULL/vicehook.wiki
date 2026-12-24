@@ -15,7 +15,8 @@ described in the C++ pages, starting with [scripts and natives](Scripts-and-nati
 - `vicehook::sys`: every export of ViceHook.dll, as `main.h` declares it. It's made from `sdk/abi/exports.txt` by
   `tools/rustsys.py`, so no layout is copied by hand. Each one is `unsafe`.
 - The rest: `vicehook::plugin!` for the entry point, `vicehook::natives` (every native, typed, made from `natives.h`),
-  `wait`, `log`, `notify`, `draw_text`, `spawn_vehicle`, `model_key`, `key_down` and `key_pressed`.
+  `wait`, `log`, `notify`, `draw_text`, `spawn_vehicle`, `model_key`, `key_down` and `key_pressed`. The `unsafe`
+  `invoke(id, args)` calls a native by its id.
 
 ViceHook.dll is linked by name (`raw-dylib`), so you don't need `ViceHook.lib`.
 
@@ -66,7 +67,8 @@ fn main() {
 ```
 
 `main` runs on the game's script fiber, so natives work there. It must not return: loop with `vicehook::wait`. A panic
-in it is caught and logged as `Rust plugin: its script panicked and stopped`, and that script stops.
+in it is caught and logged as `Rust plugin: its script panicked and stopped`, and that script stops. `plugin!` does that
+through `vicehook::run_script`. You don't call that one yourself.
 
 `vicehook::log` writes to `ViceHook.log`. If F7 does nothing, look there first: it names every plugin it loads, and
 says why when one doesn't load.

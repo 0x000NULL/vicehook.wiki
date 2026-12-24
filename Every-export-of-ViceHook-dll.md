@@ -28,11 +28,20 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`holdGameSaves`](https://vicehook.com/api/c/holdGameSaves.html) | 0.9.1 | [Scripts and natives](Scripts-and-natives-in-Cpp#saves) |
 | [`dropHeldSaves`](https://vicehook.com/api/c/dropHeldSaves.html) | 0.9.1 | [Scripts and natives](Scripts-and-natives-in-Cpp#saves) |
 | [`autosaveRunning`](https://vicehook.com/api/c/autosaveRunning.html) | 0.9.1 | [Scripts and natives](Scripts-and-natives-in-Cpp#saves) |
+| [`holdPauseSave`](https://vicehook.com/api/c/holdPauseSave.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#saves) |
+| [`pauseSavesRefused`](https://vicehook.com/api/c/pauseSavesRefused.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#saves) |
 | [`nativeWatch`](https://vicehook.com/api/c/nativeWatch.html) | 0.10.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#watch-the-games-own-calls) |
 | [`scriptList`](https://vicehook.com/api/c/scriptList.html) | 0.19.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#the-games-running-scripts) |
 | [`scriptStatics`](https://vicehook.com/api/c/scriptStatics.html) | 0.19.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#the-games-running-scripts) |
 | [`scriptFunctionCall`](https://vicehook.com/api/c/scriptFunctionCall.html) | 0.19.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#the-games-running-scripts) |
 | [`scriptNativeAs`](https://vicehook.com/api/c/scriptNativeAs.html) | 0.19.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#the-games-running-scripts) |
+| [`gameState`](https://vicehook.com/api/c/gameState.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#is-the-player-free) |
+| [`savesState`](https://vicehook.com/api/c/savesState.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
+| [`savesInfo`](https://vicehook.com/api/c/savesInfo.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
+| [`savesList`](https://vicehook.com/api/c/savesList.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
+| [`savesBackup`](https://vicehook.com/api/c/savesBackup.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
+| [`savesRestore`](https://vicehook.com/api/c/savesRestore.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
+| [`savesCancel`](https://vicehook.com/api/c/savesCancel.html) | 0.32.0 | [Scripts and natives](Scripts-and-natives-in-Cpp#copies-of-the-saves) |
 
 ## Keys, pad and mouse in a C++ plugin
 
@@ -40,6 +49,7 @@ Each function a plugin can call, its first release and the page that shows how t
 |---|---|---|
 | [`keyboardHandlerRegister`](https://vicehook.com/api/c/keyboardHandlerRegister.html) | 0.1.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keyboard) |
 | [`keyboardHandlerUnregister`](https://vicehook.com/api/c/keyboardHandlerUnregister.html) | 0.1.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keyboard) |
+| [`keyIsDown`](https://vicehook.com/api/c/keyIsDown.html) | 0.32.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keyboard) |
 | [`blockGameInput`](https://vicehook.com/api/c/blockGameInput.html) | 0.2.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keep-input-from-the-game) |
 | [`blockGameKey`](https://vicehook.com/api/c/blockGameKey.html) | 0.9.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keep-input-from-the-game) |
 | [`holdGamePad`](https://vicehook.com/api/c/holdGamePad.html) | 0.31.0 | [Input](Keys-pad-and-mouse-in-a-Cpp-plugin#keep-input-from-the-game) |
@@ -66,6 +76,7 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`drawRect`](https://vicehook.com/api/c/drawRect.html) | 0.1.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#boxes-lines-and-shapes) |
 | [`drawText`](https://vicehook.com/api/c/drawText.html) | 0.1.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#text) |
 | [`getTextWidth`](https://vicehook.com/api/c/getTextWidth.html) | 0.10.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#text) |
+| [`getTextHeight`](https://vicehook.com/api/c/getTextHeight.html) | 0.32.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#text) |
 | [`createTexture`](https://vicehook.com/api/c/createTexture.html) | 0.2.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#pictures) |
 | [`drawImage`](https://vicehook.com/api/c/drawImage.html) | 0.2.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#pictures) |
 | [`createTextureFromPixels`](https://vicehook.com/api/c/createTextureFromPixels.html) | 0.15.0 | [Drawing](Draw-on-the-screen-from-a-Cpp-plugin#pictures) |
@@ -151,8 +162,11 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`pedBoneRotationClear`](https://vicehook.com/api/c/pedBoneRotationClear.html) | 0.20.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#bodies-and-bones) |
 | [`pedBoneTransformSet`](https://vicehook.com/api/c/pedBoneTransformSet.html) | 0.28.1 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#bodies-and-bones) |
 | [`pedBoneTransformClear`](https://vicehook.com/api/c/pedBoneTransformClear.html) | 0.28.1 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#bodies-and-bones) |
+| [`pedBonesSet`](https://vicehook.com/api/c/pedBonesSet.html) | 0.32.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#bodies-and-bones) |
 | [`cameraViewMode`](https://vicehook.com/api/c/cameraViewMode.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#camera-and-screen-look) |
 | [`cameraViewModeSet`](https://vicehook.com/api/c/cameraViewModeSet.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#camera-and-screen-look) |
+| [`raycast`](https://vicehook.com/api/c/raycast.html) | 0.32.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#what-is-between-two-points) |
+| [`worldToScreen`](https://vicehook.com/api/c/worldToScreen.html) | 0.32.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#what-is-between-two-points) |
 | [`weaponStatGet`](https://vicehook.com/api/c/weaponStatGet.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#aim-numbers) |
 | [`weaponStatSet`](https://vicehook.com/api/c/weaponStatSet.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#aim-numbers) |
 | [`weaponStatClear`](https://vicehook.com/api/c/weaponStatClear.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#aim-numbers) |
@@ -182,6 +196,7 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`wheelItemRemove`](https://vicehook.com/api/c/wheelItemRemove.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#weapons-and-items) |
 | [`wheelItemHas`](https://vicehook.com/api/c/wheelItemHas.html) | 0.29.2 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#weapons-and-items) |
 | [`worldGetAll`](https://vicehook.com/api/c/worldGetAll.html) | 0.14.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#find-what-is-in-the-world) |
+| [`worldGetNear`](https://vicehook.com/api/c/worldGetNear.html) | 0.32.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#find-what-is-in-the-world) |
 | [`poolCapacity`](https://vicehook.com/api/c/poolCapacity.html) | 0.21.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#find-what-is-in-the-world) |
 | [`scriptSpawnCount`](https://vicehook.com/api/c/scriptSpawnCount.html) | 0.22.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#spawn-things) |
 | [`scriptSpawnCounts`](https://vicehook.com/api/c/scriptSpawnCounts.html) | 0.22.0 | [World and player](Peds-weapons-money-and-the-world-in-Cpp#spawn-things) |
@@ -294,6 +309,7 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`phoneSims`](https://vicehook.com/api/c/phoneSims.html) | 0.29.2 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |
 | [`phoneSimThreads`](https://vicehook.com/api/c/phoneSimThreads.html) | 0.29.2 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |
 | [`phoneReminders`](https://vicehook.com/api/c/phoneReminders.html) | 0.30.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |
+| [`phoneCall`](https://vicehook.com/api/c/phoneCall.html) | 0.32.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |
 | [`phoneScreenShow`](https://vicehook.com/api/c/phoneScreenShow.html) | 0.24.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-screen) |
 | [`phoneScreenOpen`](https://vicehook.com/api/c/phoneScreenOpen.html) | 0.24.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-screen) |
 
@@ -313,6 +329,17 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`audioState`](https://vicehook.com/api/c/audioState.html) | 0.14.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#play-a-sound-file) |
 | [`audioMove`](https://vicehook.com/api/c/audioMove.html) | 0.16.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#play-a-sound-file) |
 | [`logLine`](https://vicehook.com/api/c/logLine.html) | 0.1.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#write-to-the-log) |
+| [`configGetInt`](https://vicehook.com/api/c/configGetInt.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`configGetFloat`](https://vicehook.com/api/c/configGetFloat.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`configGetBool`](https://vicehook.com/api/c/configGetBool.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`configGetString`](https://vicehook.com/api/c/configGetString.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`configSet`](https://vicehook.com/api/c/configSet.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`configVersion`](https://vicehook.com/api/c/configVersion.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#settings) |
+| [`modLog`](https://vicehook.com/api/c/modLog.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#write-to-the-log) |
+| [`configGetStringIn`](https://vicehook.com/api/c/configGetStringIn.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#a-file-by-its-path) |
+| [`configSetIn`](https://vicehook.com/api/c/configSetIn.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#a-file-by-its-path) |
+| [`configVersionIn`](https://vicehook.com/api/c/configVersionIn.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#a-file-by-its-path) |
+| [`modLogIn`](https://vicehook.com/api/c/modLogIn.html) | 0.32.0 | [Events and storage](Events-sounds-and-settings-in-a-Cpp-plugin#a-file-by-its-path) |
 
 ## The game's functions, fields and memory in C++
 
@@ -372,6 +399,8 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`getPluginCount`](https://vicehook.com/api/c/getPluginCount.html) | 0.9.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
 | [`getPluginTime`](https://vicehook.com/api/c/getPluginTime.html) | 0.12.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
 | [`getPluginNeeds`](https://vicehook.com/api/c/getPluginNeeds.html) | 0.21.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
+| [`turnPluginOn`](https://vicehook.com/api/c/turnPluginOn.html) | 0.32.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
+| [`getModAside`](https://vicehook.com/api/c/getModAside.html) | 0.32.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
 | [`getPluginInfo`](https://vicehook.com/api/c/getPluginInfo.html) | 0.9.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#the-plugins-that-are-loaded) |
 | [`getHookBuild`](https://vicehook.com/api/c/getHookBuild.html) | 0.9.1 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#versions-and-features) |
 | [`supportBundle`](https://vicehook.com/api/c/supportBundle.html) | 0.21.0 | [Compatibility](Compatibility-versions-and-updates-in-Cpp#information-for-a-bug-report) |

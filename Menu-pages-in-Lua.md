@@ -125,7 +125,7 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.page`](https://vicehook.com/api/lua/vh.page.html) | `title: string`, `kind: "page"\|"settings"?` | `vh.Page` |
+| [`vh.page`](https://vicehook.com/api/lua/vh.page.html) | `title: string`, `kind: "page"\|"settings"` or nil | `vh.Page` |
 | [`vh.back`](https://vicehook.com/api/lua/vh.back.html) |  |  |
-| [`vh.ask_text`](https://vicehook.com/api/lua/vh.ask_text.html) | `title: string`, `start: string`, `fn: fun(text: string)` | `boolean`, `string?` |
+| [`vh.ask_text`](https://vicehook.com/api/lua/vh.ask_text.html) | `title: string`, `start: string`, `fn: fun(text: string)` | `boolean`, `string` or nil |
 | [`vh.asking`](https://vicehook.com/api/lua/vh.asking.html) |  | `boolean` |

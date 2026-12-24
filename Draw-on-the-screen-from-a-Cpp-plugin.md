@@ -74,6 +74,7 @@ The blur works only with `in_frame=1` in [ViceHook.ini](ViceHook-ini-every-setti
 | `createFont(file or family, weight, italic)` | A font from a `.ttf`, `.otf` or `.ttc` file, or one Windows has by its name. A file's path starts in ViceHook's folder. `weight` is 1 to 999, and 0 is regular. Returns its number, 64 and up, or -1. 64 fonts at most. Since 0.15.0. |
 | `getTextWidth(text, size)` | How wide `drawText` draws it, from 0 to 1. Since 0.10.0. |
 | `getTextWidthFont(text, size, font)` | The same for another font. Since 0.15.0. |
+| `getTextHeight(text, size, font)` | How high that text is, from its `y` to the end of its last line, from 0 to 1. `"\n"` starts a line. A line keeps room above and below its letters, so it's more than `size`. In software (Wine) a text is measured as one line. 0 for an empty text, and until ViceHook has found the game's window. Any thread. Since 0.32.0. |
 | `textStyleCreate(style)` | Makes a style with an outline, a shadow, a fade or a box to fit in. Returns its number, or -1. 256 at most. Since 0.21.0. |
 | `drawTextStyled(text, x, y, w, h, style)` | Text in that style, inside a box. `w` 0 means no box. Since 0.21.0. |
 
@@ -201,7 +202,9 @@ For the game's own message lines, see [Phone, map and HUD](Map-markers-HUD-messa
 
 ## The game's own fonts and button icons
 
-The game has 17 fonts and 38 button icons. ViceHook makes one picture of them from the player's own game files. That needs [vicerpf](Game-files-catalogues-and-textures-in-Cpp#what-you-need) installed.
+The game has 17 fonts and 38 button icons. ViceHook makes one picture of them from the player's own game files.
+
+Since 0.32.0, ViceHook reads those files by itself, so your mod doesn't need vicerpf for this. ViceHook 0.31.0 and older need [vicerpf](Game-files-catalogues-and-textures-in-Cpp#what-you-need) installed. In every version, ViceHook has to find the [game folder](Game-files-catalogues-and-textures-in-Cpp#what-you-need). If it can't make the picture, the call's own error function gives the reason: `gameAtlasError`, `gameAtlasAtError` or `gameAtlasSdfError`.
 
 | Export | |
 |---|---|
@@ -287,6 +290,7 @@ From `main.h`. Each name opens its own page.
 | [`drawRect`](https://vicehook.com/api/c/drawRect.html) | 0.1.0 | `void drawRect(float x, float y, float w, float h, uint32_t rgba)` |
 | [`drawText`](https://vicehook.com/api/c/drawText.html) | 0.1.0 | `void drawText(const char* utf8, float x, float y, float size, uint32_t rgba, int align)` |
 | [`getTextWidth`](https://vicehook.com/api/c/getTextWidth.html) | 0.10.0 | `float getTextWidth(const char* utf8, float size)` |
+| [`getTextHeight`](https://vicehook.com/api/c/getTextHeight.html) | 0.32.0 | `float getTextHeight(const char* utf8, float size, int font)` |
 | [`createTexture`](https://vicehook.com/api/c/createTexture.html) | 0.2.0 | `int createTexture(const char* utf8Path)` |
 | [`drawImage`](https://vicehook.com/api/c/drawImage.html) | 0.2.0 | `void drawImage(int texture, float x, float y, float w, float h, float opacity)` |
 | [`createTextureFromPixels`](https://vicehook.com/api/c/createTextureFromPixels.html) | 0.15.0 | `int createTextureFromPixels(const uint32_t* bgra, int width, int height)` |

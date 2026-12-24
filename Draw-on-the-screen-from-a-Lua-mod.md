@@ -40,10 +40,13 @@ It's the same layer the menu is drawn on.
 | `vh.draw.line(x1, y1, x2, y2, width, color)` | Since 0.12.0. A line. A width of 0 is the thinnest line. |
 | `vh.draw.poly(points, color)` | Since 0.12.0. A filled shape. `points` is a list `{x1, y1, x2, y2, ...}` of 3 to 64 points. |
 | `vh.draw.text(text, x, y, size, color [, align [, font]])` | Since 0.12.0. Text. `align` puts `x` at its left (0, the default), its middle (1) or its right (2). |
-| `vh.text_width(text, size) -> w` | Since 0.12.0. How wide that text is in font 0, as a fraction of the window's width. 0 until ViceHook has found the game's window. |
+| `vh.text_width(text, size, font) -> w` | Since 0.12.0. How wide `vh.draw.text` draws that text, as a fraction of the window's width. 0 until ViceHook has found the game's window. `font` is 0 when left out. It counts since 0.32.0: before, you always get the width in font 0. |
+| `vh.text_height(text, size, font) -> h, or nil and why` | Since 0.32.0. How high it draws that text, as a fraction of the window's height, from `y` to the end of the last line. That's more than `size`, since a line has room above and below its letters. `"\n"` starts a new line. 0 for an empty text, and until ViceHook has found the game's window. |
 | `vh.draw.clip(x, y, w, h)` | Since 0.16.0. What you draw after it shows only inside this box. `vh.draw.clip()` ends it. |
 | `vh.draw.blur(x, y, w, h, strength [, tint])` | Since 0.21.0. Blurs the game behind a panel, then puts the colour `tint` over it. `strength` is 0 to 1 of the window's height, so try 0.01. |
 | `vh.screen() -> w, h` | Since 0.16.0. The size of the game's window in pixels. nil when ViceHook can't find it. |
+
+Measure a text again after the window changes size. Where ViceHook draws in software, as on Wine, a text is always one line and is measured as one.
 
 Clip boxes can go inside each other. One you forget to end is ended when your function returns, so it can't cut off another mod. Before 0.24.0 its edges are a little soft.
 
@@ -278,7 +281,7 @@ You can record one layer at a time. One you don't end is ended when the function
 
 ## The game's fonts and button icons
 
-ViceHook can make a picture, an atlas, with the letters of the game's own fonts and its button icons. It makes it from the player's game files, so it needs vicerpf and the game's folder in ViceHook.ini. The first call starts it and gives nil and `"making"`. It's ready a few seconds later.
+ViceHook can make a picture, an atlas, with the letters of the game's own fonts and its button icons. It makes it from the player's game files, so it has to find the game's folder. If it doesn't, set `game` under `[vicerpf]` in ViceHook.ini. Since 0.32.0, that's all it needs. ViceHook 0.31.0 and older also need vicerpf. The first call starts it and gives nil and `"making"`. It's ready a few seconds later.
 
 ```lua
 local style = vh.text_style{size = 0.09, align = 1, color = 0xFFFFFFFF, outline = 0.003, outline_color = 0x000000FF}
@@ -332,31 +335,32 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.text_width`](https://vicehook.com/api/lua/vh.text_width.html) |  | `number` |
-| [`vh.texture`](https://vicehook.com/api/lua/vh.texture.html) |  | `integer?` |
-| [`vh.thumb`](https://vicehook.com/api/lua/vh.thumb.html) | `kind: "vehicle"\|"weapon"\|"ped"`, `key: string`, `size?: integer` | `integer?, string?` |
-| [`vh.draw.rect`](https://vicehook.com/api/lua/vh.draw.rect.html) |  |  |
-| [`vh.draw.line`](https://vicehook.com/api/lua/vh.draw.line.html) |  |  |
-| [`vh.draw.poly`](https://vicehook.com/api/lua/vh.draw.poly.html) |  |  |
-| [`vh.draw.text`](https://vicehook.com/api/lua/vh.draw.text.html) |  |  |
-| [`vh.draw.image`](https://vicehook.com/api/lua/vh.draw.image.html) |  |  |
-| [`vh.draw.text_styled`](https://vicehook.com/api/lua/vh.draw.text_styled.html) |  |  |
-| [`vh.draw.layer`](https://vicehook.com/api/lua/vh.draw.layer.html) |  |  |
-| [`vh.draw.blur`](https://vicehook.com/api/lua/vh.draw.blur.html) |  |  |
-| [`vh.draw.gradient`](https://vicehook.com/api/lua/vh.draw.gradient.html) | `across: boolean?`, `radius: number?`, `line: number?` |  |
-| [`vh.draw.game_text`](https://vicehook.com/api/lua/vh.draw.game_text.html) |  |  |
-| [`vh.draw.image_part`](https://vicehook.com/api/lua/vh.draw.image_part.html) |  |  |
-| [`vh.draw.image_part_sdf`](https://vicehook.com/api/lua/vh.draw.image_part_sdf.html) |  |  |
-| [`vh.font`](https://vicehook.com/api/lua/vh.font.html) |  |  |
-| [`vh.pixels`](https://vicehook.com/api/lua/vh.pixels.html) |  |  |
+| [`vh.text_width`](https://vicehook.com/api/lua/vh.text_width.html) | `text: string`, `size: number`, `font: integer` or nil | `number` |
+| [`vh.text_height`](https://vicehook.com/api/lua/vh.text_height.html) | `text: string`, `size: number`, `font: integer` or nil | `number` or nil, `string` or nil |
+| [`vh.texture`](https://vicehook.com/api/lua/vh.texture.html) | `name` | `integer` or nil |
+| [`vh.thumb`](https://vicehook.com/api/lua/vh.thumb.html) | `kind: "vehicle"\|"weapon"\|"ped"`, `key: string`, `size: integer` or nil | `integer` or nil, `string` or nil |
+| [`vh.draw.rect`](https://vicehook.com/api/lua/vh.draw.rect.html) | `x`, `y`, `w`, `h`, `color` |  |
+| [`vh.draw.line`](https://vicehook.com/api/lua/vh.draw.line.html) | `x1`, `y1`, `x2`, `y2`, `width`, `color` |  |
+| [`vh.draw.poly`](https://vicehook.com/api/lua/vh.draw.poly.html) | `points`, `color` |  |
+| [`vh.draw.text`](https://vicehook.com/api/lua/vh.draw.text.html) | `text`, `x`, `y`, `size`, `color`, `align`, `font` |  |
+| [`vh.draw.image`](https://vicehook.com/api/lua/vh.draw.image.html) | `texture`, `x`, `y`, `w`, `h`, `opacity` |  |
+| [`vh.draw.text_styled`](https://vicehook.com/api/lua/vh.draw.text_styled.html) | `text`, `x`, `y`, `w`, `h`, `style` |  |
+| [`vh.draw.layer`](https://vicehook.com/api/lua/vh.draw.layer.html) | `layer`, `dx`, `dy` |  |
+| [`vh.draw.blur`](https://vicehook.com/api/lua/vh.draw.blur.html) | `x`, `y`, `w`, `h`, `strength`, `tint` |  |
+| [`vh.draw.gradient`](https://vicehook.com/api/lua/vh.draw.gradient.html) | `x`, `y`, `w`, `h`, `from`, `to`, `across: boolean` or nil, `radius: number` or nil, `line: number` or nil |  |
+| [`vh.draw.game_text`](https://vicehook.com/api/lua/vh.draw.game_text.html) | `font`, `text`, `x`, `y`, `w`, `h`, `style` |  |
+| [`vh.draw.image_part`](https://vicehook.com/api/lua/vh.draw.image_part.html) | `texture`, `sx`, `sy`, `sw`, `sh`, `x`, `y`, `w`, `h`, `opacity` |  |
+| [`vh.draw.image_part_sdf`](https://vicehook.com/api/lua/vh.draw.image_part_sdf.html) | `texture`, `sx`, `sy`, `sw`, `sh`, `x`, `y`, `w`, `h`, `rgba`, `spread` |  |
+| [`vh.font`](https://vicehook.com/api/lua/vh.font.html) | `file_or_family`, `weight`, `italic` |  |
+| [`vh.pixels`](https://vicehook.com/api/lua/vh.pixels.html) | `data`, `w`, `h`, `texture` |  |
 | [`vh.screen`](https://vicehook.com/api/lua/vh.screen.html) |  |  |
-| [`vh.layer_begin`](https://vicehook.com/api/lua/vh.layer_begin.html) | `layer?: integer` | `integer?` |
+| [`vh.layer_begin`](https://vicehook.com/api/lua/vh.layer_begin.html) | `layer: integer` or nil | `integer` or nil, `string` or nil |
 | [`vh.layer_end`](https://vicehook.com/api/lua/vh.layer_end.html) |  |  |
-| [`vh.layer_free`](https://vicehook.com/api/lua/vh.layer_free.html) |  | `boolean` |
-| [`vh.text_style`](https://vicehook.com/api/lua/vh.text_style.html) | `fields: vh.TextStyleFields` | `integer?` |
-| [`vh.game_atlas`](https://vicehook.com/api/lua/vh.game_atlas.html) | `font?: string`, `size?: integer` | `vh.Atlas?, string?` |
-| [`vh.game_atlas_sdf`](https://vicehook.com/api/lua/vh.game_atlas_sdf.html) | `font?: string` | `vh.Atlas?, string?` |
-| [`vh.game_atlas_glyph`](https://vicehook.com/api/lua/vh.game_atlas_glyph.html) | `ch: string\|integer`, `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
-| [`vh.game_atlas_icon`](https://vicehook.com/api/lua/vh.game_atlas_icon.html) | `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
-| [`vh.draw.clip`](https://vicehook.com/api/lua/vh.draw.clip.html) |  |  |
-| [`vh.draw.outline`](https://vicehook.com/api/lua/vh.draw.outline.html) |  |  |
+| [`vh.layer_free`](https://vicehook.com/api/lua/vh.layer_free.html) | `layer` | `boolean` |
+| [`vh.text_style`](https://vicehook.com/api/lua/vh.text_style.html) | `fields: vh.TextStyleFields` | `integer` or nil, `string` or nil |
+| [`vh.game_atlas`](https://vicehook.com/api/lua/vh.game_atlas.html) | `font: string` or nil, `size: integer` or nil | `vh.Atlas` or nil, `string` or nil |
+| [`vh.game_atlas_sdf`](https://vicehook.com/api/lua/vh.game_atlas_sdf.html) | `font: string` or nil | `vh.Atlas` or nil, `string` or nil |
+| [`vh.game_atlas_glyph`](https://vicehook.com/api/lua/vh.game_atlas_glyph.html) | `font`, `ch: string\|integer`, `atlas: vh.Atlas` or nil | `vh.AtlasPlace` or nil |
+| [`vh.game_atlas_icon`](https://vicehook.com/api/lua/vh.game_atlas_icon.html) | `name`, `atlas: vh.Atlas` or nil | `vh.AtlasPlace` or nil |
+| [`vh.draw.clip`](https://vicehook.com/api/lua/vh.draw.clip.html) | `x`, `y`, `w`, `h` |  |
+| [`vh.draw.outline`](https://vicehook.com/api/lua/vh.draw.outline.html) | `x`, `y`, `w`, `h`, `thick`, `color` |  |
