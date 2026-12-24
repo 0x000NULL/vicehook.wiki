@@ -325,72 +325,72 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`pedBoneRotationSet`](https://projects.ethanaldrich.net/vicehook/api/c/pedBoneRotationSet.html) | 0.20.0 | `BOOL pedBoneRotationSet(Ped ped, int boneTag, float x, float y, float z)` |
-| [`pedBoneRotationClear`](https://projects.ethanaldrich.net/vicehook/api/c/pedBoneRotationClear.html) | 0.20.0 | `void pedBoneRotationClear(Ped ped, int boneTag)` |
-| [`pedBoneTransformSet`](https://projects.ethanaldrich.net/vicehook/api/c/pedBoneTransformSet.html) | 0.28.1 | `BOOL pedBoneTransformSet(Ped ped, int boneTag, float tx, float ty, float tz, float sx, float sy, float sz)` |
-| [`pedBoneTransformClear`](https://projects.ethanaldrich.net/vicehook/api/c/pedBoneTransformClear.html) | 0.28.1 | `void pedBoneTransformClear(Ped ped, int boneTag)` |
-| [`cameraViewMode`](https://projects.ethanaldrich.net/vicehook/api/c/cameraViewMode.html) | 0.29.2 | `int cameraViewMode()` |
-| [`cameraViewModeSet`](https://projects.ethanaldrich.net/vicehook/api/c/cameraViewModeSet.html) | 0.29.2 | `BOOL cameraViewModeSet(int mode)` |
-| [`weaponStatGet`](https://projects.ethanaldrich.net/vicehook/api/c/weaponStatGet.html) | 0.29.2 | `BOOL weaponStatGet(uint32_t weapon, const char* stat, float* value)` |
-| [`weaponStatSet`](https://projects.ethanaldrich.net/vicehook/api/c/weaponStatSet.html) | 0.29.2 | `BOOL weaponStatSet(uint32_t weapon, const char* stat, float value)` |
-| [`weaponStatClear`](https://projects.ethanaldrich.net/vicehook/api/c/weaponStatClear.html) | 0.29.2 | `BOOL weaponStatClear(uint32_t weapon, const char* stat)` |
-| [`pedAmmo`](https://projects.ethanaldrich.net/vicehook/api/c/pedAmmo.html) | 0.29.2 | `int pedAmmo(Ped ped, VhAmmo* out, int cap)` |
-| [`pedAmmoSet`](https://projects.ethanaldrich.net/vicehook/api/c/pedAmmoSet.html) | 0.29.2 | `BOOL pedAmmoSet(Ped ped, uint32_t weapon, int rounds, int total)` |
-| [`itemInfoAdd`](https://projects.ethanaldrich.net/vicehook/api/c/itemInfoAdd.html) | 0.29.2 | `BOOL itemInfoAdd(uint32_t newKey, uint32_t cloneKey)` |
-| [`itemInfoRemove`](https://projects.ethanaldrich.net/vicehook/api/c/itemInfoRemove.html) | 0.29.2 | `BOOL itemInfoRemove(uint32_t key)` |
-| [`itemInfoHas`](https://projects.ethanaldrich.net/vicehook/api/c/itemInfoHas.html) | 0.29.2 | `BOOL itemInfoHas(uint32_t key)` |
-| [`awardAdd`](https://projects.ethanaldrich.net/vicehook/api/c/awardAdd.html) | 0.29.2 | `BOOL awardAdd(uint32_t newKey, uint32_t item, uint32_t like)` |
-| [`awardRemove`](https://projects.ethanaldrich.net/vicehook/api/c/awardRemove.html) | 0.29.2 | `BOOL awardRemove(uint32_t key)` |
-| [`awardHas`](https://projects.ethanaldrich.net/vicehook/api/c/awardHas.html) | 0.29.2 | `BOOL awardHas(uint32_t key)` |
-| [`itemPriceAdd`](https://projects.ethanaldrich.net/vicehook/api/c/itemPriceAdd.html) | 0.29.2 | `BOOL itemPriceAdd(uint32_t item, uint32_t like)` |
-| [`itemPriceRemove`](https://projects.ethanaldrich.net/vicehook/api/c/itemPriceRemove.html) | 0.29.2 | `BOOL itemPriceRemove(uint32_t item)` |
-| [`itemPriceHas`](https://projects.ethanaldrich.net/vicehook/api/c/itemPriceHas.html) | 0.29.2 | `BOOL itemPriceHas(uint32_t item)` |
-| [`spawnObject`](https://projects.ethanaldrich.net/vicehook/api/c/spawnObject.html) | 0.3.0 | `BOOL spawnObject(uint64_t modelKey, Vector3 pos, Object* out)` |
-| [`spawnVehicle`](https://projects.ethanaldrich.net/vicehook/api/c/spawnVehicle.html) | 0.3.0 | `BOOL spawnVehicle(uint64_t modelKey, Vector3 pos, float heading, Vehicle* out)` |
-| [`spawnPed`](https://projects.ethanaldrich.net/vicehook/api/c/spawnPed.html) | 0.3.0 | `BOOL spawnPed(uint64_t modelKey, Vector3 pos, float heading, Ped* out)` |
-| [`giveWeapon`](https://projects.ethanaldrich.net/vicehook/api/c/giveWeapon.html) | 0.6.0 | `BOOL giveWeapon(Ped ped, uint32_t weaponKey)` |
-| [`giveItem`](https://projects.ethanaldrich.net/vicehook/api/c/giveItem.html) | 0.14.0 | `BOOL giveItem(Ped ped, uint32_t itemKey, int count)` |
-| [`itemCount`](https://projects.ethanaldrich.net/vicehook/api/c/itemCount.html) | 0.19.0 | `int itemCount(Ped ped, uint32_t itemKey)` |
-| [`wardrobeItems`](https://projects.ethanaldrich.net/vicehook/api/c/wardrobeItems.html) | 0.29.2 | `int wardrobeItems(Ped ped, uint32_t* out, int cap)` |
-| [`itemAwardGrant`](https://projects.ethanaldrich.net/vicehook/api/c/itemAwardGrant.html) | 0.19.0 | `uint32_t itemAwardGrant(uint32_t award)` |
-| [`shopItemAdd`](https://projects.ethanaldrich.net/vicehook/api/c/shopItemAdd.html) | 0.19.0 | `BOOL shopItemAdd(uint32_t shop, uint32_t item, uint32_t category)` |
-| [`shopItemRemove`](https://projects.ethanaldrich.net/vicehook/api/c/shopItemRemove.html) | 0.19.0 | `BOOL shopItemRemove(uint32_t shop, uint32_t item, uint32_t category)` |
-| [`shopItems`](https://projects.ethanaldrich.net/vicehook/api/c/shopItems.html) | 0.19.0 | `int shopItems(uint32_t shop, uint32_t* out, int cap)` |
-| [`wheelItemAdd`](https://projects.ethanaldrich.net/vicehook/api/c/wheelItemAdd.html) | 0.29.2 | `BOOL wheelItemAdd(uint32_t key)` |
-| [`wheelItemRemove`](https://projects.ethanaldrich.net/vicehook/api/c/wheelItemRemove.html) | 0.29.2 | `BOOL wheelItemRemove(uint32_t key)` |
-| [`wheelItemHas`](https://projects.ethanaldrich.net/vicehook/api/c/wheelItemHas.html) | 0.29.2 | `BOOL wheelItemHas(uint32_t key)` |
-| [`worldGetAll`](https://projects.ethanaldrich.net/vicehook/api/c/worldGetAll.html) | 0.14.0 | `int worldGetAll(int kind, Entity* out, int cap)` |
-| [`poolCapacity`](https://projects.ethanaldrich.net/vicehook/api/c/poolCapacity.html) | 0.21.0 | `BOOL poolCapacity(int kind, int* used, int* max)` |
-| [`scriptSpawnCount`](https://projects.ethanaldrich.net/vicehook/api/c/scriptSpawnCount.html) | 0.22.0 | `BOOL scriptSpawnCount(int kind, int* count, int* limit)` |
-| [`scriptSpawnCounts`](https://projects.ethanaldrich.net/vicehook/api/c/scriptSpawnCounts.html) | 0.22.0 | `int scriptSpawnCounts(VhScriptSpawns* out, int cap)` |
-| [`spawnPedOutfit`](https://projects.ethanaldrich.net/vicehook/api/c/spawnPedOutfit.html) | 0.14.0 | `BOOL spawnPedOutfit(uint64_t modelKey, Vector3 pos, float heading, uint32_t outfit, Ped* out)` |
-| [`animSceneMake`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneMake.html) | 0.30.0 | `int animSceneMake(uint32_t scene, const float* origin)` |
-| [`animSceneRelease`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneRelease.html) | 0.30.0 | `BOOL animSceneRelease(int id)` |
-| [`animSceneBind`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneBind.html) | 0.30.0 | `BOOL animSceneBind(int id, uint32_t entry, Entity entity)` |
-| [`animSceneStart`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneStart.html) | 0.30.0 | `BOOL animSceneStart(int id)` |
-| [`animSceneEnter`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneEnter.html) | 0.30.0 | `BOOL animSceneEnter(int id, Ped ped, uint32_t entry)` |
-| [`animSceneState`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneState.html) | 0.30.0 | `int animSceneState(int id, uint32_t* state)` |
-| [`animSceneSet`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneSet.html) | 0.30.0 | `BOOL animSceneSet(int id, uint32_t var, int kind, double value)` |
-| [`animSceneGet`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneGet.html) | 0.30.0 | `BOOL animSceneGet(int id, uint32_t var, int kind, double* out)` |
-| [`animSceneList`](https://projects.ethanaldrich.net/vicehook/api/c/animSceneList.html) | 0.30.0 | `int animSceneList(int* out, int cap)` |
-| [`outfitSave`](https://projects.ethanaldrich.net/vicehook/api/c/outfitSave.html) | 0.14.0 | `uint32_t outfitSave(Ped ped)` |
-| [`outfitApply`](https://projects.ethanaldrich.net/vicehook/api/c/outfitApply.html) | 0.14.0 | `BOOL outfitApply(Ped ped, uint32_t outfit)` |
-| [`outfitRelease`](https://projects.ethanaldrich.net/vicehook/api/c/outfitRelease.html) | 0.14.0 | `void outfitRelease(uint32_t outfit)` |
-| [`pedsDressed`](https://projects.ethanaldrich.net/vicehook/api/c/pedsDressed.html) | 0.23.0 | `int pedsDressed(Ped* out, int cap)` |
-| [`pedWorn`](https://projects.ethanaldrich.net/vicehook/api/c/pedWorn.html) | 0.28.1 | `int pedWorn(Ped ped, VhWornPiece* out, int cap)` |
-| [`pedWornRemove`](https://projects.ethanaldrich.net/vicehook/api/c/pedWornRemove.html) | 0.28.1 | `BOOL pedWornRemove(Ped ped, uint32_t item)` |
-| [`pedWornRemoveCategories`](https://projects.ethanaldrich.net/vicehook/api/c/pedWornRemoveCategories.html) | 0.28.1 | `BOOL pedWornRemoveCategories(Ped ped, const uint32_t* categories, int count)` |
-| [`pedWornKeys`](https://projects.ethanaldrich.net/vicehook/api/c/pedWornKeys.html) | 0.29.2 | `int pedWornKeys(Ped ped, VhWornKey* out, int cap)` |
-| [`pedWornEquip`](https://projects.ethanaldrich.net/vicehook/api/c/pedWornEquip.html) | 0.29.2 | `BOOL pedWornEquip(Ped ped, const uint8_t* key)` |
-| [`pedBody`](https://projects.ethanaldrich.net/vicehook/api/c/pedBody.html) | 0.28.1 | `int pedBody(Ped ped, VhBodyControl* out, int cap)` |
-| [`pedBodySet`](https://projects.ethanaldrich.net/vicehook/api/c/pedBodySet.html) | 0.28.1 | `BOOL pedBodySet(Ped ped, uint32_t id, float value)` |
-| [`timecycleSet`](https://projects.ethanaldrich.net/vicehook/api/c/timecycleSet.html) | 0.14.0 | `BOOL timecycleSet(uint32_t modifier, float strength)` |
-| [`timecycleClear`](https://projects.ethanaldrich.net/vicehook/api/c/timecycleClear.html) | 0.14.0 | `void timecycleClear()` |
-| [`timecycleVarGet`](https://projects.ethanaldrich.net/vicehook/api/c/timecycleVarGet.html) | 0.18.0 | `BOOL timecycleVarGet(uint32_t var, float* value)` |
-| [`timecycleVarSet`](https://projects.ethanaldrich.net/vicehook/api/c/timecycleVarSet.html) | 0.18.0 | `BOOL timecycleVarSet(uint32_t var, float value)` |
-| [`timecycleVarClear`](https://projects.ethanaldrich.net/vicehook/api/c/timecycleVarClear.html) | 0.18.0 | `void timecycleVarClear(uint32_t var)` |
-| [`moneyGet`](https://projects.ethanaldrich.net/vicehook/api/c/moneyGet.html) | 0.14.0 | `int64_t moneyGet(int which)` |
-| [`moneyAdd`](https://projects.ethanaldrich.net/vicehook/api/c/moneyAdd.html) | 0.14.0 | `BOOL moneyAdd(int which, int64_t amount)` |
-| [`entityOwnerSet`](https://projects.ethanaldrich.net/vicehook/api/c/entityOwnerSet.html) | 0.21.0 | `BOOL entityOwnerSet(Entity entity, const char* owner)` |
-| [`entityOwnerGet`](https://projects.ethanaldrich.net/vicehook/api/c/entityOwnerGet.html) | 0.21.0 | `int entityOwnerGet(Entity entity, char* out, int cap)` |
-| [`entitiesOwnedBy`](https://projects.ethanaldrich.net/vicehook/api/c/entitiesOwnedBy.html) | 0.21.0 | `int entitiesOwnedBy(const char* owner, Entity* out, int cap)` |
+| [`pedBoneRotationSet`](https://vicehook.com/api/c/pedBoneRotationSet.html) | 0.20.0 | `BOOL pedBoneRotationSet(Ped ped, int boneTag, float x, float y, float z)` |
+| [`pedBoneRotationClear`](https://vicehook.com/api/c/pedBoneRotationClear.html) | 0.20.0 | `void pedBoneRotationClear(Ped ped, int boneTag)` |
+| [`pedBoneTransformSet`](https://vicehook.com/api/c/pedBoneTransformSet.html) | 0.28.1 | `BOOL pedBoneTransformSet(Ped ped, int boneTag, float tx, float ty, float tz, float sx, float sy, float sz)` |
+| [`pedBoneTransformClear`](https://vicehook.com/api/c/pedBoneTransformClear.html) | 0.28.1 | `void pedBoneTransformClear(Ped ped, int boneTag)` |
+| [`cameraViewMode`](https://vicehook.com/api/c/cameraViewMode.html) | 0.29.2 | `int cameraViewMode()` |
+| [`cameraViewModeSet`](https://vicehook.com/api/c/cameraViewModeSet.html) | 0.29.2 | `BOOL cameraViewModeSet(int mode)` |
+| [`weaponStatGet`](https://vicehook.com/api/c/weaponStatGet.html) | 0.29.2 | `BOOL weaponStatGet(uint32_t weapon, const char* stat, float* value)` |
+| [`weaponStatSet`](https://vicehook.com/api/c/weaponStatSet.html) | 0.29.2 | `BOOL weaponStatSet(uint32_t weapon, const char* stat, float value)` |
+| [`weaponStatClear`](https://vicehook.com/api/c/weaponStatClear.html) | 0.29.2 | `BOOL weaponStatClear(uint32_t weapon, const char* stat)` |
+| [`pedAmmo`](https://vicehook.com/api/c/pedAmmo.html) | 0.29.2 | `int pedAmmo(Ped ped, VhAmmo* out, int cap)` |
+| [`pedAmmoSet`](https://vicehook.com/api/c/pedAmmoSet.html) | 0.29.2 | `BOOL pedAmmoSet(Ped ped, uint32_t weapon, int rounds, int total)` |
+| [`itemInfoAdd`](https://vicehook.com/api/c/itemInfoAdd.html) | 0.29.2 | `BOOL itemInfoAdd(uint32_t newKey, uint32_t cloneKey)` |
+| [`itemInfoRemove`](https://vicehook.com/api/c/itemInfoRemove.html) | 0.29.2 | `BOOL itemInfoRemove(uint32_t key)` |
+| [`itemInfoHas`](https://vicehook.com/api/c/itemInfoHas.html) | 0.29.2 | `BOOL itemInfoHas(uint32_t key)` |
+| [`awardAdd`](https://vicehook.com/api/c/awardAdd.html) | 0.29.2 | `BOOL awardAdd(uint32_t newKey, uint32_t item, uint32_t like)` |
+| [`awardRemove`](https://vicehook.com/api/c/awardRemove.html) | 0.29.2 | `BOOL awardRemove(uint32_t key)` |
+| [`awardHas`](https://vicehook.com/api/c/awardHas.html) | 0.29.2 | `BOOL awardHas(uint32_t key)` |
+| [`itemPriceAdd`](https://vicehook.com/api/c/itemPriceAdd.html) | 0.29.2 | `BOOL itemPriceAdd(uint32_t item, uint32_t like)` |
+| [`itemPriceRemove`](https://vicehook.com/api/c/itemPriceRemove.html) | 0.29.2 | `BOOL itemPriceRemove(uint32_t item)` |
+| [`itemPriceHas`](https://vicehook.com/api/c/itemPriceHas.html) | 0.29.2 | `BOOL itemPriceHas(uint32_t item)` |
+| [`spawnObject`](https://vicehook.com/api/c/spawnObject.html) | 0.3.0 | `BOOL spawnObject(uint64_t modelKey, Vector3 pos, Object* out)` |
+| [`spawnVehicle`](https://vicehook.com/api/c/spawnVehicle.html) | 0.3.0 | `BOOL spawnVehicle(uint64_t modelKey, Vector3 pos, float heading, Vehicle* out)` |
+| [`spawnPed`](https://vicehook.com/api/c/spawnPed.html) | 0.3.0 | `BOOL spawnPed(uint64_t modelKey, Vector3 pos, float heading, Ped* out)` |
+| [`giveWeapon`](https://vicehook.com/api/c/giveWeapon.html) | 0.6.0 | `BOOL giveWeapon(Ped ped, uint32_t weaponKey)` |
+| [`giveItem`](https://vicehook.com/api/c/giveItem.html) | 0.14.0 | `BOOL giveItem(Ped ped, uint32_t itemKey, int count)` |
+| [`itemCount`](https://vicehook.com/api/c/itemCount.html) | 0.19.0 | `int itemCount(Ped ped, uint32_t itemKey)` |
+| [`wardrobeItems`](https://vicehook.com/api/c/wardrobeItems.html) | 0.29.2 | `int wardrobeItems(Ped ped, uint32_t* out, int cap)` |
+| [`itemAwardGrant`](https://vicehook.com/api/c/itemAwardGrant.html) | 0.19.0 | `uint32_t itemAwardGrant(uint32_t award)` |
+| [`shopItemAdd`](https://vicehook.com/api/c/shopItemAdd.html) | 0.19.0 | `BOOL shopItemAdd(uint32_t shop, uint32_t item, uint32_t category)` |
+| [`shopItemRemove`](https://vicehook.com/api/c/shopItemRemove.html) | 0.19.0 | `BOOL shopItemRemove(uint32_t shop, uint32_t item, uint32_t category)` |
+| [`shopItems`](https://vicehook.com/api/c/shopItems.html) | 0.19.0 | `int shopItems(uint32_t shop, uint32_t* out, int cap)` |
+| [`wheelItemAdd`](https://vicehook.com/api/c/wheelItemAdd.html) | 0.29.2 | `BOOL wheelItemAdd(uint32_t key)` |
+| [`wheelItemRemove`](https://vicehook.com/api/c/wheelItemRemove.html) | 0.29.2 | `BOOL wheelItemRemove(uint32_t key)` |
+| [`wheelItemHas`](https://vicehook.com/api/c/wheelItemHas.html) | 0.29.2 | `BOOL wheelItemHas(uint32_t key)` |
+| [`worldGetAll`](https://vicehook.com/api/c/worldGetAll.html) | 0.14.0 | `int worldGetAll(int kind, Entity* out, int cap)` |
+| [`poolCapacity`](https://vicehook.com/api/c/poolCapacity.html) | 0.21.0 | `BOOL poolCapacity(int kind, int* used, int* max)` |
+| [`scriptSpawnCount`](https://vicehook.com/api/c/scriptSpawnCount.html) | 0.22.0 | `BOOL scriptSpawnCount(int kind, int* count, int* limit)` |
+| [`scriptSpawnCounts`](https://vicehook.com/api/c/scriptSpawnCounts.html) | 0.22.0 | `int scriptSpawnCounts(VhScriptSpawns* out, int cap)` |
+| [`spawnPedOutfit`](https://vicehook.com/api/c/spawnPedOutfit.html) | 0.14.0 | `BOOL spawnPedOutfit(uint64_t modelKey, Vector3 pos, float heading, uint32_t outfit, Ped* out)` |
+| [`animSceneMake`](https://vicehook.com/api/c/animSceneMake.html) | 0.30.0 | `int animSceneMake(uint32_t scene, const float* origin)` |
+| [`animSceneRelease`](https://vicehook.com/api/c/animSceneRelease.html) | 0.30.0 | `BOOL animSceneRelease(int id)` |
+| [`animSceneBind`](https://vicehook.com/api/c/animSceneBind.html) | 0.30.0 | `BOOL animSceneBind(int id, uint32_t entry, Entity entity)` |
+| [`animSceneStart`](https://vicehook.com/api/c/animSceneStart.html) | 0.30.0 | `BOOL animSceneStart(int id)` |
+| [`animSceneEnter`](https://vicehook.com/api/c/animSceneEnter.html) | 0.30.0 | `BOOL animSceneEnter(int id, Ped ped, uint32_t entry)` |
+| [`animSceneState`](https://vicehook.com/api/c/animSceneState.html) | 0.30.0 | `int animSceneState(int id, uint32_t* state)` |
+| [`animSceneSet`](https://vicehook.com/api/c/animSceneSet.html) | 0.30.0 | `BOOL animSceneSet(int id, uint32_t var, int kind, double value)` |
+| [`animSceneGet`](https://vicehook.com/api/c/animSceneGet.html) | 0.30.0 | `BOOL animSceneGet(int id, uint32_t var, int kind, double* out)` |
+| [`animSceneList`](https://vicehook.com/api/c/animSceneList.html) | 0.30.0 | `int animSceneList(int* out, int cap)` |
+| [`outfitSave`](https://vicehook.com/api/c/outfitSave.html) | 0.14.0 | `uint32_t outfitSave(Ped ped)` |
+| [`outfitApply`](https://vicehook.com/api/c/outfitApply.html) | 0.14.0 | `BOOL outfitApply(Ped ped, uint32_t outfit)` |
+| [`outfitRelease`](https://vicehook.com/api/c/outfitRelease.html) | 0.14.0 | `void outfitRelease(uint32_t outfit)` |
+| [`pedsDressed`](https://vicehook.com/api/c/pedsDressed.html) | 0.23.0 | `int pedsDressed(Ped* out, int cap)` |
+| [`pedWorn`](https://vicehook.com/api/c/pedWorn.html) | 0.28.1 | `int pedWorn(Ped ped, VhWornPiece* out, int cap)` |
+| [`pedWornRemove`](https://vicehook.com/api/c/pedWornRemove.html) | 0.28.1 | `BOOL pedWornRemove(Ped ped, uint32_t item)` |
+| [`pedWornRemoveCategories`](https://vicehook.com/api/c/pedWornRemoveCategories.html) | 0.28.1 | `BOOL pedWornRemoveCategories(Ped ped, const uint32_t* categories, int count)` |
+| [`pedWornKeys`](https://vicehook.com/api/c/pedWornKeys.html) | 0.29.2 | `int pedWornKeys(Ped ped, VhWornKey* out, int cap)` |
+| [`pedWornEquip`](https://vicehook.com/api/c/pedWornEquip.html) | 0.29.2 | `BOOL pedWornEquip(Ped ped, const uint8_t* key)` |
+| [`pedBody`](https://vicehook.com/api/c/pedBody.html) | 0.28.1 | `int pedBody(Ped ped, VhBodyControl* out, int cap)` |
+| [`pedBodySet`](https://vicehook.com/api/c/pedBodySet.html) | 0.28.1 | `BOOL pedBodySet(Ped ped, uint32_t id, float value)` |
+| [`timecycleSet`](https://vicehook.com/api/c/timecycleSet.html) | 0.14.0 | `BOOL timecycleSet(uint32_t modifier, float strength)` |
+| [`timecycleClear`](https://vicehook.com/api/c/timecycleClear.html) | 0.14.0 | `void timecycleClear()` |
+| [`timecycleVarGet`](https://vicehook.com/api/c/timecycleVarGet.html) | 0.18.0 | `BOOL timecycleVarGet(uint32_t var, float* value)` |
+| [`timecycleVarSet`](https://vicehook.com/api/c/timecycleVarSet.html) | 0.18.0 | `BOOL timecycleVarSet(uint32_t var, float value)` |
+| [`timecycleVarClear`](https://vicehook.com/api/c/timecycleVarClear.html) | 0.18.0 | `void timecycleVarClear(uint32_t var)` |
+| [`moneyGet`](https://vicehook.com/api/c/moneyGet.html) | 0.14.0 | `int64_t moneyGet(int which)` |
+| [`moneyAdd`](https://vicehook.com/api/c/moneyAdd.html) | 0.14.0 | `BOOL moneyAdd(int which, int64_t amount)` |
+| [`entityOwnerSet`](https://vicehook.com/api/c/entityOwnerSet.html) | 0.21.0 | `BOOL entityOwnerSet(Entity entity, const char* owner)` |
+| [`entityOwnerGet`](https://vicehook.com/api/c/entityOwnerGet.html) | 0.21.0 | `int entityOwnerGet(Entity entity, char* out, int cap)` |
+| [`entitiesOwnedBy`](https://vicehook.com/api/c/entitiesOwnedBy.html) | 0.21.0 | `int entitiesOwnedBy(const char* owner, Entity* out, int cap)` |

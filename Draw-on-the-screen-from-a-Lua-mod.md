@@ -332,31 +332,31 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.text_width`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.text_width.html) |  | `number` |
-| [`vh.texture`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.texture.html) |  | `integer?` |
-| [`vh.thumb`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.thumb.html) | `kind: "vehicle"\|"weapon"\|"ped"`, `key: string`, `size?: integer` | `integer?, string?` |
-| [`vh.draw.rect`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.rect.html) |  |  |
-| [`vh.draw.line`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.line.html) |  |  |
-| [`vh.draw.poly`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.poly.html) |  |  |
-| [`vh.draw.text`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.text.html) |  |  |
-| [`vh.draw.image`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.image.html) |  |  |
-| [`vh.draw.text_styled`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.text_styled.html) |  |  |
-| [`vh.draw.layer`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.layer.html) |  |  |
-| [`vh.draw.blur`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.blur.html) |  |  |
-| [`vh.draw.gradient`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.gradient.html) | `across: boolean?`, `radius: number?`, `line: number?` |  |
-| [`vh.draw.game_text`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.game_text.html) |  |  |
-| [`vh.draw.image_part`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.image_part.html) |  |  |
-| [`vh.draw.image_part_sdf`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.image_part_sdf.html) |  |  |
-| [`vh.font`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.font.html) |  |  |
-| [`vh.pixels`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pixels.html) |  |  |
-| [`vh.screen`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.screen.html) |  |  |
-| [`vh.layer_begin`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.layer_begin.html) | `layer?: integer` | `integer?` |
-| [`vh.layer_end`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.layer_end.html) |  |  |
-| [`vh.layer_free`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.layer_free.html) |  | `boolean` |
-| [`vh.text_style`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.text_style.html) | `fields: vh.TextStyleFields` | `integer?` |
-| [`vh.game_atlas`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_atlas.html) | `font?: string`, `size?: integer` | `vh.Atlas?, string?` |
-| [`vh.game_atlas_sdf`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_atlas_sdf.html) | `font?: string` | `vh.Atlas?, string?` |
-| [`vh.game_atlas_glyph`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_atlas_glyph.html) | `ch: string\|integer`, `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
-| [`vh.game_atlas_icon`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_atlas_icon.html) | `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
-| [`vh.draw.clip`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.clip.html) |  |  |
-| [`vh.draw.outline`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.draw.outline.html) |  |  |
+| [`vh.text_width`](https://vicehook.com/api/lua/vh.text_width.html) |  | `number` |
+| [`vh.texture`](https://vicehook.com/api/lua/vh.texture.html) |  | `integer?` |
+| [`vh.thumb`](https://vicehook.com/api/lua/vh.thumb.html) | `kind: "vehicle"\|"weapon"\|"ped"`, `key: string`, `size?: integer` | `integer?, string?` |
+| [`vh.draw.rect`](https://vicehook.com/api/lua/vh.draw.rect.html) |  |  |
+| [`vh.draw.line`](https://vicehook.com/api/lua/vh.draw.line.html) |  |  |
+| [`vh.draw.poly`](https://vicehook.com/api/lua/vh.draw.poly.html) |  |  |
+| [`vh.draw.text`](https://vicehook.com/api/lua/vh.draw.text.html) |  |  |
+| [`vh.draw.image`](https://vicehook.com/api/lua/vh.draw.image.html) |  |  |
+| [`vh.draw.text_styled`](https://vicehook.com/api/lua/vh.draw.text_styled.html) |  |  |
+| [`vh.draw.layer`](https://vicehook.com/api/lua/vh.draw.layer.html) |  |  |
+| [`vh.draw.blur`](https://vicehook.com/api/lua/vh.draw.blur.html) |  |  |
+| [`vh.draw.gradient`](https://vicehook.com/api/lua/vh.draw.gradient.html) | `across: boolean?`, `radius: number?`, `line: number?` |  |
+| [`vh.draw.game_text`](https://vicehook.com/api/lua/vh.draw.game_text.html) |  |  |
+| [`vh.draw.image_part`](https://vicehook.com/api/lua/vh.draw.image_part.html) |  |  |
+| [`vh.draw.image_part_sdf`](https://vicehook.com/api/lua/vh.draw.image_part_sdf.html) |  |  |
+| [`vh.font`](https://vicehook.com/api/lua/vh.font.html) |  |  |
+| [`vh.pixels`](https://vicehook.com/api/lua/vh.pixels.html) |  |  |
+| [`vh.screen`](https://vicehook.com/api/lua/vh.screen.html) |  |  |
+| [`vh.layer_begin`](https://vicehook.com/api/lua/vh.layer_begin.html) | `layer?: integer` | `integer?` |
+| [`vh.layer_end`](https://vicehook.com/api/lua/vh.layer_end.html) |  |  |
+| [`vh.layer_free`](https://vicehook.com/api/lua/vh.layer_free.html) |  | `boolean` |
+| [`vh.text_style`](https://vicehook.com/api/lua/vh.text_style.html) | `fields: vh.TextStyleFields` | `integer?` |
+| [`vh.game_atlas`](https://vicehook.com/api/lua/vh.game_atlas.html) | `font?: string`, `size?: integer` | `vh.Atlas?, string?` |
+| [`vh.game_atlas_sdf`](https://vicehook.com/api/lua/vh.game_atlas_sdf.html) | `font?: string` | `vh.Atlas?, string?` |
+| [`vh.game_atlas_glyph`](https://vicehook.com/api/lua/vh.game_atlas_glyph.html) | `ch: string\|integer`, `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
+| [`vh.game_atlas_icon`](https://vicehook.com/api/lua/vh.game_atlas_icon.html) | `atlas?: vh.Atlas` | `vh.AtlasPlace?` |
+| [`vh.draw.clip`](https://vicehook.com/api/lua/vh.draw.clip.html) |  |  |
+| [`vh.draw.outline`](https://vicehook.com/api/lua/vh.draw.outline.html) |  |  |

@@ -175,11 +175,11 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.notify`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.notify.html) | `text: string` |  |
-| [`vh.log`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.log.html) |  |  |
-| [`vh.version`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.version.html) |  | `string` |
-| [`vh.session`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.session.html) |  | `integer` |
-| [`vh.has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.has.html) |  | `boolean` |
-| [`vh.perf`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.perf.html) | `reset: "reset"?` | `number` |
-| [`vh.platform`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.platform.html) |  |  |
-| [`vh.stats`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.stats.html) |  |  |
+| [`vh.notify`](https://vicehook.com/api/lua/vh.notify.html) | `text: string` |  |
+| [`vh.log`](https://vicehook.com/api/lua/vh.log.html) |  |  |
+| [`vh.version`](https://vicehook.com/api/lua/vh.version.html) |  | `string` |
+| [`vh.session`](https://vicehook.com/api/lua/vh.session.html) |  | `integer` |
+| [`vh.has`](https://vicehook.com/api/lua/vh.has.html) |  | `boolean` |
+| [`vh.perf`](https://vicehook.com/api/lua/vh.perf.html) | `reset: "reset"?` | `number` |
+| [`vh.platform`](https://vicehook.com/api/lua/vh.platform.html) |  |  |
+| [`vh.stats`](https://vicehook.com/api/lua/vh.stats.html) |  |  |

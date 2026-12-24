@@ -207,15 +207,15 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`eventSubscribe`](https://projects.ethanaldrich.net/vicehook/api/c/eventSubscribe.html) | 0.12.0 | `int eventSubscribe(HMODULE module, const char* name, VhEventHandler handler, void* ctx)` |
-| [`eventUnsubscribe`](https://projects.ethanaldrich.net/vicehook/api/c/eventUnsubscribe.html) | 0.12.0 | `BOOL eventUnsubscribe(int id)` |
-| [`eventEmit`](https://projects.ethanaldrich.net/vicehook/api/c/eventEmit.html) | 0.12.0 | `BOOL eventEmit(const char* name, const char* json)` |
-| [`audioPlay`](https://projects.ethanaldrich.net/vicehook/api/c/audioPlay.html) | 0.14.0 | `int audioPlay(const wchar_t* path, float volume, BOOL loop)` |
-| [`audioPlayAt`](https://projects.ethanaldrich.net/vicehook/api/c/audioPlayAt.html) | 0.14.0 | `int audioPlayAt(const wchar_t* path, Vector3 pos, float range, float volume, BOOL loop)` |
-| [`audioError`](https://projects.ethanaldrich.net/vicehook/api/c/audioError.html) | 0.14.0 | `int audioError(char* out, int cap)` |
-| [`audioStop`](https://projects.ethanaldrich.net/vicehook/api/c/audioStop.html) | 0.14.0 | `BOOL audioStop(int id)` |
-| [`audioVolume`](https://projects.ethanaldrich.net/vicehook/api/c/audioVolume.html) | 0.14.0 | `BOOL audioVolume(int id, float volume)` |
-| [`audioPlaying`](https://projects.ethanaldrich.net/vicehook/api/c/audioPlaying.html) | 0.14.0 | `int audioPlaying(int id)` |
-| [`audioState`](https://projects.ethanaldrich.net/vicehook/api/c/audioState.html) | 0.14.0 | `BOOL audioState(int id, uint64_t* samplesPlayed, float* volume)` |
-| [`audioMove`](https://projects.ethanaldrich.net/vicehook/api/c/audioMove.html) | 0.16.0 | `BOOL audioMove(int id, Vector3 pos)` |
-| [`logLine`](https://projects.ethanaldrich.net/vicehook/api/c/logLine.html) | 0.1.0 | `void logLine(const char* utf8)` |
+| [`eventSubscribe`](https://vicehook.com/api/c/eventSubscribe.html) | 0.12.0 | `int eventSubscribe(HMODULE module, const char* name, VhEventHandler handler, void* ctx)` |
+| [`eventUnsubscribe`](https://vicehook.com/api/c/eventUnsubscribe.html) | 0.12.0 | `BOOL eventUnsubscribe(int id)` |
+| [`eventEmit`](https://vicehook.com/api/c/eventEmit.html) | 0.12.0 | `BOOL eventEmit(const char* name, const char* json)` |
+| [`audioPlay`](https://vicehook.com/api/c/audioPlay.html) | 0.14.0 | `int audioPlay(const wchar_t* path, float volume, BOOL loop)` |
+| [`audioPlayAt`](https://vicehook.com/api/c/audioPlayAt.html) | 0.14.0 | `int audioPlayAt(const wchar_t* path, Vector3 pos, float range, float volume, BOOL loop)` |
+| [`audioError`](https://vicehook.com/api/c/audioError.html) | 0.14.0 | `int audioError(char* out, int cap)` |
+| [`audioStop`](https://vicehook.com/api/c/audioStop.html) | 0.14.0 | `BOOL audioStop(int id)` |
+| [`audioVolume`](https://vicehook.com/api/c/audioVolume.html) | 0.14.0 | `BOOL audioVolume(int id, float volume)` |
+| [`audioPlaying`](https://vicehook.com/api/c/audioPlaying.html) | 0.14.0 | `int audioPlaying(int id)` |
+| [`audioState`](https://vicehook.com/api/c/audioState.html) | 0.14.0 | `BOOL audioState(int id, uint64_t* samplesPlayed, float* volume)` |
+| [`audioMove`](https://vicehook.com/api/c/audioMove.html) | 0.16.0 | `BOOL audioMove(int id, Vector3 pos)` |
+| [`logLine`](https://vicehook.com/api/c/logLine.html) | 0.1.0 | `void logLine(const char* utf8)` |

@@ -160,14 +160,14 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.spawn_vehicle`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.spawn_vehicle.html) |  | `vh.Entity?` |
-| [`vh.spawn_ped`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.spawn_ped.html) |  | `vh.Entity?` |
-| [`vh.spawn_object`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.spawn_object.html) |  | `vh.Entity?` |
-| [`vh.delete_entity`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.delete_entity.html) | `entity: vh.Entity?` | `boolean` |
-| [`vh.model_key`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.model_key.html) |  | `integer` |
-| [`vh.model_name`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.model_name.html) |  | `string?, string?` |
-| [`vh.find_model`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.find_model.html) |  | `integer?, string?` |
-| [`vh.change_model`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.change_model.html) |  | `boolean` |
-| [`vh.back_to_own`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.back_to_own.html) |  | `boolean` |
-| [`vh.entity_owner`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.entity_owner.html) | `owner?: string` | `string\|boolean\|nil` |
-| [`vh.entities_owned`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.entities_owned.html) | `owner?: string` | `any[]` |
+| [`vh.spawn_vehicle`](https://vicehook.com/api/lua/vh.spawn_vehicle.html) |  | `vh.Entity?` |
+| [`vh.spawn_ped`](https://vicehook.com/api/lua/vh.spawn_ped.html) |  | `vh.Entity?` |
+| [`vh.spawn_object`](https://vicehook.com/api/lua/vh.spawn_object.html) |  | `vh.Entity?` |
+| [`vh.delete_entity`](https://vicehook.com/api/lua/vh.delete_entity.html) | `entity: vh.Entity?` | `boolean` |
+| [`vh.model_key`](https://vicehook.com/api/lua/vh.model_key.html) |  | `integer` |
+| [`vh.model_name`](https://vicehook.com/api/lua/vh.model_name.html) |  | `string?, string?` |
+| [`vh.find_model`](https://vicehook.com/api/lua/vh.find_model.html) |  | `integer?, string?` |
+| [`vh.change_model`](https://vicehook.com/api/lua/vh.change_model.html) |  | `boolean` |
+| [`vh.back_to_own`](https://vicehook.com/api/lua/vh.back_to_own.html) |  | `boolean` |
+| [`vh.entity_owner`](https://vicehook.com/api/lua/vh.entity_owner.html) | `owner?: string` | `string\|boolean\|nil` |
+| [`vh.entities_owned`](https://vicehook.com/api/lua/vh.entities_owned.html) | `owner?: string` | `any[]` |

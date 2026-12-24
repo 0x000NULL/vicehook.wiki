@@ -151,12 +151,12 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.vehicle_parts`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_parts.html) |  | `integer[], boolean` |
-| [`vh.add_part`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.add_part.html) |  | `boolean` |
-| [`vh.remove_part`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.remove_part.html) |  | `boolean` |
-| [`vh.vehicle_pedal`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_pedal.html) | `vehicle: vh.Entity`, `pedal: "gas"\|"brake"`, `value: number`, `ms?: integer` | `boolean?`, `string?` |
-| [`vh.vehicle_wheels`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_wheels.html) | `vehicle: vh.Entity` | `{radius: number, rotation_speed: number, load: number, drive_share: number, driven: boolean}[]?`, `string?` |
-| [`vh.vehicle_plate`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_plate.html) |  | `string?, string?` |
-| [`vh.vehicle_plate_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_plate_set.html) | `text: string` | `boolean?, string?` |
-| [`vh.paint_nearest`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.paint_nearest.html) | `slot: integer`, `rgb: integer\|string` | `integer?, integer\|string?, number?` |
-| [`vh.vehicle_paint_nearest`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.vehicle_paint_nearest.html) | `vehicle: vh.Entity`, `slot: integer`, `rgb: integer\|string` | `integer?, integer\|string?, number?` |
+| [`vh.vehicle_parts`](https://vicehook.com/api/lua/vh.vehicle_parts.html) |  | `integer[], boolean` |
+| [`vh.add_part`](https://vicehook.com/api/lua/vh.add_part.html) |  | `boolean` |
+| [`vh.remove_part`](https://vicehook.com/api/lua/vh.remove_part.html) |  | `boolean` |
+| [`vh.vehicle_pedal`](https://vicehook.com/api/lua/vh.vehicle_pedal.html) | `vehicle: vh.Entity`, `pedal: "gas"\|"brake"`, `value: number`, `ms?: integer` | `boolean?`, `string?` |
+| [`vh.vehicle_wheels`](https://vicehook.com/api/lua/vh.vehicle_wheels.html) | `vehicle: vh.Entity` | `{radius: number, rotation_speed: number, load: number, drive_share: number, driven: boolean}[]?`, `string?` |
+| [`vh.vehicle_plate`](https://vicehook.com/api/lua/vh.vehicle_plate.html) |  | `string?, string?` |
+| [`vh.vehicle_plate_set`](https://vicehook.com/api/lua/vh.vehicle_plate_set.html) | `text: string` | `boolean?, string?` |
+| [`vh.paint_nearest`](https://vicehook.com/api/lua/vh.paint_nearest.html) | `slot: integer`, `rgb: integer\|string` | `integer?, integer\|string?, number?` |
+| [`vh.vehicle_paint_nearest`](https://vicehook.com/api/lua/vh.vehicle_paint_nearest.html) | `vehicle: vh.Entity`, `slot: integer`, `rgb: integer\|string` | `integer?, integer\|string?, number?` |

@@ -129,6 +129,6 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`pluginsReload`](https://projects.ethanaldrich.net/vicehook/api/c/pluginsReload.html) | 0.9.0 | `void pluginsReload()` |
-| [`unloadHandlerRegister`](https://projects.ethanaldrich.net/vicehook/api/c/unloadHandlerRegister.html) | 0.10.0 | `void unloadHandlerRegister(HMODULE module, void (*handler)())` |
-| [`requestPluginReload`](https://projects.ethanaldrich.net/vicehook/api/c/requestPluginReload.html) | 0.9.1 | `void requestPluginReload()` |
+| [`pluginsReload`](https://vicehook.com/api/c/pluginsReload.html) | 0.9.0 | `void pluginsReload()` |
+| [`unloadHandlerRegister`](https://vicehook.com/api/c/unloadHandlerRegister.html) | 0.10.0 | `void unloadHandlerRegister(HMODULE module, void (*handler)())` |
+| [`requestPluginReload`](https://vicehook.com/api/c/requestPluginReload.html) | 0.9.1 | `void requestPluginReload()` |

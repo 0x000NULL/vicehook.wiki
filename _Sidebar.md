@@ -1,4 +1,4 @@
-**[ViceHook](https://projects.ethanaldrich.net/vicehook/)**
+**[ViceHook](https://vicehook.com/)**
 
 
 **Start here**

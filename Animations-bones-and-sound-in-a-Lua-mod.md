@@ -244,41 +244,41 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.audio.play`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.play.html) | `name: string`, `opts?: {volume?: number, loop?: boolean}` | `integer?, string?` |
-| [`vh.audio.play_at`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.play_at.html) | `name: string`, `pos: vh.Vector`, `range?: number`, `opts?: {volume?: number, loop?: boolean}` | `integer?, string?` |
-| [`vh.audio.stop`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.stop.html) |  | `boolean` |
-| [`vh.audio.volume`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.volume.html) | `volume: number` | `boolean` |
-| [`vh.bone_rotation`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.bone_rotation.html) | `bone: string\|integer` | `boolean?, string?` |
-| [`vh.bone_rotation_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.bone_rotation_clear.html) | `bone?: string\|integer` | `boolean` |
-| [`vh.bone_transform`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.bone_transform.html) | `bone: string\|integer` | `boolean?, string?` |
-| [`vh.bone_transform_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.bone_transform_clear.html) | `bone?: string\|integer` | `boolean` |
-| [`vh.radio.add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.radio.add.html) | `id: string`, `name: string`, `folder?: string` | `integer?, string?` |
-| [`vh.radio.remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.radio.remove.html) | `station: integer\|string` | `boolean?, string?` |
-| [`vh.radio.icon`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.radio.icon.html) | `station: integer\|string`, `key: string\|integer` | `boolean?, string?` |
-| [`vh.radio.tune`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.radio.tune.html) | `station: integer\|string` | `boolean?, string?` |
-| [`vh.radio.now`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.radio.now.html) |  | `integer?, string?` |
-| [`vh.anim_scene.make`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.make.html) | `scene: string\|integer`, `origin?: {x: number, y: number, z: number, heading: number?}` | `integer?, string?` |
-| [`vh.anim_scene.release`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.release.html) | `id: integer` | `boolean` |
-| [`vh.anim_scene.bind`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.bind.html) | `id: integer`, `entry: string\|integer`, `entity: any` | `boolean?, string?` |
-| [`vh.anim_scene.start`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.start.html) | `id: integer` | `boolean?, string?` |
-| [`vh.anim_scene.enter`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.enter.html) | `id: integer`, `ped: any`, `entry: string\|integer` | `boolean?, string?` |
-| [`vh.anim_scene.state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.state.html) | `id: integer` | `{loaded: boolean, started: boolean, playing: boolean, state: integer}?, string?` |
-| [`vh.anim_scene.list`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.list.html) |  | `integer[]` |
-| [`vh.anim_scene.has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.has.html) | `id: integer` | `boolean` |
-| [`vh.anim_scene.set_bool`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.set_bool.html) | `id: integer`, `var: string\|integer`, `value: boolean` | `boolean?, string?` |
-| [`vh.anim_scene.set_int`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.set_int.html) | `id: integer`, `var: string\|integer`, `value: integer` | `boolean?, string?` |
-| [`vh.anim_scene.set_float`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.set_float.html) | `id: integer`, `var: string\|integer`, `value: number` | `boolean?, string?` |
-| [`vh.anim_scene.set_hash`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.set_hash.html) | `id: integer`, `var: string\|integer`, `value: string\|integer` | `boolean?, string?` |
-| [`vh.anim_scene.get_bool`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.get_bool.html) | `id: integer`, `var: string\|integer` | `boolean?, string?` |
-| [`vh.anim_scene.get_int`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.get_int.html) | `id: integer`, `var: string\|integer` | `integer?, string?` |
-| [`vh.anim_scene.get_float`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.get_float.html) | `id: integer`, `var: string\|integer` | `number?, string?` |
-| [`vh.anim_scene.get_hash`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim_scene.get_hash.html) | `id: integer`, `var: string\|integer` | `integer?, string?` |
-| [`vh.audio.playing`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.playing.html) |  |  |
-| [`vh.audio.move`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.audio.move.html) |  |  |
-| [`vh.anim.exists`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.exists.html) |  |  |
-| [`vh.anim.request`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.request.html) |  |  |
-| [`vh.anim.loaded`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.loaded.html) |  |  |
-| [`vh.anim.release`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.release.html) |  |  |
-| [`vh.anim.play`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.play.html) |  |  |
-| [`vh.anim.stop`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.stop.html) |  |  |
-| [`vh.anim.playing`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.anim.playing.html) |  |  |
+| [`vh.audio.play`](https://vicehook.com/api/lua/vh.audio.play.html) | `name: string`, `opts?: {volume?: number, loop?: boolean}` | `integer?, string?` |
+| [`vh.audio.play_at`](https://vicehook.com/api/lua/vh.audio.play_at.html) | `name: string`, `pos: vh.Vector`, `range?: number`, `opts?: {volume?: number, loop?: boolean}` | `integer?, string?` |
+| [`vh.audio.stop`](https://vicehook.com/api/lua/vh.audio.stop.html) |  | `boolean` |
+| [`vh.audio.volume`](https://vicehook.com/api/lua/vh.audio.volume.html) | `volume: number` | `boolean` |
+| [`vh.bone_rotation`](https://vicehook.com/api/lua/vh.bone_rotation.html) | `bone: string\|integer` | `boolean?, string?` |
+| [`vh.bone_rotation_clear`](https://vicehook.com/api/lua/vh.bone_rotation_clear.html) | `bone?: string\|integer` | `boolean` |
+| [`vh.bone_transform`](https://vicehook.com/api/lua/vh.bone_transform.html) | `bone: string\|integer` | `boolean?, string?` |
+| [`vh.bone_transform_clear`](https://vicehook.com/api/lua/vh.bone_transform_clear.html) | `bone?: string\|integer` | `boolean` |
+| [`vh.radio.add`](https://vicehook.com/api/lua/vh.radio.add.html) | `id: string`, `name: string`, `folder?: string` | `integer?, string?` |
+| [`vh.radio.remove`](https://vicehook.com/api/lua/vh.radio.remove.html) | `station: integer\|string` | `boolean?, string?` |
+| [`vh.radio.icon`](https://vicehook.com/api/lua/vh.radio.icon.html) | `station: integer\|string`, `key: string\|integer` | `boolean?, string?` |
+| [`vh.radio.tune`](https://vicehook.com/api/lua/vh.radio.tune.html) | `station: integer\|string` | `boolean?, string?` |
+| [`vh.radio.now`](https://vicehook.com/api/lua/vh.radio.now.html) |  | `integer?, string?` |
+| [`vh.anim_scene.make`](https://vicehook.com/api/lua/vh.anim_scene.make.html) | `scene: string\|integer`, `origin?: {x: number, y: number, z: number, heading: number?}` | `integer?, string?` |
+| [`vh.anim_scene.release`](https://vicehook.com/api/lua/vh.anim_scene.release.html) | `id: integer` | `boolean` |
+| [`vh.anim_scene.bind`](https://vicehook.com/api/lua/vh.anim_scene.bind.html) | `id: integer`, `entry: string\|integer`, `entity: any` | `boolean?, string?` |
+| [`vh.anim_scene.start`](https://vicehook.com/api/lua/vh.anim_scene.start.html) | `id: integer` | `boolean?, string?` |
+| [`vh.anim_scene.enter`](https://vicehook.com/api/lua/vh.anim_scene.enter.html) | `id: integer`, `ped: any`, `entry: string\|integer` | `boolean?, string?` |
+| [`vh.anim_scene.state`](https://vicehook.com/api/lua/vh.anim_scene.state.html) | `id: integer` | `{loaded: boolean, started: boolean, playing: boolean, state: integer}?, string?` |
+| [`vh.anim_scene.list`](https://vicehook.com/api/lua/vh.anim_scene.list.html) |  | `integer[]` |
+| [`vh.anim_scene.has`](https://vicehook.com/api/lua/vh.anim_scene.has.html) | `id: integer` | `boolean` |
+| [`vh.anim_scene.set_bool`](https://vicehook.com/api/lua/vh.anim_scene.set_bool.html) | `id: integer`, `var: string\|integer`, `value: boolean` | `boolean?, string?` |
+| [`vh.anim_scene.set_int`](https://vicehook.com/api/lua/vh.anim_scene.set_int.html) | `id: integer`, `var: string\|integer`, `value: integer` | `boolean?, string?` |
+| [`vh.anim_scene.set_float`](https://vicehook.com/api/lua/vh.anim_scene.set_float.html) | `id: integer`, `var: string\|integer`, `value: number` | `boolean?, string?` |
+| [`vh.anim_scene.set_hash`](https://vicehook.com/api/lua/vh.anim_scene.set_hash.html) | `id: integer`, `var: string\|integer`, `value: string\|integer` | `boolean?, string?` |
+| [`vh.anim_scene.get_bool`](https://vicehook.com/api/lua/vh.anim_scene.get_bool.html) | `id: integer`, `var: string\|integer` | `boolean?, string?` |
+| [`vh.anim_scene.get_int`](https://vicehook.com/api/lua/vh.anim_scene.get_int.html) | `id: integer`, `var: string\|integer` | `integer?, string?` |
+| [`vh.anim_scene.get_float`](https://vicehook.com/api/lua/vh.anim_scene.get_float.html) | `id: integer`, `var: string\|integer` | `number?, string?` |
+| [`vh.anim_scene.get_hash`](https://vicehook.com/api/lua/vh.anim_scene.get_hash.html) | `id: integer`, `var: string\|integer` | `integer?, string?` |
+| [`vh.audio.playing`](https://vicehook.com/api/lua/vh.audio.playing.html) |  |  |
+| [`vh.audio.move`](https://vicehook.com/api/lua/vh.audio.move.html) |  |  |
+| [`vh.anim.exists`](https://vicehook.com/api/lua/vh.anim.exists.html) |  |  |
+| [`vh.anim.request`](https://vicehook.com/api/lua/vh.anim.request.html) |  |  |
+| [`vh.anim.loaded`](https://vicehook.com/api/lua/vh.anim.loaded.html) |  |  |
+| [`vh.anim.release`](https://vicehook.com/api/lua/vh.anim.release.html) |  |  |
+| [`vh.anim.play`](https://vicehook.com/api/lua/vh.anim.play.html) |  |  |
+| [`vh.anim.stop`](https://vicehook.com/api/lua/vh.anim.stop.html) |  |  |
+| [`vh.anim.playing`](https://vicehook.com/api/lua/vh.anim.playing.html) |  |  |

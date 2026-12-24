@@ -143,15 +143,15 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.ticks`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ticks.html) |  | `integer` |
-| [`vh.after`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.after.html) |  | `integer` |
-| [`vh.every`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.every.html) |  | `integer` |
-| [`vh.cancel`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.cancel.html) |  | `boolean` |
-| [`vh.wait`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.wait.html) | `ms?: integer` |  |
-| [`vh.game_time`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_time.html) |  | `integer` |
-| [`vh.on`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.on.html) | `fn: fun(name: string, value: any)` | `integer` |
-| [`vh.off`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.off.html) |  | `boolean` |
-| [`vh.emit`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.emit.html) |  | `boolean` |
-| [`vh.hold_saves`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hold_saves.html) |  | `integer?` |
-| [`vh.autosave_running`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.autosave_running.html) |  | `boolean?` |
-| [`vh.cancel_all`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.cancel_all.html) |  |  |
+| [`vh.ticks`](https://vicehook.com/api/lua/vh.ticks.html) |  | `integer` |
+| [`vh.after`](https://vicehook.com/api/lua/vh.after.html) |  | `integer` |
+| [`vh.every`](https://vicehook.com/api/lua/vh.every.html) |  | `integer` |
+| [`vh.cancel`](https://vicehook.com/api/lua/vh.cancel.html) |  | `boolean` |
+| [`vh.wait`](https://vicehook.com/api/lua/vh.wait.html) | `ms?: integer` |  |
+| [`vh.game_time`](https://vicehook.com/api/lua/vh.game_time.html) |  | `integer` |
+| [`vh.on`](https://vicehook.com/api/lua/vh.on.html) | `fn: fun(name: string, value: any)` | `integer` |
+| [`vh.off`](https://vicehook.com/api/lua/vh.off.html) |  | `boolean` |
+| [`vh.emit`](https://vicehook.com/api/lua/vh.emit.html) |  | `boolean` |
+| [`vh.hold_saves`](https://vicehook.com/api/lua/vh.hold_saves.html) |  | `integer?` |
+| [`vh.autosave_running`](https://vicehook.com/api/lua/vh.autosave_running.html) |  | `boolean?` |
+| [`vh.cancel_all`](https://vicehook.com/api/lua/vh.cancel_all.html) |  |  |

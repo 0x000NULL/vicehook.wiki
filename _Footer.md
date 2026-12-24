@@ -1,1 +1,1 @@
-The same pages with a search box: [the wiki on the ViceHook site](https://projects.ethanaldrich.net/vicehook/wiki/). They are made from [docs/wiki](https://github.com/0x000NULL/vicehook/tree/main/docs/wiki), so change them there.
+The same pages with a search box: [the wiki on the ViceHook site](https://vicehook.com/wiki/). They are made from [docs/wiki](https://github.com/0x000NULL/vicehook/tree/main/docs/wiki), so change them there.

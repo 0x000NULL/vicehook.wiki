@@ -211,24 +211,24 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`scriptRegister`](https://projects.ethanaldrich.net/vicehook/api/c/scriptRegister.html) | 0.1.0 | `void scriptRegister(HMODULE module, void (*main)())` |
-| [`scriptUnregister`](https://projects.ethanaldrich.net/vicehook/api/c/scriptUnregister.html) | 0.1.0 | `void scriptUnregister(HMODULE module)` |
-| [`scriptRegisterAdditionalThread`](https://projects.ethanaldrich.net/vicehook/api/c/scriptRegisterAdditionalThread.html) | 0.11.0 | `void scriptRegisterAdditionalThread(HMODULE module, void (*main)())` |
-| [`scriptWait`](https://projects.ethanaldrich.net/vicehook/api/c/scriptWait.html) | 0.1.0 | `void scriptWait(DWORD ms)` |
-| [`nativeInit`](https://projects.ethanaldrich.net/vicehook/api/c/nativeInit.html) | 0.1.0 | `void nativeInit(uint64_t id)` |
-| [`nativePush64`](https://projects.ethanaldrich.net/vicehook/api/c/nativePush64.html) | 0.1.0 | `void nativePush64(uint64_t cell)` |
-| [`nativeCall`](https://projects.ethanaldrich.net/vicehook/api/c/nativeCall.html) | 0.1.0 | `uint64_t* nativeCall()` |
-| [`nativeExists`](https://projects.ethanaldrich.net/vicehook/api/c/nativeExists.html) | 0.1.0 | `BOOL nativeExists(uint64_t id)` |
-| [`addStoryCash`](https://projects.ethanaldrich.net/vicehook/api/c/addStoryCash.html) | 0.5.0 | `BOOL addStoryCash()` |
-| [`flowRun`](https://projects.ethanaldrich.net/vicehook/api/c/flowRun.html) | 0.6.0 | `int flowRun(const char* line, char* out, int cap)` |
-| [`getFlowState`](https://projects.ethanaldrich.net/vicehook/api/c/getFlowState.html) | 0.10.0 | `BOOL getFlowState(VhFlow* out)` |
-| [`setFlowRunning`](https://projects.ethanaldrich.net/vicehook/api/c/setFlowRunning.html) | 0.10.0 | `BOOL setFlowRunning(BOOL run)` |
-| [`getFlowActiveNodes`](https://projects.ethanaldrich.net/vicehook/api/c/getFlowActiveNodes.html) | 0.10.0 | `int getFlowActiveNodes(uint32_t* out, int cap)` |
-| [`holdGameSaves`](https://projects.ethanaldrich.net/vicehook/api/c/holdGameSaves.html) | 0.9.1 | `uint32_t holdGameSaves(DWORD ms)` |
-| [`dropHeldSaves`](https://projects.ethanaldrich.net/vicehook/api/c/dropHeldSaves.html) | 0.9.1 | `void dropHeldSaves(uint32_t bits)` |
-| [`autosaveRunning`](https://projects.ethanaldrich.net/vicehook/api/c/autosaveRunning.html) | 0.9.1 | `int autosaveRunning()` |
-| [`nativeWatch`](https://projects.ethanaldrich.net/vicehook/api/c/nativeWatch.html) | 0.10.0 | `BOOL nativeWatch(uint64_t id, NativeWatcher watcher)` |
-| [`scriptList`](https://projects.ethanaldrich.net/vicehook/api/c/scriptList.html) | 0.19.0 | `int scriptList(uint32_t* ids, uint32_t* hashes, int cap)` |
-| [`scriptStatics`](https://projects.ethanaldrich.net/vicehook/api/c/scriptStatics.html) | 0.19.0 | `void* scriptStatics(uint32_t threadId, uint32_t module)` |
-| [`scriptFunctionCall`](https://projects.ethanaldrich.net/vicehook/api/c/scriptFunctionCall.html) | 0.19.0 | `BOOL scriptFunctionCall(uint32_t program, uint32_t offset, const uint64_t* args, int argc, uint64_t* ret, int retc)` |
-| [`scriptNativeAs`](https://projects.ethanaldrich.net/vicehook/api/c/scriptNativeAs.html) | 0.19.0 | `BOOL scriptNativeAs(uint32_t threadId, uint64_t native, const uint64_t* args, int argc, uint64_t* ret, int retc)` |
+| [`scriptRegister`](https://vicehook.com/api/c/scriptRegister.html) | 0.1.0 | `void scriptRegister(HMODULE module, void (*main)())` |
+| [`scriptUnregister`](https://vicehook.com/api/c/scriptUnregister.html) | 0.1.0 | `void scriptUnregister(HMODULE module)` |
+| [`scriptRegisterAdditionalThread`](https://vicehook.com/api/c/scriptRegisterAdditionalThread.html) | 0.11.0 | `void scriptRegisterAdditionalThread(HMODULE module, void (*main)())` |
+| [`scriptWait`](https://vicehook.com/api/c/scriptWait.html) | 0.1.0 | `void scriptWait(DWORD ms)` |
+| [`nativeInit`](https://vicehook.com/api/c/nativeInit.html) | 0.1.0 | `void nativeInit(uint64_t id)` |
+| [`nativePush64`](https://vicehook.com/api/c/nativePush64.html) | 0.1.0 | `void nativePush64(uint64_t cell)` |
+| [`nativeCall`](https://vicehook.com/api/c/nativeCall.html) | 0.1.0 | `uint64_t* nativeCall()` |
+| [`nativeExists`](https://vicehook.com/api/c/nativeExists.html) | 0.1.0 | `BOOL nativeExists(uint64_t id)` |
+| [`addStoryCash`](https://vicehook.com/api/c/addStoryCash.html) | 0.5.0 | `BOOL addStoryCash()` |
+| [`flowRun`](https://vicehook.com/api/c/flowRun.html) | 0.6.0 | `int flowRun(const char* line, char* out, int cap)` |
+| [`getFlowState`](https://vicehook.com/api/c/getFlowState.html) | 0.10.0 | `BOOL getFlowState(VhFlow* out)` |
+| [`setFlowRunning`](https://vicehook.com/api/c/setFlowRunning.html) | 0.10.0 | `BOOL setFlowRunning(BOOL run)` |
+| [`getFlowActiveNodes`](https://vicehook.com/api/c/getFlowActiveNodes.html) | 0.10.0 | `int getFlowActiveNodes(uint32_t* out, int cap)` |
+| [`holdGameSaves`](https://vicehook.com/api/c/holdGameSaves.html) | 0.9.1 | `uint32_t holdGameSaves(DWORD ms)` |
+| [`dropHeldSaves`](https://vicehook.com/api/c/dropHeldSaves.html) | 0.9.1 | `void dropHeldSaves(uint32_t bits)` |
+| [`autosaveRunning`](https://vicehook.com/api/c/autosaveRunning.html) | 0.9.1 | `int autosaveRunning()` |
+| [`nativeWatch`](https://vicehook.com/api/c/nativeWatch.html) | 0.10.0 | `BOOL nativeWatch(uint64_t id, NativeWatcher watcher)` |
+| [`scriptList`](https://vicehook.com/api/c/scriptList.html) | 0.19.0 | `int scriptList(uint32_t* ids, uint32_t* hashes, int cap)` |
+| [`scriptStatics`](https://vicehook.com/api/c/scriptStatics.html) | 0.19.0 | `void* scriptStatics(uint32_t threadId, uint32_t module)` |
+| [`scriptFunctionCall`](https://vicehook.com/api/c/scriptFunctionCall.html) | 0.19.0 | `BOOL scriptFunctionCall(uint32_t program, uint32_t offset, const uint64_t* args, int argc, uint64_t* ret, int retc)` |
+| [`scriptNativeAs`](https://vicehook.com/api/c/scriptNativeAs.html) | 0.19.0 | `BOOL scriptNativeAs(uint32_t threadId, uint64_t native, const uint64_t* args, int argc, uint64_t* ret, int retc)` |

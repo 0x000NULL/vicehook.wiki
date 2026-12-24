@@ -32,7 +32,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
 
 ## What you need
 
-Most of this page needs `vicerpf.exe`. [vicerpf](https://projects.ethanaldrich.net/vicerpf/) is a separate tool that reads and builds the game's archives. ViceHook's zip has a copy of it, and `install.bat` puts that in `%LOCALAPPDATA%\ViceHook\vicerpf`.
+Most of this page needs `vicerpf.exe`. [vicerpf](https://vicehook.com/vicerpf/) is a separate tool that reads and builds the game's archives. ViceHook's zip has a copy of it, and `install.bat` puts that in `%LOCALAPPDATA%\ViceHook\vicerpf`.
 
 ViceHook looks for `vicerpf.exe` in three places:
 
@@ -254,18 +254,18 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`catalogGet`](https://projects.ethanaldrich.net/vicehook/api/c/catalogGet.html) | 0.21.0 | `int catalogGet(const char* kind, char* out, int cap)` |
-| [`catalogGetError`](https://projects.ethanaldrich.net/vicehook/api/c/catalogGetError.html) | 0.21.0 | `int catalogGetError(char* out, int cap)` |
-| [`thumbGet`](https://projects.ethanaldrich.net/vicehook/api/c/thumbGet.html) | 0.22.0 | `int thumbGet(const char* kind, const char* key, int size)` |
-| [`thumbGetError`](https://projects.ethanaldrich.net/vicehook/api/c/thumbGetError.html) | 0.22.0 | `int thumbGetError(char* out, int cap)` |
-| [`streamFiles`](https://projects.ethanaldrich.net/vicehook/api/c/streamFiles.html) | 0.19.0 | `int streamFiles(uint32_t type, VhStreamFile* out, int cap)` |
-| [`textureSwapAdd`](https://projects.ethanaldrich.net/vicehook/api/c/textureSwapAdd.html) | 0.25.0 | `int textureSwapAdd(const char* store, uint64_t offset, uint32_t storedSize, uint32_t size, const void* bytes)` |
-| [`textureSwapRemove`](https://projects.ethanaldrich.net/vicehook/api/c/textureSwapRemove.html) | 0.25.0 | `BOOL textureSwapRemove(int id)` |
-| [`textureReplace`](https://projects.ethanaldrich.net/vicehook/api/c/textureReplace.html) | 0.25.0 | `int textureReplace(const char* store, uint64_t key, const char* png)` |
-| [`textureSwapReads`](https://projects.ethanaldrich.net/vicehook/api/c/textureSwapReads.html) | 0.25.0 | `int textureSwapReads(int id)` |
-| [`rpfModInstall`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModInstall.html) | 0.13.0 | `int rpfModInstall(const char* utf8Path)` |
-| [`rpfModUninstall`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModUninstall.html) | 0.13.0 | `int rpfModUninstall(const char* utf8Name)` |
-| [`rpfModList`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModList.html) | 0.13.0 | `int rpfModList()` |
-| [`rpfModJobState`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModJobState.html) | 0.13.0 | `int rpfModJobState(int job)` |
-| [`rpfModJobOutput`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModJobOutput.html) | 0.13.0 | `int rpfModJobOutput(int job, char* out, int cap)` |
-| [`rpfModInfo`](https://projects.ethanaldrich.net/vicehook/api/c/rpfModInfo.html) | 0.13.0 | `int rpfModInfo(char* out, int cap)` |
+| [`catalogGet`](https://vicehook.com/api/c/catalogGet.html) | 0.21.0 | `int catalogGet(const char* kind, char* out, int cap)` |
+| [`catalogGetError`](https://vicehook.com/api/c/catalogGetError.html) | 0.21.0 | `int catalogGetError(char* out, int cap)` |
+| [`thumbGet`](https://vicehook.com/api/c/thumbGet.html) | 0.22.0 | `int thumbGet(const char* kind, const char* key, int size)` |
+| [`thumbGetError`](https://vicehook.com/api/c/thumbGetError.html) | 0.22.0 | `int thumbGetError(char* out, int cap)` |
+| [`streamFiles`](https://vicehook.com/api/c/streamFiles.html) | 0.19.0 | `int streamFiles(uint32_t type, VhStreamFile* out, int cap)` |
+| [`textureSwapAdd`](https://vicehook.com/api/c/textureSwapAdd.html) | 0.25.0 | `int textureSwapAdd(const char* store, uint64_t offset, uint32_t storedSize, uint32_t size, const void* bytes)` |
+| [`textureSwapRemove`](https://vicehook.com/api/c/textureSwapRemove.html) | 0.25.0 | `BOOL textureSwapRemove(int id)` |
+| [`textureReplace`](https://vicehook.com/api/c/textureReplace.html) | 0.25.0 | `int textureReplace(const char* store, uint64_t key, const char* png)` |
+| [`textureSwapReads`](https://vicehook.com/api/c/textureSwapReads.html) | 0.25.0 | `int textureSwapReads(int id)` |
+| [`rpfModInstall`](https://vicehook.com/api/c/rpfModInstall.html) | 0.13.0 | `int rpfModInstall(const char* utf8Path)` |
+| [`rpfModUninstall`](https://vicehook.com/api/c/rpfModUninstall.html) | 0.13.0 | `int rpfModUninstall(const char* utf8Name)` |
+| [`rpfModList`](https://vicehook.com/api/c/rpfModList.html) | 0.13.0 | `int rpfModList()` |
+| [`rpfModJobState`](https://vicehook.com/api/c/rpfModJobState.html) | 0.13.0 | `int rpfModJobState(int job)` |
+| [`rpfModJobOutput`](https://vicehook.com/api/c/rpfModJobOutput.html) | 0.13.0 | `int rpfModJobOutput(int job, char* out, int cap)` |
+| [`rpfModInfo`](https://vicehook.com/api/c/rpfModInfo.html) | 0.13.0 | `int rpfModInfo(char* out, int cap)` |

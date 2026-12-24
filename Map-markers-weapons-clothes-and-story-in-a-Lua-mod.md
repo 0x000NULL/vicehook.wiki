@@ -323,61 +323,61 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.marker_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_add.html) |  | `integer?` |
-| [`vh.marker_add_for`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_add_for.html) |  | `integer?` |
-| [`vh.marker_move`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_move.html) |  | `boolean` |
-| [`vh.marker_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_remove.html) |  | `boolean` |
-| [`vh.marker_name`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_name.html) |  | `boolean` |
-| [`vh.marker_sprite`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_sprite.html) | `sprite: integer\|string` | `boolean` |
-| [`vh.marker_colour`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_colour.html) | `colour?: integer\|"red"\|"green"\|"light_blue"\|"yellow"\|"gold"\|"orange"\|"purple"\|"pink"\|"white"\|"grey"` | `boolean` |
-| [`vh.marker_scale`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_scale.html) |  | `boolean` |
-| [`vh.marker_info`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.marker_info.html) |  | `{style: integer, sprite: integer, category: integer, scale: number}?` |
-| [`vh.flow_state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.flow_state.html) |  | `{running: boolean, ticking: boolean, busy: boolean, active: integer}?` |
-| [`vh.flow_active`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.flow_active.html) |  | `integer[]?` |
-| [`vh.flow`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.flow.html) |  | `boolean, string` |
-| [`vh.give_weapon`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.give_weapon.html) |  | `boolean` |
-| [`vh.wheel_item_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.wheel_item_add.html) | `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.wheel_item_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.wheel_item_remove.html) | `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.wheel_item_has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.wheel_item_has.html) | `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.ped_worn`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_worn.html) | `ped: vh.Entity` | `{item: integer, category: integer}[]?`, `string?` |
-| [`vh.ped_worn_keys`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_worn_keys.html) | `ped: vh.Entity` | `{item: integer, category: integer, key?: string}[]?`, `string?` |
-| [`vh.ped_worn_equip`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_worn_equip.html) | `ped: vh.Entity`, `key: string` | `boolean?`, `string?` |
-| [`vh.ped_worn_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_worn_remove.html) | `ped: vh.Entity`, `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.ped_worn_remove_categories`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_worn_remove_categories.html) | `ped: vh.Entity`, `categories: (integer\|string)[]` | `boolean?`, `string?` |
-| [`vh.ped_body`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_body.html) | `ped: vh.Entity` | `{id: integer, value: number}[]?`, `string?` |
-| [`vh.ped_body_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_body_set.html) | `ped: vh.Entity`, `id: integer\|string`, `value: number` | `boolean?`, `string?` |
-| [`vh.timecycle_var`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.timecycle_var.html) | `var: string\|integer` | `number?` |
-| [`vh.timecycle_var_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.timecycle_var_set.html) | `var: string\|integer` | `boolean` |
-| [`vh.timecycle_var_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.timecycle_var_clear.html) | `var?: string\|integer` | `boolean` |
-| [`vh.game_field`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_field.html) | `entity: vh.Entity?`, `name: string` | `number?`, `string?` |
-| [`vh.game_field_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_field_set.html) | `entity: vh.Entity?`, `name: string`, `value: number` | `boolean` |
-| [`vh.game_field_info`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_field_info.html) | `name: string` | `boolean`, `string` |
-| [`vh.camera_view_mode`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.camera_view_mode.html) |  | `integer?`, `string?` |
-| [`vh.camera_view_mode_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.camera_view_mode_set.html) | `mode: integer` | `boolean?`, `string?` |
-| [`vh.weapon_stat`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.weapon_stat.html) | `weapon: integer\|string`, `stat: string` | `number?`, `string?` |
-| [`vh.weapon_stat_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.weapon_stat_set.html) | `weapon: integer\|string`, `stat: string`, `value: number` | `boolean?`, `string?` |
-| [`vh.weapon_stat_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.weapon_stat_clear.html) | `weapon: integer\|string`, `stat?: string` | `boolean` |
-| [`vh.ped_ammo`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_ammo.html) | `ped: vh.Entity` | `{weapon: integer, magazine_size: integer, rounds: integer, total: integer}[]?`, `string?` |
-| [`vh.ped_ammo_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ped_ammo_set.html) | `ped: vh.Entity`, `weapon: integer\|string`, `rounds: integer`, `total: integer` | `boolean?`, `string?` |
-| [`vh.item_info_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_info_add.html) | `new_key: integer\|string`, `clone_key: integer\|string` | `boolean?`, `string?` |
-| [`vh.item_info_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_info_remove.html) | `key: integer\|string` | `boolean?`, `string?` |
-| [`vh.item_info_has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_info_has.html) | `key: integer\|string` | `boolean?`, `string?` |
-| [`vh.award_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.award_add.html) | `new_key: integer\|string`, `item: integer\|string`, `like: integer\|string` | `boolean?`, `string?` |
-| [`vh.award_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.award_remove.html) | `key: integer\|string` | `boolean?`, `string?` |
-| [`vh.award_has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.award_has.html) | `key: integer\|string` | `boolean?`, `string?` |
-| [`vh.item_price_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_price_add.html) | `item: integer\|string`, `like: integer\|string` | `boolean?`, `string?` |
-| [`vh.item_price_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_price_remove.html) | `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.item_price_has`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_price_has.html) | `item: integer\|string` | `boolean?`, `string?` |
-| [`vh.picture_dictionary`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.picture_dictionary.html) |  | `boolean?, string?` |
-| [`vh.map_sprite`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.map_sprite.html) |  | `integer?, string?` |
-| [`vh.map_sprite_swap`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.map_sprite_swap.html) | `sprite: string\|integer` | `boolean?, string?` |
-| [`vh.map_sprite_restore`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.map_sprite_restore.html) | `sprite?: string\|integer` | `boolean` |
-| [`vh.item_count`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_count.html) | `item: string\|integer` | `integer?` |
-| [`vh.wardrobe`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.wardrobe.html) | `ped: any` | `integer[]?, string?` |
-| [`vh.item_award`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.item_award.html) | `award: string\|integer` | `integer?` |
-| [`vh.shop_items`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.shop_items.html) | `shop: string\|integer` | `{item: integer, category: integer}[]?` |
-| [`vh.shop_item_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.shop_item_add.html) |  | `boolean` |
-| [`vh.shop_item_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.shop_item_remove.html) |  | `boolean` |
-| [`vh.shop_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.shop_clear.html) |  | `boolean` |
-| [`vh.stream_files`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.stream_files.html) | `type?: "clip_dictionary"\|integer` | `{name: string, hash: integer, type: integer, key: integer, index: integer, replaced: boolean, added: boolean}[]?, integer?` |
-| [`vh.missions`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.missions.html) |  |  |
+| [`vh.marker_add`](https://vicehook.com/api/lua/vh.marker_add.html) |  | `integer?` |
+| [`vh.marker_add_for`](https://vicehook.com/api/lua/vh.marker_add_for.html) |  | `integer?` |
+| [`vh.marker_move`](https://vicehook.com/api/lua/vh.marker_move.html) |  | `boolean` |
+| [`vh.marker_remove`](https://vicehook.com/api/lua/vh.marker_remove.html) |  | `boolean` |
+| [`vh.marker_name`](https://vicehook.com/api/lua/vh.marker_name.html) |  | `boolean` |
+| [`vh.marker_sprite`](https://vicehook.com/api/lua/vh.marker_sprite.html) | `sprite: integer\|string` | `boolean` |
+| [`vh.marker_colour`](https://vicehook.com/api/lua/vh.marker_colour.html) | `colour?: integer\|"red"\|"green"\|"light_blue"\|"yellow"\|"gold"\|"orange"\|"purple"\|"pink"\|"white"\|"grey"` | `boolean` |
+| [`vh.marker_scale`](https://vicehook.com/api/lua/vh.marker_scale.html) |  | `boolean` |
+| [`vh.marker_info`](https://vicehook.com/api/lua/vh.marker_info.html) |  | `{style: integer, sprite: integer, category: integer, scale: number}?` |
+| [`vh.flow_state`](https://vicehook.com/api/lua/vh.flow_state.html) |  | `{running: boolean, ticking: boolean, busy: boolean, active: integer}?` |
+| [`vh.flow_active`](https://vicehook.com/api/lua/vh.flow_active.html) |  | `integer[]?` |
+| [`vh.flow`](https://vicehook.com/api/lua/vh.flow.html) |  | `boolean, string` |
+| [`vh.give_weapon`](https://vicehook.com/api/lua/vh.give_weapon.html) |  | `boolean` |
+| [`vh.wheel_item_add`](https://vicehook.com/api/lua/vh.wheel_item_add.html) | `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.wheel_item_remove`](https://vicehook.com/api/lua/vh.wheel_item_remove.html) | `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.wheel_item_has`](https://vicehook.com/api/lua/vh.wheel_item_has.html) | `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.ped_worn`](https://vicehook.com/api/lua/vh.ped_worn.html) | `ped: vh.Entity` | `{item: integer, category: integer}[]?`, `string?` |
+| [`vh.ped_worn_keys`](https://vicehook.com/api/lua/vh.ped_worn_keys.html) | `ped: vh.Entity` | `{item: integer, category: integer, key?: string}[]?`, `string?` |
+| [`vh.ped_worn_equip`](https://vicehook.com/api/lua/vh.ped_worn_equip.html) | `ped: vh.Entity`, `key: string` | `boolean?`, `string?` |
+| [`vh.ped_worn_remove`](https://vicehook.com/api/lua/vh.ped_worn_remove.html) | `ped: vh.Entity`, `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.ped_worn_remove_categories`](https://vicehook.com/api/lua/vh.ped_worn_remove_categories.html) | `ped: vh.Entity`, `categories: (integer\|string)[]` | `boolean?`, `string?` |
+| [`vh.ped_body`](https://vicehook.com/api/lua/vh.ped_body.html) | `ped: vh.Entity` | `{id: integer, value: number}[]?`, `string?` |
+| [`vh.ped_body_set`](https://vicehook.com/api/lua/vh.ped_body_set.html) | `ped: vh.Entity`, `id: integer\|string`, `value: number` | `boolean?`, `string?` |
+| [`vh.timecycle_var`](https://vicehook.com/api/lua/vh.timecycle_var.html) | `var: string\|integer` | `number?` |
+| [`vh.timecycle_var_set`](https://vicehook.com/api/lua/vh.timecycle_var_set.html) | `var: string\|integer` | `boolean` |
+| [`vh.timecycle_var_clear`](https://vicehook.com/api/lua/vh.timecycle_var_clear.html) | `var?: string\|integer` | `boolean` |
+| [`vh.game_field`](https://vicehook.com/api/lua/vh.game_field.html) | `entity: vh.Entity?`, `name: string` | `number?`, `string?` |
+| [`vh.game_field_set`](https://vicehook.com/api/lua/vh.game_field_set.html) | `entity: vh.Entity?`, `name: string`, `value: number` | `boolean` |
+| [`vh.game_field_info`](https://vicehook.com/api/lua/vh.game_field_info.html) | `name: string` | `boolean`, `string` |
+| [`vh.camera_view_mode`](https://vicehook.com/api/lua/vh.camera_view_mode.html) |  | `integer?`, `string?` |
+| [`vh.camera_view_mode_set`](https://vicehook.com/api/lua/vh.camera_view_mode_set.html) | `mode: integer` | `boolean?`, `string?` |
+| [`vh.weapon_stat`](https://vicehook.com/api/lua/vh.weapon_stat.html) | `weapon: integer\|string`, `stat: string` | `number?`, `string?` |
+| [`vh.weapon_stat_set`](https://vicehook.com/api/lua/vh.weapon_stat_set.html) | `weapon: integer\|string`, `stat: string`, `value: number` | `boolean?`, `string?` |
+| [`vh.weapon_stat_clear`](https://vicehook.com/api/lua/vh.weapon_stat_clear.html) | `weapon: integer\|string`, `stat?: string` | `boolean` |
+| [`vh.ped_ammo`](https://vicehook.com/api/lua/vh.ped_ammo.html) | `ped: vh.Entity` | `{weapon: integer, magazine_size: integer, rounds: integer, total: integer}[]?`, `string?` |
+| [`vh.ped_ammo_set`](https://vicehook.com/api/lua/vh.ped_ammo_set.html) | `ped: vh.Entity`, `weapon: integer\|string`, `rounds: integer`, `total: integer` | `boolean?`, `string?` |
+| [`vh.item_info_add`](https://vicehook.com/api/lua/vh.item_info_add.html) | `new_key: integer\|string`, `clone_key: integer\|string` | `boolean?`, `string?` |
+| [`vh.item_info_remove`](https://vicehook.com/api/lua/vh.item_info_remove.html) | `key: integer\|string` | `boolean?`, `string?` |
+| [`vh.item_info_has`](https://vicehook.com/api/lua/vh.item_info_has.html) | `key: integer\|string` | `boolean?`, `string?` |
+| [`vh.award_add`](https://vicehook.com/api/lua/vh.award_add.html) | `new_key: integer\|string`, `item: integer\|string`, `like: integer\|string` | `boolean?`, `string?` |
+| [`vh.award_remove`](https://vicehook.com/api/lua/vh.award_remove.html) | `key: integer\|string` | `boolean?`, `string?` |
+| [`vh.award_has`](https://vicehook.com/api/lua/vh.award_has.html) | `key: integer\|string` | `boolean?`, `string?` |
+| [`vh.item_price_add`](https://vicehook.com/api/lua/vh.item_price_add.html) | `item: integer\|string`, `like: integer\|string` | `boolean?`, `string?` |
+| [`vh.item_price_remove`](https://vicehook.com/api/lua/vh.item_price_remove.html) | `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.item_price_has`](https://vicehook.com/api/lua/vh.item_price_has.html) | `item: integer\|string` | `boolean?`, `string?` |
+| [`vh.picture_dictionary`](https://vicehook.com/api/lua/vh.picture_dictionary.html) |  | `boolean?, string?` |
+| [`vh.map_sprite`](https://vicehook.com/api/lua/vh.map_sprite.html) |  | `integer?, string?` |
+| [`vh.map_sprite_swap`](https://vicehook.com/api/lua/vh.map_sprite_swap.html) | `sprite: string\|integer` | `boolean?, string?` |
+| [`vh.map_sprite_restore`](https://vicehook.com/api/lua/vh.map_sprite_restore.html) | `sprite?: string\|integer` | `boolean` |
+| [`vh.item_count`](https://vicehook.com/api/lua/vh.item_count.html) | `item: string\|integer` | `integer?` |
+| [`vh.wardrobe`](https://vicehook.com/api/lua/vh.wardrobe.html) | `ped: any` | `integer[]?, string?` |
+| [`vh.item_award`](https://vicehook.com/api/lua/vh.item_award.html) | `award: string\|integer` | `integer?` |
+| [`vh.shop_items`](https://vicehook.com/api/lua/vh.shop_items.html) | `shop: string\|integer` | `{item: integer, category: integer}[]?` |
+| [`vh.shop_item_add`](https://vicehook.com/api/lua/vh.shop_item_add.html) |  | `boolean` |
+| [`vh.shop_item_remove`](https://vicehook.com/api/lua/vh.shop_item_remove.html) |  | `boolean` |
+| [`vh.shop_clear`](https://vicehook.com/api/lua/vh.shop_clear.html) |  | `boolean` |
+| [`vh.stream_files`](https://vicehook.com/api/lua/vh.stream_files.html) | `type?: "clip_dictionary"\|integer` | `{name: string, hash: integer, type: integer, key: integer, index: integer, replaced: boolean, added: boolean}[]?, integer?` |
+| [`vh.missions`](https://vicehook.com/api/lua/vh.missions.html) |  |  |

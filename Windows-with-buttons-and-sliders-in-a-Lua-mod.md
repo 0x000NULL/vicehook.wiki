@@ -111,15 +111,15 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.ui.window`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.window.html) | `fn: fun()` | `boolean` |
-| [`vh.ui.focus`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.focus.html) | `title: string?` |  |
-| [`vh.ui.label`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.label.html) |  |  |
-| [`vh.ui.button`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.button.html) |  | `boolean` |
-| [`vh.ui.checkbox`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.checkbox.html) |  | `boolean` |
-| [`vh.ui.slider`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.slider.html) |  | `number` |
-| [`vh.ui.text_input`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.text_input.html) |  | `string` |
-| [`vh.ui.list`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.list.html) | `options: string[]` | `integer` |
-| [`vh.ui.separator`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.separator.html) |  |  |
-| [`vh.ui.same_line`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.same_line.html) |  |  |
-| [`vh.ui.push_color`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.push_color.html) |  |  |
-| [`vh.ui.pop_color`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui.pop_color.html) |  |  |
+| [`vh.ui.window`](https://vicehook.com/api/lua/vh.ui.window.html) | `fn: fun()` | `boolean` |
+| [`vh.ui.focus`](https://vicehook.com/api/lua/vh.ui.focus.html) | `title: string?` |  |
+| [`vh.ui.label`](https://vicehook.com/api/lua/vh.ui.label.html) |  |  |
+| [`vh.ui.button`](https://vicehook.com/api/lua/vh.ui.button.html) |  | `boolean` |
+| [`vh.ui.checkbox`](https://vicehook.com/api/lua/vh.ui.checkbox.html) |  | `boolean` |
+| [`vh.ui.slider`](https://vicehook.com/api/lua/vh.ui.slider.html) |  | `number` |
+| [`vh.ui.text_input`](https://vicehook.com/api/lua/vh.ui.text_input.html) |  | `string` |
+| [`vh.ui.list`](https://vicehook.com/api/lua/vh.ui.list.html) | `options: string[]` | `integer` |
+| [`vh.ui.separator`](https://vicehook.com/api/lua/vh.ui.separator.html) |  |  |
+| [`vh.ui.same_line`](https://vicehook.com/api/lua/vh.ui.same_line.html) |  |  |
+| [`vh.ui.push_color`](https://vicehook.com/api/lua/vh.ui.push_color.html) |  |  |
+| [`vh.ui.pop_color`](https://vicehook.com/api/lua/vh.ui.pop_color.html) |  |  |

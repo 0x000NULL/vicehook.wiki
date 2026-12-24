@@ -201,17 +201,17 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.hotkey`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hotkey.html) | `key: string`, `fn?: fun()` |  |
-| [`vh.on_frame`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.on_frame.html) | `fn: fun()` |  |
-| [`vh.key_down`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.key_down.html) |  | `boolean` |
-| [`vh.key_pressed`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.key_pressed.html) |  | `boolean` |
-| [`vh.on_key`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.on_key.html) | `fn: fun(key: string, down: boolean)` |  |
-| [`vh.pad`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pad.html) |  | `{a: boolean, b: boolean, x: boolean, y: boolean, lb: boolean, rb: boolean, up: boolean, down: boolean, left: boolean, right: boolean, start: boolean, back: boolean, ls: boolean, rs: boolean, lx: number, ly: number, rx: number, ry: number, lt: number, rt: number, buttons: integer, kind?: "xbox"\|"playstation"\|"other"}?` |
-| [`vh.mouse`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.mouse.html) |  | `{x: number, y: number, inside: boolean, left: boolean, right: boolean, middle: boolean}?` |
-| [`vh.block_input`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.block_input.html) | `what: "keyboard"\|"pad"\|string` |  |
-| [`vh.input_owner`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_owner.html) | `name: string`, `block?: string` | `integer?` |
-| [`vh.input_owner_close`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_owner_close.html) |  | `boolean` |
-| [`vh.input_is_top`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_is_top.html) |  | `boolean` |
-| [`vh.input_claim`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_claim.html) | `keys: integer[]`, `label: string?` | `integer?`, `string` |
-| [`vh.input_release`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_release.html) | `id: integer` | `boolean` |
-| [`vh.input_claims`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.input_claims.html) |  | `string` |
+| [`vh.hotkey`](https://vicehook.com/api/lua/vh.hotkey.html) | `key: string`, `fn?: fun()` |  |
+| [`vh.on_frame`](https://vicehook.com/api/lua/vh.on_frame.html) | `fn: fun()` |  |
+| [`vh.key_down`](https://vicehook.com/api/lua/vh.key_down.html) |  | `boolean` |
+| [`vh.key_pressed`](https://vicehook.com/api/lua/vh.key_pressed.html) |  | `boolean` |
+| [`vh.on_key`](https://vicehook.com/api/lua/vh.on_key.html) | `fn: fun(key: string, down: boolean)` |  |
+| [`vh.pad`](https://vicehook.com/api/lua/vh.pad.html) |  | `{a: boolean, b: boolean, x: boolean, y: boolean, lb: boolean, rb: boolean, up: boolean, down: boolean, left: boolean, right: boolean, start: boolean, back: boolean, ls: boolean, rs: boolean, lx: number, ly: number, rx: number, ry: number, lt: number, rt: number, buttons: integer, kind?: "xbox"\|"playstation"\|"other"}?` |
+| [`vh.mouse`](https://vicehook.com/api/lua/vh.mouse.html) |  | `{x: number, y: number, inside: boolean, left: boolean, right: boolean, middle: boolean}?` |
+| [`vh.block_input`](https://vicehook.com/api/lua/vh.block_input.html) | `what: "keyboard"\|"pad"\|string` |  |
+| [`vh.input_owner`](https://vicehook.com/api/lua/vh.input_owner.html) | `name: string`, `block?: string` | `integer?` |
+| [`vh.input_owner_close`](https://vicehook.com/api/lua/vh.input_owner_close.html) |  | `boolean` |
+| [`vh.input_is_top`](https://vicehook.com/api/lua/vh.input_is_top.html) |  | `boolean` |
+| [`vh.input_claim`](https://vicehook.com/api/lua/vh.input_claim.html) | `keys: integer[]`, `label: string?` | `integer?`, `string` |
+| [`vh.input_release`](https://vicehook.com/api/lua/vh.input_release.html) | `id: integer` | `boolean` |
+| [`vh.input_claims`](https://vicehook.com/api/lua/vh.input_claims.html) |  | `string` |

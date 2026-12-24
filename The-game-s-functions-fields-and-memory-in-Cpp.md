@@ -277,15 +277,15 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`gameImageSet`](https://projects.ethanaldrich.net/vicehook/api/c/gameImageSet.html) | 0.17.0 | `BOOL gameImageSet(void* base, uint64_t size)` |
-| [`getGameBase`](https://projects.ethanaldrich.net/vicehook/api/c/getGameBase.html) | 0.1.0 | `void* getGameBase()` |
-| [`memRead`](https://projects.ethanaldrich.net/vicehook/api/c/memRead.html) | 0.12.0 | `BOOL memRead(const void* address, void* out, size_t size)` |
-| [`memWrite`](https://projects.ethanaldrich.net/vicehook/api/c/memWrite.html) | 0.12.0 | `BOOL memWrite(void* address, const void* in, size_t size)` |
-| [`hookInstall`](https://projects.ethanaldrich.net/vicehook/api/c/hookInstall.html) | 0.12.0 | `int hookInstall(HMODULE module, void* target, void* detour, void** original, const void* expected, int expectedSize)` |
-| [`hookRemove`](https://projects.ethanaldrich.net/vicehook/api/c/hookRemove.html) | 0.12.0 | `BOOL hookRemove(int id)` |
-| [`patternFind`](https://projects.ethanaldrich.net/vicehook/api/c/patternFind.html) | 0.12.0 | `void* patternFind(const char* pattern, int* count)` |
-| [`getGameImage`](https://projects.ethanaldrich.net/vicehook/api/c/getGameImage.html) | 0.12.0 | `void* getGameImage(size_t* size)` |
-| [`gameFn`](https://projects.ethanaldrich.net/vicehook/api/c/gameFn.html) | 0.20.0 | `void* gameFn(const char* name)` |
-| [`gameFieldInfo`](https://projects.ethanaldrich.net/vicehook/api/c/gameFieldInfo.html) | 0.20.0 | `int gameFieldInfo(const char* name, char* out, int cap)` |
-| [`gameFieldGet`](https://projects.ethanaldrich.net/vicehook/api/c/gameFieldGet.html) | 0.20.0 | `BOOL gameFieldGet(Entity e, const char* name, double* value)` |
-| [`gameFieldSet`](https://projects.ethanaldrich.net/vicehook/api/c/gameFieldSet.html) | 0.20.0 | `BOOL gameFieldSet(Entity e, const char* name, double value)` |
+| [`gameImageSet`](https://vicehook.com/api/c/gameImageSet.html) | 0.17.0 | `BOOL gameImageSet(void* base, uint64_t size)` |
+| [`getGameBase`](https://vicehook.com/api/c/getGameBase.html) | 0.1.0 | `void* getGameBase()` |
+| [`memRead`](https://vicehook.com/api/c/memRead.html) | 0.12.0 | `BOOL memRead(const void* address, void* out, size_t size)` |
+| [`memWrite`](https://vicehook.com/api/c/memWrite.html) | 0.12.0 | `BOOL memWrite(void* address, const void* in, size_t size)` |
+| [`hookInstall`](https://vicehook.com/api/c/hookInstall.html) | 0.12.0 | `int hookInstall(HMODULE module, void* target, void* detour, void** original, const void* expected, int expectedSize)` |
+| [`hookRemove`](https://vicehook.com/api/c/hookRemove.html) | 0.12.0 | `BOOL hookRemove(int id)` |
+| [`patternFind`](https://vicehook.com/api/c/patternFind.html) | 0.12.0 | `void* patternFind(const char* pattern, int* count)` |
+| [`getGameImage`](https://vicehook.com/api/c/getGameImage.html) | 0.12.0 | `void* getGameImage(size_t* size)` |
+| [`gameFn`](https://vicehook.com/api/c/gameFn.html) | 0.20.0 | `void* gameFn(const char* name)` |
+| [`gameFieldInfo`](https://vicehook.com/api/c/gameFieldInfo.html) | 0.20.0 | `int gameFieldInfo(const char* name, char* out, int cap)` |
+| [`gameFieldGet`](https://vicehook.com/api/c/gameFieldGet.html) | 0.20.0 | `BOOL gameFieldGet(Entity e, const char* name, double* value)` |
+| [`gameFieldSet`](https://vicehook.com/api/c/gameFieldSet.html) | 0.20.0 | `BOOL gameFieldSet(Entity e, const char* name, double value)` |

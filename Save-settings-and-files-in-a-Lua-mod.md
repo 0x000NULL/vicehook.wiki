@@ -148,13 +148,13 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.read_file`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.read_file.html) | `name: string` | `string?` |
-| [`vh.write_file`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.write_file.html) | `name: string`, `text: string` |  |
-| [`vh.settings`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.settings.html) | `list: {key: string, label: string, default: any, options: any[]?, min: number?, max: number?, step: number?}[]`, `on_change: fun(key: string, value: any)?` | `table<string, any>` |
-| [`vh.json.encode`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.json.encode.html) |  | `string` |
-| [`vh.json.decode`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.json.decode.html) |  | `any, string?` |
-| [`vh.store.get`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.store.get.html) |  | `any` |
-| [`vh.store.set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.store.set.html) |  |  |
-| [`vh.store.delete`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.store.delete.html) |  |  |
-| [`vh.store.keys`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.store.keys.html) |  |  |
-| [`vh.store.clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.store.clear.html) |  |  |
+| [`vh.read_file`](https://vicehook.com/api/lua/vh.read_file.html) | `name: string` | `string?` |
+| [`vh.write_file`](https://vicehook.com/api/lua/vh.write_file.html) | `name: string`, `text: string` |  |
+| [`vh.settings`](https://vicehook.com/api/lua/vh.settings.html) | `list: {key: string, label: string, default: any, options: any[]?, min: number?, max: number?, step: number?}[]`, `on_change: fun(key: string, value: any)?` | `table<string, any>` |
+| [`vh.json.encode`](https://vicehook.com/api/lua/vh.json.encode.html) |  | `string` |
+| [`vh.json.decode`](https://vicehook.com/api/lua/vh.json.decode.html) |  | `any, string?` |
+| [`vh.store.get`](https://vicehook.com/api/lua/vh.store.get.html) |  | `any` |
+| [`vh.store.set`](https://vicehook.com/api/lua/vh.store.set.html) |  |  |
+| [`vh.store.delete`](https://vicehook.com/api/lua/vh.store.delete.html) |  |  |
+| [`vh.store.keys`](https://vicehook.com/api/lua/vh.store.keys.html) |  |  |
+| [`vh.store.clear`](https://vicehook.com/api/lua/vh.store.clear.html) |  |  |

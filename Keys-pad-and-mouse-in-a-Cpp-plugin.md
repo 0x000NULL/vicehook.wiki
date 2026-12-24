@@ -172,23 +172,23 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`keyboardHandlerRegister`](https://projects.ethanaldrich.net/vicehook/api/c/keyboardHandlerRegister.html) | 0.1.0 | `void keyboardHandlerRegister(KeyboardHandler handler)` |
-| [`keyboardHandlerUnregister`](https://projects.ethanaldrich.net/vicehook/api/c/keyboardHandlerUnregister.html) | 0.1.0 | `void keyboardHandlerUnregister(KeyboardHandler handler)` |
-| [`blockGameInput`](https://projects.ethanaldrich.net/vicehook/api/c/blockGameInput.html) | 0.2.0 | `void blockGameInput(uint32_t what)` |
-| [`blockGameKey`](https://projects.ethanaldrich.net/vicehook/api/c/blockGameKey.html) | 0.9.0 | `void blockGameKey(int vk)` |
-| [`holdGamePad`](https://projects.ethanaldrich.net/vicehook/api/c/holdGamePad.html) | 0.31.0 | `BOOL holdGamePad(HMODULE module, const char* owner, uint32_t mask)` |
-| [`keyToText`](https://projects.ethanaldrich.net/vicehook/api/c/keyToText.html) | 0.10.0 | `int keyToText(DWORD vk, char* out, int cap)` |
-| [`getPadState`](https://projects.ethanaldrich.net/vicehook/api/c/getPadState.html) | 0.6.0 | `BOOL getPadState(VhPad* out)` |
-| [`getPadKind`](https://projects.ethanaldrich.net/vicehook/api/c/getPadKind.html) | 0.12.0 | `int getPadKind()` |
-| [`getMouseState`](https://projects.ethanaldrich.net/vicehook/api/c/getMouseState.html) | 0.12.0 | `BOOL getMouseState(VhMouse* out)` |
-| [`inputClaim`](https://projects.ethanaldrich.net/vicehook/api/c/inputClaim.html) | 0.20.0 | `int inputClaim(HMODULE module, const char* owner, const int* keys, int count, const char* label)` |
-| [`inputRelease`](https://projects.ethanaldrich.net/vicehook/api/c/inputRelease.html) | 0.20.0 | `void inputRelease(int id)` |
-| [`inputConflicts`](https://projects.ethanaldrich.net/vicehook/api/c/inputConflicts.html) | 0.20.0 | `int inputConflicts(int id, char* out, int cap)` |
-| [`inputClaimsText`](https://projects.ethanaldrich.net/vicehook/api/c/inputClaimsText.html) | 0.20.0 | `int inputClaimsText(char* out, int cap)` |
-| [`inputOwnerPush`](https://projects.ethanaldrich.net/vicehook/api/c/inputOwnerPush.html) | 0.21.0 | `int inputOwnerPush(HMODULE module, const char* name, uint32_t block)` |
-| [`inputOwnerPop`](https://projects.ethanaldrich.net/vicehook/api/c/inputOwnerPop.html) | 0.21.0 | `BOOL inputOwnerPop(int id)` |
-| [`inputOwnerIsTop`](https://projects.ethanaldrich.net/vicehook/api/c/inputOwnerIsTop.html) | 0.21.0 | `BOOL inputOwnerIsTop(int id)` |
-| [`inputOwnerTop`](https://projects.ethanaldrich.net/vicehook/api/c/inputOwnerTop.html) | 0.21.0 | `int inputOwnerTop(char* name, int cap)` |
-| [`getHookKey`](https://projects.ethanaldrich.net/vicehook/api/c/getHookKey.html) | 0.9.1 | `int getHookKey(int which)` |
-| [`setHookKey`](https://projects.ethanaldrich.net/vicehook/api/c/setHookKey.html) | 0.9.1 | `BOOL setHookKey(int which, int vk)` |
-| [`gameInView`](https://projects.ethanaldrich.net/vicehook/api/c/gameInView.html) | 0.9.1 | `BOOL gameInView()` |
+| [`keyboardHandlerRegister`](https://vicehook.com/api/c/keyboardHandlerRegister.html) | 0.1.0 | `void keyboardHandlerRegister(KeyboardHandler handler)` |
+| [`keyboardHandlerUnregister`](https://vicehook.com/api/c/keyboardHandlerUnregister.html) | 0.1.0 | `void keyboardHandlerUnregister(KeyboardHandler handler)` |
+| [`blockGameInput`](https://vicehook.com/api/c/blockGameInput.html) | 0.2.0 | `void blockGameInput(uint32_t what)` |
+| [`blockGameKey`](https://vicehook.com/api/c/blockGameKey.html) | 0.9.0 | `void blockGameKey(int vk)` |
+| [`holdGamePad`](https://vicehook.com/api/c/holdGamePad.html) | 0.31.0 | `BOOL holdGamePad(HMODULE module, const char* owner, uint32_t mask)` |
+| [`keyToText`](https://vicehook.com/api/c/keyToText.html) | 0.10.0 | `int keyToText(DWORD vk, char* out, int cap)` |
+| [`getPadState`](https://vicehook.com/api/c/getPadState.html) | 0.6.0 | `BOOL getPadState(VhPad* out)` |
+| [`getPadKind`](https://vicehook.com/api/c/getPadKind.html) | 0.12.0 | `int getPadKind()` |
+| [`getMouseState`](https://vicehook.com/api/c/getMouseState.html) | 0.12.0 | `BOOL getMouseState(VhMouse* out)` |
+| [`inputClaim`](https://vicehook.com/api/c/inputClaim.html) | 0.20.0 | `int inputClaim(HMODULE module, const char* owner, const int* keys, int count, const char* label)` |
+| [`inputRelease`](https://vicehook.com/api/c/inputRelease.html) | 0.20.0 | `void inputRelease(int id)` |
+| [`inputConflicts`](https://vicehook.com/api/c/inputConflicts.html) | 0.20.0 | `int inputConflicts(int id, char* out, int cap)` |
+| [`inputClaimsText`](https://vicehook.com/api/c/inputClaimsText.html) | 0.20.0 | `int inputClaimsText(char* out, int cap)` |
+| [`inputOwnerPush`](https://vicehook.com/api/c/inputOwnerPush.html) | 0.21.0 | `int inputOwnerPush(HMODULE module, const char* name, uint32_t block)` |
+| [`inputOwnerPop`](https://vicehook.com/api/c/inputOwnerPop.html) | 0.21.0 | `BOOL inputOwnerPop(int id)` |
+| [`inputOwnerIsTop`](https://vicehook.com/api/c/inputOwnerIsTop.html) | 0.21.0 | `BOOL inputOwnerIsTop(int id)` |
+| [`inputOwnerTop`](https://vicehook.com/api/c/inputOwnerTop.html) | 0.21.0 | `int inputOwnerTop(char* name, int cap)` |
+| [`getHookKey`](https://vicehook.com/api/c/getHookKey.html) | 0.9.1 | `int getHookKey(int which)` |
+| [`setHookKey`](https://vicehook.com/api/c/setHookKey.html) | 0.9.1 | `BOOL setHookKey(int which, int vk)` |
+| [`gameInView`](https://vicehook.com/api/c/gameInView.html) | 0.9.1 | `BOOL gameInView()` |

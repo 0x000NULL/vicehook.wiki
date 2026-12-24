@@ -192,11 +192,11 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.native`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.native.html) | `name: vh.NativeName\|integer` | `any` |
-| [`vh.buffer`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.buffer.html) |  | `vh.Buffer` |
-| [`vh.joaat`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.joaat.html) | `exact: boolean?` | `integer` |
-| [`vh.model_hash`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.model_hash.html) |  | `integer` |
-| [`vh.mem_read`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.mem_read.html) |  | `string?` |
-| [`vh.game_base`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.game_base.html) |  | `integer` |
-| [`vh.native_id`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.native_id.html) |  |  |
-| [`vh.mem_string`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.mem_string.html) |  |  |
+| [`vh.native`](https://vicehook.com/api/lua/vh.native.html) | `name: vh.NativeName\|integer` | `any` |
+| [`vh.buffer`](https://vicehook.com/api/lua/vh.buffer.html) |  | `vh.Buffer` |
+| [`vh.joaat`](https://vicehook.com/api/lua/vh.joaat.html) | `exact: boolean?` | `integer` |
+| [`vh.model_hash`](https://vicehook.com/api/lua/vh.model_hash.html) |  | `integer` |
+| [`vh.mem_read`](https://vicehook.com/api/lua/vh.mem_read.html) |  | `string?` |
+| [`vh.game_base`](https://vicehook.com/api/lua/vh.game_base.html) |  | `integer` |
+| [`vh.native_id`](https://vicehook.com/api/lua/vh.native_id.html) |  |  |
+| [`vh.mem_string`](https://vicehook.com/api/lua/vh.mem_string.html) |  |  |

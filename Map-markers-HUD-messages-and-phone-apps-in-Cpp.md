@@ -348,53 +348,53 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`mapMarkerAdd`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerAdd.html) | 0.10.0 | `int mapMarkerAdd(Vector3 pos, uint32_t style)` |
-| [`mapMarkerAddForEntity`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerAddForEntity.html) | 0.10.0 | `int mapMarkerAddForEntity(Entity entity, uint32_t style)` |
-| [`mapMarkerMove`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerMove.html) | 0.10.0 | `BOOL mapMarkerMove(int id, Vector3 pos)` |
-| [`mapMarkerRemove`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerRemove.html) | 0.10.0 | `BOOL mapMarkerRemove(int id)` |
-| [`mapMarkerName`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerName.html) | 0.10.0 | `BOOL mapMarkerName(int id, uint32_t label)` |
-| [`mapMarkerSprite`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerSprite.html) | 0.14.0 | `BOOL mapMarkerSprite(int id, uint32_t sprite)` |
-| [`mapMarkerColour`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerColour.html) | 0.14.0 | `BOOL mapMarkerColour(int id, uint32_t colour)` |
-| [`mapMarkerScale`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerScale.html) | 0.14.0 | `BOOL mapMarkerScale(int id, float scale)` |
-| [`mapMarkerInfo`](https://projects.ethanaldrich.net/vicehook/api/c/mapMarkerInfo.html) | 0.14.0 | `BOOL mapMarkerInfo(int id, VhMarkerInfo* out)` |
-| [`pictureDictionaryLoad`](https://projects.ethanaldrich.net/vicehook/api/c/pictureDictionaryLoad.html) | 0.20.0 | `int pictureDictionaryLoad(const char* dictionary)` |
-| [`mapSpriteAdd`](https://projects.ethanaldrich.net/vicehook/api/c/mapSpriteAdd.html) | 0.20.0 | `uint32_t mapSpriteAdd(const char* dictionary, const char* texture)` |
-| [`mapSpriteSwap`](https://projects.ethanaldrich.net/vicehook/api/c/mapSpriteSwap.html) | 0.20.0 | `BOOL mapSpriteSwap(uint32_t sprite, const char* dictionary, const char* texture)` |
-| [`mapSpriteRestore`](https://projects.ethanaldrich.net/vicehook/api/c/mapSpriteRestore.html) | 0.20.0 | `void mapSpriteRestore(uint32_t sprite)` |
-| [`uiPictureSwap`](https://projects.ethanaldrich.net/vicehook/api/c/uiPictureSwap.html) | 0.20.0 | `BOOL uiPictureSwap(uint64_t key, const char* dictionary, const char* texture)` |
-| [`uiPictureRestore`](https://projects.ethanaldrich.net/vicehook/api/c/uiPictureRestore.html) | 0.20.0 | `void uiPictureRestore(uint64_t key)` |
-| [`hudObjective`](https://projects.ethanaldrich.net/vicehook/api/c/hudObjective.html) | 0.14.0 | `BOOL hudObjective(const char* text, int ms)` |
-| [`hudObjectiveClear`](https://projects.ethanaldrich.net/vicehook/api/c/hudObjectiveClear.html) | 0.14.0 | `BOOL hudObjectiveClear()` |
-| [`hudObjectiveGet`](https://projects.ethanaldrich.net/vicehook/api/c/hudObjectiveGet.html) | 0.14.0 | `int hudObjectiveGet(char* out, int cap)` |
-| [`hudHint`](https://projects.ethanaldrich.net/vicehook/api/c/hudHint.html) | 0.14.0 | `int hudHint(const char* title, const char* body, float seconds)` |
-| [`hudHintClear`](https://projects.ethanaldrich.net/vicehook/api/c/hudHintClear.html) | 0.14.0 | `void hudHintClear(int id)` |
-| [`hudMessageStatus`](https://projects.ethanaldrich.net/vicehook/api/c/hudMessageStatus.html) | 0.14.0 | `int hudMessageStatus(int id)` |
-| [`hudSubtitle`](https://projects.ethanaldrich.net/vicehook/api/c/hudSubtitle.html) | 0.14.0 | `uint32_t hudSubtitle(const char* text, int ms)` |
-| [`hudSubtitleClear`](https://projects.ethanaldrich.net/vicehook/api/c/hudSubtitleClear.html) | 0.14.0 | `BOOL hudSubtitleClear(uint32_t handle)` |
-| [`hudSubtitleCount`](https://projects.ethanaldrich.net/vicehook/api/c/hudSubtitleCount.html) | 0.14.0 | `int hudSubtitleCount()` |
-| [`hudNotice`](https://projects.ethanaldrich.net/vicehook/api/c/hudNotice.html) | 0.14.0 | `int hudNotice(int kind, const char* text, float seconds)` |
-| [`hudNoticeClear`](https://projects.ethanaldrich.net/vicehook/api/c/hudNoticeClear.html) | 0.14.0 | `void hudNoticeClear(int kind, int id)` |
-| [`hudPrompt`](https://projects.ethanaldrich.net/vicehook/api/c/hudPrompt.html) | 0.14.0 | `int hudPrompt(const char* text)` |
-| [`hudPromptFor`](https://projects.ethanaldrich.net/vicehook/api/c/hudPromptFor.html) | 0.16.0 | `int hudPromptFor(const char* text, uint32_t controlAction)` |
-| [`hudPromptPressed`](https://projects.ethanaldrich.net/vicehook/api/c/hudPromptPressed.html) | 0.14.0 | `BOOL hudPromptPressed(int handle)` |
-| [`hudPromptShown`](https://projects.ethanaldrich.net/vicehook/api/c/hudPromptShown.html) | 0.14.0 | `BOOL hudPromptShown(int handle)` |
-| [`hudPromptDelete`](https://projects.ethanaldrich.net/vicehook/api/c/hudPromptDelete.html) | 0.14.0 | `void hudPromptDelete(int handle)` |
-| [`textLabelSet`](https://projects.ethanaldrich.net/vicehook/api/c/textLabelSet.html) | 0.16.0 | `BOOL textLabelSet(uint32_t label, const char* text)` |
-| [`textLabelClear`](https://projects.ethanaldrich.net/vicehook/api/c/textLabelClear.html) | 0.16.0 | `void textLabelClear(uint32_t label)` |
-| [`textLabelGet`](https://projects.ethanaldrich.net/vicehook/api/c/textLabelGet.html) | 0.16.0 | `int textLabelGet(uint32_t label, char* out, int cap)` |
-| [`phoneAppAdd`](https://projects.ethanaldrich.net/vicehook/api/c/phoneAppAdd.html) | 0.10.0 | `BOOL phoneAppAdd(uint32_t id, uint64_t icon)` |
-| [`phoneAppRemove`](https://projects.ethanaldrich.net/vicehook/api/c/phoneAppRemove.html) | 0.10.0 | `BOOL phoneAppRemove(uint32_t id)` |
-| [`phoneAppShown`](https://projects.ethanaldrich.net/vicehook/api/c/phoneAppShown.html) | 0.10.0 | `int phoneAppShown(uint32_t id)` |
-| [`phoneHomeApps`](https://projects.ethanaldrich.net/vicehook/api/c/phoneHomeApps.html) | 0.26.0 | `int phoneHomeApps(uint32_t* out, int cap)` |
-| [`phoneHomeStatus`](https://projects.ethanaldrich.net/vicehook/api/c/phoneHomeStatus.html) | 0.27.0 | `int phoneHomeStatus(uint32_t* ids, uint32_t* flags, int cap)` |
-| [`phoneHomeGeneration`](https://projects.ethanaldrich.net/vicehook/api/c/phoneHomeGeneration.html) | 0.28.1 | `int phoneHomeGeneration()` |
-| [`phoneFocusedApp`](https://projects.ethanaldrich.net/vicehook/api/c/phoneFocusedApp.html) | 0.26.0 | `uint32_t phoneFocusedApp()` |
-| [`phoneThreads`](https://projects.ethanaldrich.net/vicehook/api/c/phoneThreads.html) | 0.29.2 | `int phoneThreads(VhPhoneThread* out, int cap)` |
-| [`phoneMessages`](https://projects.ethanaldrich.net/vicehook/api/c/phoneMessages.html) | 0.29.2 | `int phoneMessages(uint32_t thread, uint32_t* out, int cap)` |
-| [`phoneMessageState`](https://projects.ethanaldrich.net/vicehook/api/c/phoneMessageState.html) | 0.29.2 | `int phoneMessageState(uint32_t message)` |
-| [`phoneContacts`](https://projects.ethanaldrich.net/vicehook/api/c/phoneContacts.html) | 0.29.2 | `int phoneContacts(VhPhoneContact* out, int cap)` |
-| [`phoneSims`](https://projects.ethanaldrich.net/vicehook/api/c/phoneSims.html) | 0.29.2 | `int phoneSims(VhPhoneSim* out, int cap)` |
-| [`phoneSimThreads`](https://projects.ethanaldrich.net/vicehook/api/c/phoneSimThreads.html) | 0.29.2 | `int phoneSimThreads(uint32_t sim, uint32_t* out, int cap)` |
-| [`phoneReminders`](https://projects.ethanaldrich.net/vicehook/api/c/phoneReminders.html) | 0.30.0 | `int phoneReminders(VhPhoneReminder* out, int cap)` |
-| [`phoneScreenShow`](https://projects.ethanaldrich.net/vicehook/api/c/phoneScreenShow.html) | 0.24.0 | `BOOL phoneScreenShow(int layer)` |
-| [`phoneScreenOpen`](https://projects.ethanaldrich.net/vicehook/api/c/phoneScreenOpen.html) | 0.24.0 | `BOOL phoneScreenOpen()` |
+| [`mapMarkerAdd`](https://vicehook.com/api/c/mapMarkerAdd.html) | 0.10.0 | `int mapMarkerAdd(Vector3 pos, uint32_t style)` |
+| [`mapMarkerAddForEntity`](https://vicehook.com/api/c/mapMarkerAddForEntity.html) | 0.10.0 | `int mapMarkerAddForEntity(Entity entity, uint32_t style)` |
+| [`mapMarkerMove`](https://vicehook.com/api/c/mapMarkerMove.html) | 0.10.0 | `BOOL mapMarkerMove(int id, Vector3 pos)` |
+| [`mapMarkerRemove`](https://vicehook.com/api/c/mapMarkerRemove.html) | 0.10.0 | `BOOL mapMarkerRemove(int id)` |
+| [`mapMarkerName`](https://vicehook.com/api/c/mapMarkerName.html) | 0.10.0 | `BOOL mapMarkerName(int id, uint32_t label)` |
+| [`mapMarkerSprite`](https://vicehook.com/api/c/mapMarkerSprite.html) | 0.14.0 | `BOOL mapMarkerSprite(int id, uint32_t sprite)` |
+| [`mapMarkerColour`](https://vicehook.com/api/c/mapMarkerColour.html) | 0.14.0 | `BOOL mapMarkerColour(int id, uint32_t colour)` |
+| [`mapMarkerScale`](https://vicehook.com/api/c/mapMarkerScale.html) | 0.14.0 | `BOOL mapMarkerScale(int id, float scale)` |
+| [`mapMarkerInfo`](https://vicehook.com/api/c/mapMarkerInfo.html) | 0.14.0 | `BOOL mapMarkerInfo(int id, VhMarkerInfo* out)` |
+| [`pictureDictionaryLoad`](https://vicehook.com/api/c/pictureDictionaryLoad.html) | 0.20.0 | `int pictureDictionaryLoad(const char* dictionary)` |
+| [`mapSpriteAdd`](https://vicehook.com/api/c/mapSpriteAdd.html) | 0.20.0 | `uint32_t mapSpriteAdd(const char* dictionary, const char* texture)` |
+| [`mapSpriteSwap`](https://vicehook.com/api/c/mapSpriteSwap.html) | 0.20.0 | `BOOL mapSpriteSwap(uint32_t sprite, const char* dictionary, const char* texture)` |
+| [`mapSpriteRestore`](https://vicehook.com/api/c/mapSpriteRestore.html) | 0.20.0 | `void mapSpriteRestore(uint32_t sprite)` |
+| [`uiPictureSwap`](https://vicehook.com/api/c/uiPictureSwap.html) | 0.20.0 | `BOOL uiPictureSwap(uint64_t key, const char* dictionary, const char* texture)` |
+| [`uiPictureRestore`](https://vicehook.com/api/c/uiPictureRestore.html) | 0.20.0 | `void uiPictureRestore(uint64_t key)` |
+| [`hudObjective`](https://vicehook.com/api/c/hudObjective.html) | 0.14.0 | `BOOL hudObjective(const char* text, int ms)` |
+| [`hudObjectiveClear`](https://vicehook.com/api/c/hudObjectiveClear.html) | 0.14.0 | `BOOL hudObjectiveClear()` |
+| [`hudObjectiveGet`](https://vicehook.com/api/c/hudObjectiveGet.html) | 0.14.0 | `int hudObjectiveGet(char* out, int cap)` |
+| [`hudHint`](https://vicehook.com/api/c/hudHint.html) | 0.14.0 | `int hudHint(const char* title, const char* body, float seconds)` |
+| [`hudHintClear`](https://vicehook.com/api/c/hudHintClear.html) | 0.14.0 | `void hudHintClear(int id)` |
+| [`hudMessageStatus`](https://vicehook.com/api/c/hudMessageStatus.html) | 0.14.0 | `int hudMessageStatus(int id)` |
+| [`hudSubtitle`](https://vicehook.com/api/c/hudSubtitle.html) | 0.14.0 | `uint32_t hudSubtitle(const char* text, int ms)` |
+| [`hudSubtitleClear`](https://vicehook.com/api/c/hudSubtitleClear.html) | 0.14.0 | `BOOL hudSubtitleClear(uint32_t handle)` |
+| [`hudSubtitleCount`](https://vicehook.com/api/c/hudSubtitleCount.html) | 0.14.0 | `int hudSubtitleCount()` |
+| [`hudNotice`](https://vicehook.com/api/c/hudNotice.html) | 0.14.0 | `int hudNotice(int kind, const char* text, float seconds)` |
+| [`hudNoticeClear`](https://vicehook.com/api/c/hudNoticeClear.html) | 0.14.0 | `void hudNoticeClear(int kind, int id)` |
+| [`hudPrompt`](https://vicehook.com/api/c/hudPrompt.html) | 0.14.0 | `int hudPrompt(const char* text)` |
+| [`hudPromptFor`](https://vicehook.com/api/c/hudPromptFor.html) | 0.16.0 | `int hudPromptFor(const char* text, uint32_t controlAction)` |
+| [`hudPromptPressed`](https://vicehook.com/api/c/hudPromptPressed.html) | 0.14.0 | `BOOL hudPromptPressed(int handle)` |
+| [`hudPromptShown`](https://vicehook.com/api/c/hudPromptShown.html) | 0.14.0 | `BOOL hudPromptShown(int handle)` |
+| [`hudPromptDelete`](https://vicehook.com/api/c/hudPromptDelete.html) | 0.14.0 | `void hudPromptDelete(int handle)` |
+| [`textLabelSet`](https://vicehook.com/api/c/textLabelSet.html) | 0.16.0 | `BOOL textLabelSet(uint32_t label, const char* text)` |
+| [`textLabelClear`](https://vicehook.com/api/c/textLabelClear.html) | 0.16.0 | `void textLabelClear(uint32_t label)` |
+| [`textLabelGet`](https://vicehook.com/api/c/textLabelGet.html) | 0.16.0 | `int textLabelGet(uint32_t label, char* out, int cap)` |
+| [`phoneAppAdd`](https://vicehook.com/api/c/phoneAppAdd.html) | 0.10.0 | `BOOL phoneAppAdd(uint32_t id, uint64_t icon)` |
+| [`phoneAppRemove`](https://vicehook.com/api/c/phoneAppRemove.html) | 0.10.0 | `BOOL phoneAppRemove(uint32_t id)` |
+| [`phoneAppShown`](https://vicehook.com/api/c/phoneAppShown.html) | 0.10.0 | `int phoneAppShown(uint32_t id)` |
+| [`phoneHomeApps`](https://vicehook.com/api/c/phoneHomeApps.html) | 0.26.0 | `int phoneHomeApps(uint32_t* out, int cap)` |
+| [`phoneHomeStatus`](https://vicehook.com/api/c/phoneHomeStatus.html) | 0.27.0 | `int phoneHomeStatus(uint32_t* ids, uint32_t* flags, int cap)` |
+| [`phoneHomeGeneration`](https://vicehook.com/api/c/phoneHomeGeneration.html) | 0.28.1 | `int phoneHomeGeneration()` |
+| [`phoneFocusedApp`](https://vicehook.com/api/c/phoneFocusedApp.html) | 0.26.0 | `uint32_t phoneFocusedApp()` |
+| [`phoneThreads`](https://vicehook.com/api/c/phoneThreads.html) | 0.29.2 | `int phoneThreads(VhPhoneThread* out, int cap)` |
+| [`phoneMessages`](https://vicehook.com/api/c/phoneMessages.html) | 0.29.2 | `int phoneMessages(uint32_t thread, uint32_t* out, int cap)` |
+| [`phoneMessageState`](https://vicehook.com/api/c/phoneMessageState.html) | 0.29.2 | `int phoneMessageState(uint32_t message)` |
+| [`phoneContacts`](https://vicehook.com/api/c/phoneContacts.html) | 0.29.2 | `int phoneContacts(VhPhoneContact* out, int cap)` |
+| [`phoneSims`](https://vicehook.com/api/c/phoneSims.html) | 0.29.2 | `int phoneSims(VhPhoneSim* out, int cap)` |
+| [`phoneSimThreads`](https://vicehook.com/api/c/phoneSimThreads.html) | 0.29.2 | `int phoneSimThreads(uint32_t sim, uint32_t* out, int cap)` |
+| [`phoneReminders`](https://vicehook.com/api/c/phoneReminders.html) | 0.30.0 | `int phoneReminders(VhPhoneReminder* out, int cap)` |
+| [`phoneScreenShow`](https://vicehook.com/api/c/phoneScreenShow.html) | 0.24.0 | `BOOL phoneScreenShow(int layer)` |
+| [`phoneScreenOpen`](https://vicehook.com/api/c/phoneScreenOpen.html) | 0.24.0 | `BOOL phoneScreenOpen()` |

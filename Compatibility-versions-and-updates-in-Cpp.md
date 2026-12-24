@@ -256,24 +256,24 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`updatesState`](https://projects.ethanaldrich.net/vicehook/api/c/updatesState.html) | 0.21.0 | `int updatesState()` |
-| [`updatesAnswer`](https://projects.ethanaldrich.net/vicehook/api/c/updatesAnswer.html) | 0.21.0 | `void updatesAnswer(BOOL yes)` |
-| [`updatesCheck`](https://projects.ethanaldrich.net/vicehook/api/c/updatesCheck.html) | 0.21.0 | `BOOL updatesCheck()` |
-| [`updatesStatus`](https://projects.ethanaldrich.net/vicehook/api/c/updatesStatus.html) | 0.21.0 | `int updatesStatus(int* requests)` |
-| [`updatesList`](https://projects.ethanaldrich.net/vicehook/api/c/updatesList.html) | 0.21.0 | `int updatesList(VhUpdate* out, int cap)` |
-| [`getGameVersion`](https://projects.ethanaldrich.net/vicehook/api/c/getGameVersion.html) | 0.1.0 | `uint32_t getGameVersion()` |
-| [`getGameBuildName`](https://projects.ethanaldrich.net/vicehook/api/c/getGameBuildName.html) | 0.9.1 | `int getGameBuildName(char* out, int cap)` |
-| [`gameStoryKnown`](https://projects.ethanaldrich.net/vicehook/api/c/gameStoryKnown.html) | 0.9.1 | `bool gameStoryKnown()` |
-| [`getHookFeature`](https://projects.ethanaldrich.net/vicehook/api/c/getHookFeature.html) | 0.12.0 | `int getHookFeature(const char* name)` |
-| [`getHookVersion`](https://projects.ethanaldrich.net/vicehook/api/c/getHookVersion.html) | 0.1.0 | `uint32_t getHookVersion()` |
-| [`getNativeCount`](https://projects.ethanaldrich.net/vicehook/api/c/getNativeCount.html) | 0.9.0 | `int getNativeCount()` |
-| [`getLayerName`](https://projects.ethanaldrich.net/vicehook/api/c/getLayerName.html) | 0.9.0 | `int getLayerName(char* out, int cap)` |
-| [`getLogPath`](https://projects.ethanaldrich.net/vicehook/api/c/getLogPath.html) | 0.9.0 | `int getLogPath(char* out, int cap)` |
-| [`getPatterns`](https://projects.ethanaldrich.net/vicehook/api/c/getPatterns.html) | 0.9.0 | `int getPatterns(char* out, int cap)` |
-| [`getPluginCount`](https://projects.ethanaldrich.net/vicehook/api/c/getPluginCount.html) | 0.9.0 | `int getPluginCount()` |
-| [`getPluginTime`](https://projects.ethanaldrich.net/vicehook/api/c/getPluginTime.html) | 0.12.0 | `float getPluginTime(int index, float* most)` |
-| [`getPluginNeeds`](https://projects.ethanaldrich.net/vicehook/api/c/getPluginNeeds.html) | 0.21.0 | `int getPluginNeeds(int index, char* out, int cap)` |
-| [`getPluginInfo`](https://projects.ethanaldrich.net/vicehook/api/c/getPluginInfo.html) | 0.9.0 | `int getPluginInfo(int index, char* name, int cap, uint32_t* error)` |
-| [`getHookBuild`](https://projects.ethanaldrich.net/vicehook/api/c/getHookBuild.html) | 0.9.1 | `int getHookBuild(char* out, int cap)` |
-| [`supportBundle`](https://projects.ethanaldrich.net/vicehook/api/c/supportBundle.html) | 0.21.0 | `BOOL supportBundle(char* outPath, int cap)` |
-| [`setPerfLog`](https://projects.ethanaldrich.net/vicehook/api/c/setPerfLog.html) | 0.9.1 | `void setPerfLog(BOOL on)` |
+| [`updatesState`](https://vicehook.com/api/c/updatesState.html) | 0.21.0 | `int updatesState()` |
+| [`updatesAnswer`](https://vicehook.com/api/c/updatesAnswer.html) | 0.21.0 | `void updatesAnswer(BOOL yes)` |
+| [`updatesCheck`](https://vicehook.com/api/c/updatesCheck.html) | 0.21.0 | `BOOL updatesCheck()` |
+| [`updatesStatus`](https://vicehook.com/api/c/updatesStatus.html) | 0.21.0 | `int updatesStatus(int* requests)` |
+| [`updatesList`](https://vicehook.com/api/c/updatesList.html) | 0.21.0 | `int updatesList(VhUpdate* out, int cap)` |
+| [`getGameVersion`](https://vicehook.com/api/c/getGameVersion.html) | 0.1.0 | `uint32_t getGameVersion()` |
+| [`getGameBuildName`](https://vicehook.com/api/c/getGameBuildName.html) | 0.9.1 | `int getGameBuildName(char* out, int cap)` |
+| [`gameStoryKnown`](https://vicehook.com/api/c/gameStoryKnown.html) | 0.9.1 | `bool gameStoryKnown()` |
+| [`getHookFeature`](https://vicehook.com/api/c/getHookFeature.html) | 0.12.0 | `int getHookFeature(const char* name)` |
+| [`getHookVersion`](https://vicehook.com/api/c/getHookVersion.html) | 0.1.0 | `uint32_t getHookVersion()` |
+| [`getNativeCount`](https://vicehook.com/api/c/getNativeCount.html) | 0.9.0 | `int getNativeCount()` |
+| [`getLayerName`](https://vicehook.com/api/c/getLayerName.html) | 0.9.0 | `int getLayerName(char* out, int cap)` |
+| [`getLogPath`](https://vicehook.com/api/c/getLogPath.html) | 0.9.0 | `int getLogPath(char* out, int cap)` |
+| [`getPatterns`](https://vicehook.com/api/c/getPatterns.html) | 0.9.0 | `int getPatterns(char* out, int cap)` |
+| [`getPluginCount`](https://vicehook.com/api/c/getPluginCount.html) | 0.9.0 | `int getPluginCount()` |
+| [`getPluginTime`](https://vicehook.com/api/c/getPluginTime.html) | 0.12.0 | `float getPluginTime(int index, float* most)` |
+| [`getPluginNeeds`](https://vicehook.com/api/c/getPluginNeeds.html) | 0.21.0 | `int getPluginNeeds(int index, char* out, int cap)` |
+| [`getPluginInfo`](https://vicehook.com/api/c/getPluginInfo.html) | 0.9.0 | `int getPluginInfo(int index, char* name, int cap, uint32_t* error)` |
+| [`getHookBuild`](https://vicehook.com/api/c/getHookBuild.html) | 0.9.1 | `int getHookBuild(char* out, int cap)` |
+| [`supportBundle`](https://vicehook.com/api/c/supportBundle.html) | 0.21.0 | `BOOL supportBundle(char* outPath, int cap)` |
+| [`setPerfLog`](https://vicehook.com/api/c/setPerfLog.html) | 0.9.1 | `void setPerfLog(BOOL on)` |

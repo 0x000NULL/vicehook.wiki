@@ -231,26 +231,26 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`pauseRowAdd`](https://projects.ethanaldrich.net/vicehook/api/c/pauseRowAdd.html) | 0.28.1 | `int pauseRowAdd(const char* label, const char* text, VhPauseRowFn fn, void* ctx)` |
-| [`pauseRowRemove`](https://projects.ethanaldrich.net/vicehook/api/c/pauseRowRemove.html) | 0.28.1 | `BOOL pauseRowRemove(int id)` |
-| [`pauseRowInfo`](https://projects.ethanaldrich.net/vicehook/api/c/pauseRowInfo.html) | 0.28.1 | `BOOL pauseRowInfo(int id, VhPauseRowInfo* out)` |
-| [`pauseRowPass`](https://projects.ethanaldrich.net/vicehook/api/c/pauseRowPass.html) | 0.29.2 | `BOOL pauseRowPass(int id, BOOL pass)` |
-| [`alertOpen`](https://projects.ethanaldrich.net/vicehook/api/c/alertOpen.html) | 0.29.2 | `int alertOpen(const char* heading, const char* body, const char* buttons)` |
-| [`alertUpdate`](https://projects.ethanaldrich.net/vicehook/api/c/alertUpdate.html) | 0.29.2 | `BOOL alertUpdate(int id, const char* heading, const char* body, const char* buttons)` |
-| [`alertPoll`](https://projects.ethanaldrich.net/vicehook/api/c/alertPoll.html) | 0.29.2 | `int alertPoll(int id)` |
-| [`alertState`](https://projects.ethanaldrich.net/vicehook/api/c/alertState.html) | 0.29.2 | `int alertState(int id)` |
-| [`alertClose`](https://projects.ethanaldrich.net/vicehook/api/c/alertClose.html) | 0.29.2 | `BOOL alertClose(int id)` |
-| [`settingsSectionAdd`](https://projects.ethanaldrich.net/vicehook/api/c/settingsSectionAdd.html) | 0.29.2 | `int settingsSectionAdd(const char* label)` |
-| [`settingsSectionRemove`](https://projects.ethanaldrich.net/vicehook/api/c/settingsSectionRemove.html) | 0.29.2 | `BOOL settingsSectionRemove(int id)` |
-| [`settingsRowAdd`](https://projects.ethanaldrich.net/vicehook/api/c/settingsRowAdd.html) | 0.29.2 | `int settingsRowAdd(int section, const char* label, VhSettingsRowFn fn, void* ctx)` |
-| [`settingsRowRemove`](https://projects.ethanaldrich.net/vicehook/api/c/settingsRowRemove.html) | 0.29.2 | `BOOL settingsRowRemove(int id)` |
-| [`menuPageAdd`](https://projects.ethanaldrich.net/vicehook/api/c/menuPageAdd.html) | 0.12.0 | `int menuPageAdd(HMODULE module, const char* title)` |
-| [`menuItemAdd`](https://projects.ethanaldrich.net/vicehook/api/c/menuItemAdd.html) | 0.12.0 | `int menuItemAdd(int page, const VhMenuItem* item)` |
-| [`menuItemSet`](https://projects.ethanaldrich.net/vicehook/api/c/menuItemSet.html) | 0.12.0 | `BOOL menuItemSet(int page, int item, int value)` |
-| [`menuPageOpen`](https://projects.ethanaldrich.net/vicehook/api/c/menuPageOpen.html) | 0.12.0 | `BOOL menuPageOpen(int page)` |
-| [`menuRegistryVersion`](https://projects.ethanaldrich.net/vicehook/api/c/menuRegistryVersion.html) | 0.12.0 | `uint32_t menuRegistryVersion()` |
-| [`menuPageList`](https://projects.ethanaldrich.net/vicehook/api/c/menuPageList.html) | 0.12.0 | `int menuPageList(int* ids, int cap)` |
-| [`menuPageInfo`](https://projects.ethanaldrich.net/vicehook/api/c/menuPageInfo.html) | 0.12.0 | `int menuPageInfo(int page, char* title, int cap)` |
-| [`menuItemInfo`](https://projects.ethanaldrich.net/vicehook/api/c/menuItemInfo.html) | 0.12.0 | `int menuItemInfo(int page, int item, VhMenuItem* out, char* label, int labelCap, char* options, int optionsCap)` |
-| [`menuItemUse`](https://projects.ethanaldrich.net/vicehook/api/c/menuItemUse.html) | 0.12.0 | `BOOL menuItemUse(int page, int item, int value)` |
-| [`menuTakeOpen`](https://projects.ethanaldrich.net/vicehook/api/c/menuTakeOpen.html) | 0.12.0 | `int menuTakeOpen()` |
+| [`pauseRowAdd`](https://vicehook.com/api/c/pauseRowAdd.html) | 0.28.1 | `int pauseRowAdd(const char* label, const char* text, VhPauseRowFn fn, void* ctx)` |
+| [`pauseRowRemove`](https://vicehook.com/api/c/pauseRowRemove.html) | 0.28.1 | `BOOL pauseRowRemove(int id)` |
+| [`pauseRowInfo`](https://vicehook.com/api/c/pauseRowInfo.html) | 0.28.1 | `BOOL pauseRowInfo(int id, VhPauseRowInfo* out)` |
+| [`pauseRowPass`](https://vicehook.com/api/c/pauseRowPass.html) | 0.29.2 | `BOOL pauseRowPass(int id, BOOL pass)` |
+| [`alertOpen`](https://vicehook.com/api/c/alertOpen.html) | 0.29.2 | `int alertOpen(const char* heading, const char* body, const char* buttons)` |
+| [`alertUpdate`](https://vicehook.com/api/c/alertUpdate.html) | 0.29.2 | `BOOL alertUpdate(int id, const char* heading, const char* body, const char* buttons)` |
+| [`alertPoll`](https://vicehook.com/api/c/alertPoll.html) | 0.29.2 | `int alertPoll(int id)` |
+| [`alertState`](https://vicehook.com/api/c/alertState.html) | 0.29.2 | `int alertState(int id)` |
+| [`alertClose`](https://vicehook.com/api/c/alertClose.html) | 0.29.2 | `BOOL alertClose(int id)` |
+| [`settingsSectionAdd`](https://vicehook.com/api/c/settingsSectionAdd.html) | 0.29.2 | `int settingsSectionAdd(const char* label)` |
+| [`settingsSectionRemove`](https://vicehook.com/api/c/settingsSectionRemove.html) | 0.29.2 | `BOOL settingsSectionRemove(int id)` |
+| [`settingsRowAdd`](https://vicehook.com/api/c/settingsRowAdd.html) | 0.29.2 | `int settingsRowAdd(int section, const char* label, VhSettingsRowFn fn, void* ctx)` |
+| [`settingsRowRemove`](https://vicehook.com/api/c/settingsRowRemove.html) | 0.29.2 | `BOOL settingsRowRemove(int id)` |
+| [`menuPageAdd`](https://vicehook.com/api/c/menuPageAdd.html) | 0.12.0 | `int menuPageAdd(HMODULE module, const char* title)` |
+| [`menuItemAdd`](https://vicehook.com/api/c/menuItemAdd.html) | 0.12.0 | `int menuItemAdd(int page, const VhMenuItem* item)` |
+| [`menuItemSet`](https://vicehook.com/api/c/menuItemSet.html) | 0.12.0 | `BOOL menuItemSet(int page, int item, int value)` |
+| [`menuPageOpen`](https://vicehook.com/api/c/menuPageOpen.html) | 0.12.0 | `BOOL menuPageOpen(int page)` |
+| [`menuRegistryVersion`](https://vicehook.com/api/c/menuRegistryVersion.html) | 0.12.0 | `uint32_t menuRegistryVersion()` |
+| [`menuPageList`](https://vicehook.com/api/c/menuPageList.html) | 0.12.0 | `int menuPageList(int* ids, int cap)` |
+| [`menuPageInfo`](https://vicehook.com/api/c/menuPageInfo.html) | 0.12.0 | `int menuPageInfo(int page, char* title, int cap)` |
+| [`menuItemInfo`](https://vicehook.com/api/c/menuItemInfo.html) | 0.12.0 | `int menuItemInfo(int page, int item, VhMenuItem* out, char* label, int labelCap, char* options, int optionsCap)` |
+| [`menuItemUse`](https://vicehook.com/api/c/menuItemUse.html) | 0.12.0 | `BOOL menuItemUse(int page, int item, int value)` |
+| [`menuTakeOpen`](https://vicehook.com/api/c/menuTakeOpen.html) | 0.12.0 | `int menuTakeOpen()` |

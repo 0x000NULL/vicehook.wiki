@@ -373,53 +373,53 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.phone.show`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.show.html) | `layer: integer` | `boolean?, string?` |
-| [`vh.phone.hide`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.hide.html) |  | `boolean` |
-| [`vh.phone.is_open`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.is_open.html) |  | `boolean` |
-| [`vh.phone.screen`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.screen.html) |  | `{w: integer, h: integer}` |
-| [`vh.phone.home_apps`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.home_apps.html) |  | `integer[]?, string?` |
-| [`vh.phone.home_status`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.home_status.html) |  | `{id: integer, badge: boolean}[]?, string?` |
-| [`vh.phone.threads`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.threads.html) |  | `{thread: integer, messages: integer, newest: integer, unread: integer?}[]?, string?` |
-| [`vh.phone.messages`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.messages.html) | `thread: integer` | `integer[]?, string?` |
-| [`vh.phone.message_state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.message_state.html) | `key: integer` | `{read: boolean, reply: "none"\|"waiting"\|"replied", choice: integer?, flags: integer}?, string?` |
-| [`vh.phone.contacts`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.contacts.html) |  | `{contact: integer, sims: integer[], sim_count: integer}[]?, string?` |
-| [`vh.phone.sims`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.sims.html) |  | `{sim: integer, lead: integer?, newest: integer}[]?, string?` |
-| [`vh.phone.sim_threads`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.sim_threads.html) | `sim: integer` | `integer[]?, string?` |
-| [`vh.phone.reminders`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.reminders.html) |  | `{source: integer, title: string?, action: string?, kind: "text"\|"social"\|"news"\|nil, title_key: integer, action_key: integer?}[]?, string?` |
-| [`vh.phone.wallpaper_set`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.wallpaper_set.html) | `dictionary: string`, `texture: string` | `boolean?, string?` |
-| [`vh.phone.wallpaper_restore`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.wallpaper_restore.html) |  | `boolean` |
-| [`vh.phone.state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.state.html) |  | `{open: boolean, focused_app: integer?, focused_slot: integer?, focused_kind: string, generation: integer}?, string?` |
-| [`vh.phone.selected_app`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone.selected_app.html) |  | `integer?, string?` |
-| [`vh.pause.row_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pause.row_add.html) | `label: string`, `text: string?`, `fn: fun(id: integer)?` | `integer?, string?` |
-| [`vh.pause.row_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pause.row_remove.html) | `id: integer` | `boolean` |
-| [`vh.pause.row_state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pause.row_state.html) | `id: integer` | `{ready: boolean, in_list: boolean, focused: boolean, opened: integer, page_open: boolean}?, string?` |
-| [`vh.pause.row_pass`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.pause.row_pass.html) | `id: integer`, `on: boolean` | `boolean?, string?` |
-| [`vh.alert.open`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.alert.open.html) | `heading: string`, `body: string`, `buttons: string[]?` | `integer?, string?` |
-| [`vh.alert.update`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.alert.update.html) | `id: integer`, `heading: string?`, `body: string`, `buttons: string[]?` | `boolean?, string?` |
-| [`vh.alert.poll`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.alert.poll.html) | `id: integer` | `integer?, string?` |
-| [`vh.alert.state`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.alert.state.html) | `id: integer` | `{open: boolean, pressed: boolean}?, string?` |
-| [`vh.alert.close`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.alert.close.html) | `id: integer` | `boolean, string?` |
-| [`vh.phone_app_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone_app_add.html) |  | `boolean` |
-| [`vh.phone_app_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone_app_remove.html) |  | `boolean` |
-| [`vh.phone_app_shown`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.phone_app_shown.html) |  | `integer?` |
-| [`vh.hud.objective`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.objective.html) |  | `boolean` |
-| [`vh.hud.objective_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.objective_clear.html) |  |  |
-| [`vh.hud.objective_text`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.objective_text.html) |  | `string` |
-| [`vh.hud.hint`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.hint.html) |  | `integer?` |
-| [`vh.hud.subtitle`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.subtitle.html) |  | `integer?` |
-| [`vh.hud.tip`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.tip.html) |  | `integer?` |
-| [`vh.hud.toast`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.toast.html) |  | `integer?` |
-| [`vh.hud.prompt`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.prompt.html) |  | `integer?` |
-| [`vh.hud.pressed`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.pressed.html) |  | `boolean` |
-| [`vh.hud.choices`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.choices.html) | `choices: string[]`, `title: string?` | `integer?` |
-| [`vh.hud.chosen`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.chosen.html) |  | `integer?` |
-| [`vh.hud.clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.hud.clear.html) | `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"` |  |
-| [`vh.text_label`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.text_label.html) |  | `boolean` |
-| [`vh.text_label_clear`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.text_label_clear.html) |  |  |
-| [`vh.text_label_get`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.text_label_get.html) |  | `string?` |
-| [`vh.settings_tab_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.settings_tab_add.html) | `label: string` | `integer?, string?` |
-| [`vh.settings_tab_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.settings_tab_remove.html) | `id: integer` | `boolean` |
-| [`vh.settings_row_add`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.settings_row_add.html) | `tab: integer`, `label: string`, `fn?: fun(id: integer)` | `integer?, string?` |
-| [`vh.settings_row_remove`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.settings_row_remove.html) | `id: integer` | `boolean` |
-| [`vh.ui_picture_swap`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui_picture_swap.html) | `key: string\|integer` | `boolean?, string?` |
-| [`vh.ui_picture_restore`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.ui_picture_restore.html) | `key?: string\|integer` | `boolean` |
+| [`vh.phone.show`](https://vicehook.com/api/lua/vh.phone.show.html) | `layer: integer` | `boolean?, string?` |
+| [`vh.phone.hide`](https://vicehook.com/api/lua/vh.phone.hide.html) |  | `boolean` |
+| [`vh.phone.is_open`](https://vicehook.com/api/lua/vh.phone.is_open.html) |  | `boolean` |
+| [`vh.phone.screen`](https://vicehook.com/api/lua/vh.phone.screen.html) |  | `{w: integer, h: integer}` |
+| [`vh.phone.home_apps`](https://vicehook.com/api/lua/vh.phone.home_apps.html) |  | `integer[]?, string?` |
+| [`vh.phone.home_status`](https://vicehook.com/api/lua/vh.phone.home_status.html) |  | `{id: integer, badge: boolean}[]?, string?` |
+| [`vh.phone.threads`](https://vicehook.com/api/lua/vh.phone.threads.html) |  | `{thread: integer, messages: integer, newest: integer, unread: integer?}[]?, string?` |
+| [`vh.phone.messages`](https://vicehook.com/api/lua/vh.phone.messages.html) | `thread: integer` | `integer[]?, string?` |
+| [`vh.phone.message_state`](https://vicehook.com/api/lua/vh.phone.message_state.html) | `key: integer` | `{read: boolean, reply: "none"\|"waiting"\|"replied", choice: integer?, flags: integer}?, string?` |
+| [`vh.phone.contacts`](https://vicehook.com/api/lua/vh.phone.contacts.html) |  | `{contact: integer, sims: integer[], sim_count: integer}[]?, string?` |
+| [`vh.phone.sims`](https://vicehook.com/api/lua/vh.phone.sims.html) |  | `{sim: integer, lead: integer?, newest: integer}[]?, string?` |
+| [`vh.phone.sim_threads`](https://vicehook.com/api/lua/vh.phone.sim_threads.html) | `sim: integer` | `integer[]?, string?` |
+| [`vh.phone.reminders`](https://vicehook.com/api/lua/vh.phone.reminders.html) |  | `{source: integer, title: string?, action: string?, kind: "text"\|"social"\|"news"\|nil, title_key: integer, action_key: integer?}[]?, string?` |
+| [`vh.phone.wallpaper_set`](https://vicehook.com/api/lua/vh.phone.wallpaper_set.html) | `dictionary: string`, `texture: string` | `boolean?, string?` |
+| [`vh.phone.wallpaper_restore`](https://vicehook.com/api/lua/vh.phone.wallpaper_restore.html) |  | `boolean` |
+| [`vh.phone.state`](https://vicehook.com/api/lua/vh.phone.state.html) |  | `{open: boolean, focused_app: integer?, focused_slot: integer?, focused_kind: string, generation: integer}?, string?` |
+| [`vh.phone.selected_app`](https://vicehook.com/api/lua/vh.phone.selected_app.html) |  | `integer?, string?` |
+| [`vh.pause.row_add`](https://vicehook.com/api/lua/vh.pause.row_add.html) | `label: string`, `text: string?`, `fn: fun(id: integer)?` | `integer?, string?` |
+| [`vh.pause.row_remove`](https://vicehook.com/api/lua/vh.pause.row_remove.html) | `id: integer` | `boolean` |
+| [`vh.pause.row_state`](https://vicehook.com/api/lua/vh.pause.row_state.html) | `id: integer` | `{ready: boolean, in_list: boolean, focused: boolean, opened: integer, page_open: boolean}?, string?` |
+| [`vh.pause.row_pass`](https://vicehook.com/api/lua/vh.pause.row_pass.html) | `id: integer`, `on: boolean` | `boolean?, string?` |
+| [`vh.alert.open`](https://vicehook.com/api/lua/vh.alert.open.html) | `heading: string`, `body: string`, `buttons: string[]?` | `integer?, string?` |
+| [`vh.alert.update`](https://vicehook.com/api/lua/vh.alert.update.html) | `id: integer`, `heading: string?`, `body: string`, `buttons: string[]?` | `boolean?, string?` |
+| [`vh.alert.poll`](https://vicehook.com/api/lua/vh.alert.poll.html) | `id: integer` | `integer?, string?` |
+| [`vh.alert.state`](https://vicehook.com/api/lua/vh.alert.state.html) | `id: integer` | `{open: boolean, pressed: boolean}?, string?` |
+| [`vh.alert.close`](https://vicehook.com/api/lua/vh.alert.close.html) | `id: integer` | `boolean, string?` |
+| [`vh.phone_app_add`](https://vicehook.com/api/lua/vh.phone_app_add.html) |  | `boolean` |
+| [`vh.phone_app_remove`](https://vicehook.com/api/lua/vh.phone_app_remove.html) |  | `boolean` |
+| [`vh.phone_app_shown`](https://vicehook.com/api/lua/vh.phone_app_shown.html) |  | `integer?` |
+| [`vh.hud.objective`](https://vicehook.com/api/lua/vh.hud.objective.html) |  | `boolean` |
+| [`vh.hud.objective_clear`](https://vicehook.com/api/lua/vh.hud.objective_clear.html) |  |  |
+| [`vh.hud.objective_text`](https://vicehook.com/api/lua/vh.hud.objective_text.html) |  | `string` |
+| [`vh.hud.hint`](https://vicehook.com/api/lua/vh.hud.hint.html) |  | `integer?` |
+| [`vh.hud.subtitle`](https://vicehook.com/api/lua/vh.hud.subtitle.html) |  | `integer?` |
+| [`vh.hud.tip`](https://vicehook.com/api/lua/vh.hud.tip.html) |  | `integer?` |
+| [`vh.hud.toast`](https://vicehook.com/api/lua/vh.hud.toast.html) |  | `integer?` |
+| [`vh.hud.prompt`](https://vicehook.com/api/lua/vh.hud.prompt.html) |  | `integer?` |
+| [`vh.hud.pressed`](https://vicehook.com/api/lua/vh.hud.pressed.html) |  | `boolean` |
+| [`vh.hud.choices`](https://vicehook.com/api/lua/vh.hud.choices.html) | `choices: string[]`, `title: string?` | `integer?` |
+| [`vh.hud.chosen`](https://vicehook.com/api/lua/vh.hud.chosen.html) |  | `integer?` |
+| [`vh.hud.clear`](https://vicehook.com/api/lua/vh.hud.clear.html) | `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"` |  |
+| [`vh.text_label`](https://vicehook.com/api/lua/vh.text_label.html) |  | `boolean` |
+| [`vh.text_label_clear`](https://vicehook.com/api/lua/vh.text_label_clear.html) |  |  |
+| [`vh.text_label_get`](https://vicehook.com/api/lua/vh.text_label_get.html) |  | `string?` |
+| [`vh.settings_tab_add`](https://vicehook.com/api/lua/vh.settings_tab_add.html) | `label: string` | `integer?, string?` |
+| [`vh.settings_tab_remove`](https://vicehook.com/api/lua/vh.settings_tab_remove.html) | `id: integer` | `boolean` |
+| [`vh.settings_row_add`](https://vicehook.com/api/lua/vh.settings_row_add.html) | `tab: integer`, `label: string`, `fn?: fun(id: integer)` | `integer?, string?` |
+| [`vh.settings_row_remove`](https://vicehook.com/api/lua/vh.settings_row_remove.html) | `id: integer` | `boolean` |
+| [`vh.ui_picture_swap`](https://vicehook.com/api/lua/vh.ui_picture_swap.html) | `key: string\|integer` | `boolean?, string?` |
+| [`vh.ui_picture_restore`](https://vicehook.com/api/lua/vh.ui_picture_restore.html) | `key?: string\|integer` | `boolean` |

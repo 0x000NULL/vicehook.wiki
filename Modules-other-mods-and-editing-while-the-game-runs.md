@@ -189,8 +189,8 @@ From the type stubs an editor reads. Each name opens its own page.
 
 | Function | Takes | Gives back |
 |---|---|---|
-| [`vh.import`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.import.html) |  | `table?` |
-| [`vh.keep`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.keep.html) |  |  |
-| [`vh.kept`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.kept.html) |  | `any` |
-| [`vh.on_unload`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.on_unload.html) |  |  |
-| [`vh.imports`](https://projects.ethanaldrich.net/vicehook/api/lua/vh.imports.html) |  |  |
+| [`vh.import`](https://vicehook.com/api/lua/vh.import.html) |  | `table?` |
+| [`vh.keep`](https://vicehook.com/api/lua/vh.keep.html) |  |  |
+| [`vh.kept`](https://vicehook.com/api/lua/vh.kept.html) |  | `any` |
+| [`vh.on_unload`](https://vicehook.com/api/lua/vh.on_unload.html) |  |  |
+| [`vh.imports`](https://vicehook.com/api/lua/vh.imports.html) |  |  |

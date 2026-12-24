@@ -284,54 +284,54 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`drawRect`](https://projects.ethanaldrich.net/vicehook/api/c/drawRect.html) | 0.1.0 | `void drawRect(float x, float y, float w, float h, uint32_t rgba)` |
-| [`drawText`](https://projects.ethanaldrich.net/vicehook/api/c/drawText.html) | 0.1.0 | `void drawText(const char* utf8, float x, float y, float size, uint32_t rgba, int align)` |
-| [`getTextWidth`](https://projects.ethanaldrich.net/vicehook/api/c/getTextWidth.html) | 0.10.0 | `float getTextWidth(const char* utf8, float size)` |
-| [`createTexture`](https://projects.ethanaldrich.net/vicehook/api/c/createTexture.html) | 0.2.0 | `int createTexture(const char* utf8Path)` |
-| [`drawImage`](https://projects.ethanaldrich.net/vicehook/api/c/drawImage.html) | 0.2.0 | `void drawImage(int texture, float x, float y, float w, float h, float opacity)` |
-| [`createTextureFromPixels`](https://projects.ethanaldrich.net/vicehook/api/c/createTextureFromPixels.html) | 0.15.0 | `int createTextureFromPixels(const uint32_t* bgra, int width, int height)` |
-| [`setTexturePixels`](https://projects.ethanaldrich.net/vicehook/api/c/setTexturePixels.html) | 0.15.0 | `BOOL setTexturePixels(int texture, const uint32_t* bgra, int width, int height)` |
-| [`showNotification`](https://projects.ethanaldrich.net/vicehook/api/c/showNotification.html) | 0.2.0 | `void showNotification(const char* utf8)` |
-| [`drawTextFont`](https://projects.ethanaldrich.net/vicehook/api/c/drawTextFont.html) | 0.11.0 | `void drawTextFont(const char* utf8, float x, float y, float size, uint32_t rgba, int align, int font)` |
-| [`drawPoly`](https://projects.ethanaldrich.net/vicehook/api/c/drawPoly.html) | 0.11.0 | `void drawPoly(const float* xy, int n, uint32_t rgba)` |
-| [`drawLine`](https://projects.ethanaldrich.net/vicehook/api/c/drawLine.html) | 0.11.0 | `void drawLine(float x1, float y1, float x2, float y2, float width, uint32_t rgba)` |
-| [`beginMask`](https://projects.ethanaldrich.net/vicehook/api/c/beginMask.html) | 0.11.0 | `void beginMask(const uint8_t* alpha, int w, int h)` |
-| [`endMask`](https://projects.ethanaldrich.net/vicehook/api/c/endMask.html) | 0.11.0 | `void endMask()` |
-| [`drawImageAdd`](https://projects.ethanaldrich.net/vicehook/api/c/drawImageAdd.html) | 0.11.0 | `void drawImageAdd(int texture, float x, float y, float w, float h, uint32_t tint)` |
-| [`preloadTextures`](https://projects.ethanaldrich.net/vicehook/api/c/preloadTextures.html) | 0.11.0 | `void preloadTextures(const int* ids, int n)` |
-| [`releaseTexture`](https://projects.ethanaldrich.net/vicehook/api/c/releaseTexture.html) | 0.11.0 | `void releaseTexture(int texture)` |
-| [`createFont`](https://projects.ethanaldrich.net/vicehook/api/c/createFont.html) | 0.15.0 | `int createFont(const char* utf8PathOrFamily, int weight, BOOL italic)` |
-| [`getTextWidthFont`](https://projects.ethanaldrich.net/vicehook/api/c/getTextWidthFont.html) | 0.15.0 | `float getTextWidthFont(const char* utf8, float size, int font)` |
-| [`getImageInfo`](https://projects.ethanaldrich.net/vicehook/api/c/getImageInfo.html) | 0.15.0 | `BOOL getImageInfo(int texture, int* width, int* height, int* frames, int* durationMs)` |
-| [`drawImageFrame`](https://projects.ethanaldrich.net/vicehook/api/c/drawImageFrame.html) | 0.15.0 | `void drawImageFrame(int texture, int frame, float x, float y, float w, float h, float opacity)` |
-| [`drawImagePart`](https://projects.ethanaldrich.net/vicehook/api/c/drawImagePart.html) | 0.19.0 | `void drawImagePart(int texture, float sx, float sy, float sw, float sh, float x, float y, float w, float h, float opacity)` |
-| [`gameAtlas`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlas.html) | 0.19.0 | `int gameAtlas(int* texture, int* width, int* height, float* em)` |
-| [`gameAtlasError`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasError.html) | 0.19.0 | `int gameAtlasError(char* out, int cap)` |
-| [`gameAtlasFont`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasFont.html) | 0.19.0 | `BOOL gameAtlasFont(int index, char* name, int cap, float* ascent, float* descent)` |
-| [`gameAtlasGlyph`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasGlyph.html) | 0.19.0 | `BOOL gameAtlasGlyph(const char* font, uint32_t code, VhAtlasPlace* out)` |
-| [`gameAtlasIcon`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasIcon.html) | 0.19.0 | `BOOL gameAtlasIcon(const char* name, VhAtlasPlace* out)` |
-| [`gameAtlasIconName`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasIconName.html) | 0.19.0 | `BOOL gameAtlasIconName(int index, char* name, int cap)` |
-| [`gameAtlasAt`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasAt.html) | 0.20.0 | `int gameAtlasAt(const char* font, float em, int* texture, int* width, int* height)` |
-| [`gameAtlasAtError`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasAtError.html) | 0.20.0 | `int gameAtlasAtError(const char* font, float em, char* out, int cap)` |
-| [`gameAtlasAtGlyph`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasAtGlyph.html) | 0.20.0 | `BOOL gameAtlasAtGlyph(const char* atlasFont, float em, const char* font, uint32_t code, VhAtlasPlace* out)` |
-| [`gameAtlasAtIcon`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasAtIcon.html) | 0.20.0 | `BOOL gameAtlasAtIcon(float em, const char* name, VhAtlasPlace* out)` |
-| [`gameAtlasSdf`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasSdf.html) | 0.20.0 | `int gameAtlasSdf(const char* font, int* texture, int* width, int* height, float* em, float* spread)` |
-| [`gameAtlasSdfError`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasSdfError.html) | 0.20.0 | `int gameAtlasSdfError(const char* font, char* out, int cap)` |
-| [`gameAtlasSdfGlyph`](https://projects.ethanaldrich.net/vicehook/api/c/gameAtlasSdfGlyph.html) | 0.20.0 | `BOOL gameAtlasSdfGlyph(const char* atlasFont, const char* font, uint32_t code, VhAtlasPlace* out)` |
-| [`drawImagePartSdf`](https://projects.ethanaldrich.net/vicehook/api/c/drawImagePartSdf.html) | 0.20.0 | `void drawImagePartSdf(int texture, float sx, float sy, float sw, float sh, float x, float y, float w, float h, uint32_t rgba, float spread)` |
-| [`textStyleCreate`](https://projects.ethanaldrich.net/vicehook/api/c/textStyleCreate.html) | 0.21.0 | `int textStyleCreate(const VhTextStyle* style)` |
-| [`drawTextStyled`](https://projects.ethanaldrich.net/vicehook/api/c/drawTextStyled.html) | 0.21.0 | `void drawTextStyled(const char* utf8, float x, float y, float w, float h, int style)` |
-| [`drawGameText`](https://projects.ethanaldrich.net/vicehook/api/c/drawGameText.html) | 0.21.0 | `void drawGameText(const char* font, const char* utf8, float x, float y, float w, float h, int style)` |
-| [`layerBegin`](https://projects.ethanaldrich.net/vicehook/api/c/layerBegin.html) | 0.21.0 | `int layerBegin(int layer)` |
-| [`layerEnd`](https://projects.ethanaldrich.net/vicehook/api/c/layerEnd.html) | 0.21.0 | `void layerEnd()` |
-| [`layerDraw`](https://projects.ethanaldrich.net/vicehook/api/c/layerDraw.html) | 0.21.0 | `void layerDraw(int layer, float dx, float dy)` |
-| [`layerFree`](https://projects.ethanaldrich.net/vicehook/api/c/layerFree.html) | 0.21.0 | `void layerFree(int layer)` |
-| [`drawBlur`](https://projects.ethanaldrich.net/vicehook/api/c/drawBlur.html) | 0.21.0 | `void drawBlur(float x, float y, float w, float h, float strength, uint32_t tint)` |
-| [`drawGradient`](https://projects.ethanaldrich.net/vicehook/api/c/drawGradient.html) | 0.24.0 | `void drawGradient(float x, float y, float w, float h, uint32_t from, uint32_t to, int across, float radius, float line)` |
-| [`clipBegin`](https://projects.ethanaldrich.net/vicehook/api/c/clipBegin.html) | 0.24.0 | `void clipBegin(float x, float y, float w, float h)` |
-| [`clipEnd`](https://projects.ethanaldrich.net/vicehook/api/c/clipEnd.html) | 0.24.0 | `void clipEnd()` |
-| [`presentRegister`](https://projects.ethanaldrich.net/vicehook/api/c/presentRegister.html) | 0.14.0 | `int presentRegister(VhPresentFn fn, void* ctx)` |
-| [`presentUnregister`](https://projects.ethanaldrich.net/vicehook/api/c/presentUnregister.html) | 0.14.0 | `BOOL presentUnregister(int id)` |
-| [`presentSeen`](https://projects.ethanaldrich.net/vicehook/api/c/presentSeen.html) | 0.14.0 | `BOOL presentSeen()` |
-| [`captureScreen`](https://projects.ethanaldrich.net/vicehook/api/c/captureScreen.html) | 0.21.0 | `int captureScreen(const char* utf8Path, BOOL overlay)` |
-| [`captureScreenState`](https://projects.ethanaldrich.net/vicehook/api/c/captureScreenState.html) | 0.21.0 | `int captureScreenState(int id)` |
+| [`drawRect`](https://vicehook.com/api/c/drawRect.html) | 0.1.0 | `void drawRect(float x, float y, float w, float h, uint32_t rgba)` |
+| [`drawText`](https://vicehook.com/api/c/drawText.html) | 0.1.0 | `void drawText(const char* utf8, float x, float y, float size, uint32_t rgba, int align)` |
+| [`getTextWidth`](https://vicehook.com/api/c/getTextWidth.html) | 0.10.0 | `float getTextWidth(const char* utf8, float size)` |
+| [`createTexture`](https://vicehook.com/api/c/createTexture.html) | 0.2.0 | `int createTexture(const char* utf8Path)` |
+| [`drawImage`](https://vicehook.com/api/c/drawImage.html) | 0.2.0 | `void drawImage(int texture, float x, float y, float w, float h, float opacity)` |
+| [`createTextureFromPixels`](https://vicehook.com/api/c/createTextureFromPixels.html) | 0.15.0 | `int createTextureFromPixels(const uint32_t* bgra, int width, int height)` |
+| [`setTexturePixels`](https://vicehook.com/api/c/setTexturePixels.html) | 0.15.0 | `BOOL setTexturePixels(int texture, const uint32_t* bgra, int width, int height)` |
+| [`showNotification`](https://vicehook.com/api/c/showNotification.html) | 0.2.0 | `void showNotification(const char* utf8)` |
+| [`drawTextFont`](https://vicehook.com/api/c/drawTextFont.html) | 0.11.0 | `void drawTextFont(const char* utf8, float x, float y, float size, uint32_t rgba, int align, int font)` |
+| [`drawPoly`](https://vicehook.com/api/c/drawPoly.html) | 0.11.0 | `void drawPoly(const float* xy, int n, uint32_t rgba)` |
+| [`drawLine`](https://vicehook.com/api/c/drawLine.html) | 0.11.0 | `void drawLine(float x1, float y1, float x2, float y2, float width, uint32_t rgba)` |
+| [`beginMask`](https://vicehook.com/api/c/beginMask.html) | 0.11.0 | `void beginMask(const uint8_t* alpha, int w, int h)` |
+| [`endMask`](https://vicehook.com/api/c/endMask.html) | 0.11.0 | `void endMask()` |
+| [`drawImageAdd`](https://vicehook.com/api/c/drawImageAdd.html) | 0.11.0 | `void drawImageAdd(int texture, float x, float y, float w, float h, uint32_t tint)` |
+| [`preloadTextures`](https://vicehook.com/api/c/preloadTextures.html) | 0.11.0 | `void preloadTextures(const int* ids, int n)` |
+| [`releaseTexture`](https://vicehook.com/api/c/releaseTexture.html) | 0.11.0 | `void releaseTexture(int texture)` |
+| [`createFont`](https://vicehook.com/api/c/createFont.html) | 0.15.0 | `int createFont(const char* utf8PathOrFamily, int weight, BOOL italic)` |
+| [`getTextWidthFont`](https://vicehook.com/api/c/getTextWidthFont.html) | 0.15.0 | `float getTextWidthFont(const char* utf8, float size, int font)` |
+| [`getImageInfo`](https://vicehook.com/api/c/getImageInfo.html) | 0.15.0 | `BOOL getImageInfo(int texture, int* width, int* height, int* frames, int* durationMs)` |
+| [`drawImageFrame`](https://vicehook.com/api/c/drawImageFrame.html) | 0.15.0 | `void drawImageFrame(int texture, int frame, float x, float y, float w, float h, float opacity)` |
+| [`drawImagePart`](https://vicehook.com/api/c/drawImagePart.html) | 0.19.0 | `void drawImagePart(int texture, float sx, float sy, float sw, float sh, float x, float y, float w, float h, float opacity)` |
+| [`gameAtlas`](https://vicehook.com/api/c/gameAtlas.html) | 0.19.0 | `int gameAtlas(int* texture, int* width, int* height, float* em)` |
+| [`gameAtlasError`](https://vicehook.com/api/c/gameAtlasError.html) | 0.19.0 | `int gameAtlasError(char* out, int cap)` |
+| [`gameAtlasFont`](https://vicehook.com/api/c/gameAtlasFont.html) | 0.19.0 | `BOOL gameAtlasFont(int index, char* name, int cap, float* ascent, float* descent)` |
+| [`gameAtlasGlyph`](https://vicehook.com/api/c/gameAtlasGlyph.html) | 0.19.0 | `BOOL gameAtlasGlyph(const char* font, uint32_t code, VhAtlasPlace* out)` |
+| [`gameAtlasIcon`](https://vicehook.com/api/c/gameAtlasIcon.html) | 0.19.0 | `BOOL gameAtlasIcon(const char* name, VhAtlasPlace* out)` |
+| [`gameAtlasIconName`](https://vicehook.com/api/c/gameAtlasIconName.html) | 0.19.0 | `BOOL gameAtlasIconName(int index, char* name, int cap)` |
+| [`gameAtlasAt`](https://vicehook.com/api/c/gameAtlasAt.html) | 0.20.0 | `int gameAtlasAt(const char* font, float em, int* texture, int* width, int* height)` |
+| [`gameAtlasAtError`](https://vicehook.com/api/c/gameAtlasAtError.html) | 0.20.0 | `int gameAtlasAtError(const char* font, float em, char* out, int cap)` |
+| [`gameAtlasAtGlyph`](https://vicehook.com/api/c/gameAtlasAtGlyph.html) | 0.20.0 | `BOOL gameAtlasAtGlyph(const char* atlasFont, float em, const char* font, uint32_t code, VhAtlasPlace* out)` |
+| [`gameAtlasAtIcon`](https://vicehook.com/api/c/gameAtlasAtIcon.html) | 0.20.0 | `BOOL gameAtlasAtIcon(float em, const char* name, VhAtlasPlace* out)` |
+| [`gameAtlasSdf`](https://vicehook.com/api/c/gameAtlasSdf.html) | 0.20.0 | `int gameAtlasSdf(const char* font, int* texture, int* width, int* height, float* em, float* spread)` |
+| [`gameAtlasSdfError`](https://vicehook.com/api/c/gameAtlasSdfError.html) | 0.20.0 | `int gameAtlasSdfError(const char* font, char* out, int cap)` |
+| [`gameAtlasSdfGlyph`](https://vicehook.com/api/c/gameAtlasSdfGlyph.html) | 0.20.0 | `BOOL gameAtlasSdfGlyph(const char* atlasFont, const char* font, uint32_t code, VhAtlasPlace* out)` |
+| [`drawImagePartSdf`](https://vicehook.com/api/c/drawImagePartSdf.html) | 0.20.0 | `void drawImagePartSdf(int texture, float sx, float sy, float sw, float sh, float x, float y, float w, float h, uint32_t rgba, float spread)` |
+| [`textStyleCreate`](https://vicehook.com/api/c/textStyleCreate.html) | 0.21.0 | `int textStyleCreate(const VhTextStyle* style)` |
+| [`drawTextStyled`](https://vicehook.com/api/c/drawTextStyled.html) | 0.21.0 | `void drawTextStyled(const char* utf8, float x, float y, float w, float h, int style)` |
+| [`drawGameText`](https://vicehook.com/api/c/drawGameText.html) | 0.21.0 | `void drawGameText(const char* font, const char* utf8, float x, float y, float w, float h, int style)` |
+| [`layerBegin`](https://vicehook.com/api/c/layerBegin.html) | 0.21.0 | `int layerBegin(int layer)` |
+| [`layerEnd`](https://vicehook.com/api/c/layerEnd.html) | 0.21.0 | `void layerEnd()` |
+| [`layerDraw`](https://vicehook.com/api/c/layerDraw.html) | 0.21.0 | `void layerDraw(int layer, float dx, float dy)` |
+| [`layerFree`](https://vicehook.com/api/c/layerFree.html) | 0.21.0 | `void layerFree(int layer)` |
+| [`drawBlur`](https://vicehook.com/api/c/drawBlur.html) | 0.21.0 | `void drawBlur(float x, float y, float w, float h, float strength, uint32_t tint)` |
+| [`drawGradient`](https://vicehook.com/api/c/drawGradient.html) | 0.24.0 | `void drawGradient(float x, float y, float w, float h, uint32_t from, uint32_t to, int across, float radius, float line)` |
+| [`clipBegin`](https://vicehook.com/api/c/clipBegin.html) | 0.24.0 | `void clipBegin(float x, float y, float w, float h)` |
+| [`clipEnd`](https://vicehook.com/api/c/clipEnd.html) | 0.24.0 | `void clipEnd()` |
+| [`presentRegister`](https://vicehook.com/api/c/presentRegister.html) | 0.14.0 | `int presentRegister(VhPresentFn fn, void* ctx)` |
+| [`presentUnregister`](https://vicehook.com/api/c/presentUnregister.html) | 0.14.0 | `BOOL presentUnregister(int id)` |
+| [`presentSeen`](https://vicehook.com/api/c/presentSeen.html) | 0.14.0 | `BOOL presentSeen()` |
+| [`captureScreen`](https://vicehook.com/api/c/captureScreen.html) | 0.21.0 | `int captureScreen(const char* utf8Path, BOOL overlay)` |
+| [`captureScreenState`](https://vicehook.com/api/c/captureScreenState.html) | 0.21.0 | `int captureScreenState(int id)` |

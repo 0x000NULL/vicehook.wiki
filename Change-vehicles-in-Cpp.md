@@ -195,23 +195,23 @@ From `main.h`. Each name opens its own page.
 
 | Export | Since | Declaration |
 |---|---|---|
-| [`vehicleModFits`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleModFits.html) | 0.21.0 | `int vehicleModFits(Vehicle vehicle, uint32_t part)` |
-| [`vehiclePartValue`](https://projects.ethanaldrich.net/vicehook/api/c/vehiclePartValue.html) | 0.21.0 | `BOOL vehiclePartValue(uint32_t part, uint32_t field, float* out)` |
-| [`vehicleHandlingSet`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleHandlingSet.html) | 0.22.0 | `BOOL vehicleHandlingSet(Vehicle vehicle, uint32_t field, float value)` |
-| [`vehicleHandlingGet`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleHandlingGet.html) | 0.22.0 | `BOOL vehicleHandlingGet(Vehicle vehicle, uint32_t field, float* out)` |
-| [`vehicleHandlingReset`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleHandlingReset.html) | 0.22.0 | `void vehicleHandlingReset(Vehicle vehicle)` |
-| [`vehicleSirenTraffic`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleSirenTraffic.html) | 0.29.2 | `BOOL vehicleSirenTraffic(Vehicle vehicle, BOOL on)` |
-| [`vehiclePedal`](https://projects.ethanaldrich.net/vicehook/api/c/vehiclePedal.html) | 0.29.2 | `BOOL vehiclePedal(Ped vehicle, int pedal, float value, int ms)` |
-| [`vehicleWheels`](https://projects.ethanaldrich.net/vicehook/api/c/vehicleWheels.html) | 0.29.2 | `int vehicleWheels(Ped vehicle, VhWheel* out, int cap)` |
-| [`radioStationAdd`](https://projects.ethanaldrich.net/vicehook/api/c/radioStationAdd.html) | 0.24.0 | `uint32_t radioStationAdd(const char* id, const char* name, const wchar_t* folder)` |
-| [`radioStationRemove`](https://projects.ethanaldrich.net/vicehook/api/c/radioStationRemove.html) | 0.24.0 | `BOOL radioStationRemove(uint32_t station)` |
-| [`radioStationIcon`](https://projects.ethanaldrich.net/vicehook/api/c/radioStationIcon.html) | 0.24.0 | `BOOL radioStationIcon(uint32_t station, uint64_t icon)` |
-| [`radioStationTune`](https://projects.ethanaldrich.net/vicehook/api/c/radioStationTune.html) | 0.24.0 | `BOOL radioStationTune(uint32_t station)` |
-| [`radioStationNow`](https://projects.ethanaldrich.net/vicehook/api/c/radioStationNow.html) | 0.24.0 | `uint32_t radioStationNow()` |
-| [`vehiclePlateGet`](https://projects.ethanaldrich.net/vicehook/api/c/vehiclePlateGet.html) | 0.21.0 | `BOOL vehiclePlateGet(Vehicle v, char* out, int cap)` |
-| [`vehiclePlateSet`](https://projects.ethanaldrich.net/vicehook/api/c/vehiclePlateSet.html) | 0.21.0 | `BOOL vehiclePlateSet(Vehicle v, const char* text)` |
-| [`getVehicleParts`](https://projects.ethanaldrich.net/vicehook/api/c/getVehicleParts.html) | 0.9.0 | `int getVehicleParts(Vehicle vehicle, uint32_t* out, int cap)` |
-| [`addVehiclePart`](https://projects.ethanaldrich.net/vicehook/api/c/addVehiclePart.html) | 0.9.0 | `BOOL addVehiclePart(Vehicle vehicle, uint32_t part)` |
-| [`removeVehiclePart`](https://projects.ethanaldrich.net/vicehook/api/c/removeVehiclePart.html) | 0.9.0 | `BOOL removeVehiclePart(Vehicle vehicle, uint32_t part)` |
-| [`paintNearest`](https://projects.ethanaldrich.net/vicehook/api/c/paintNearest.html) | 0.27.0 | `BOOL paintNearest(int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance)` |
-| [`vehiclePaintNearest`](https://projects.ethanaldrich.net/vicehook/api/c/vehiclePaintNearest.html) | 0.27.0 | `BOOL vehiclePaintNearest(Vehicle vehicle, int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance)` |
+| [`vehicleModFits`](https://vicehook.com/api/c/vehicleModFits.html) | 0.21.0 | `int vehicleModFits(Vehicle vehicle, uint32_t part)` |
+| [`vehiclePartValue`](https://vicehook.com/api/c/vehiclePartValue.html) | 0.21.0 | `BOOL vehiclePartValue(uint32_t part, uint32_t field, float* out)` |
+| [`vehicleHandlingSet`](https://vicehook.com/api/c/vehicleHandlingSet.html) | 0.22.0 | `BOOL vehicleHandlingSet(Vehicle vehicle, uint32_t field, float value)` |
+| [`vehicleHandlingGet`](https://vicehook.com/api/c/vehicleHandlingGet.html) | 0.22.0 | `BOOL vehicleHandlingGet(Vehicle vehicle, uint32_t field, float* out)` |
+| [`vehicleHandlingReset`](https://vicehook.com/api/c/vehicleHandlingReset.html) | 0.22.0 | `void vehicleHandlingReset(Vehicle vehicle)` |
+| [`vehicleSirenTraffic`](https://vicehook.com/api/c/vehicleSirenTraffic.html) | 0.29.2 | `BOOL vehicleSirenTraffic(Vehicle vehicle, BOOL on)` |
+| [`vehiclePedal`](https://vicehook.com/api/c/vehiclePedal.html) | 0.29.2 | `BOOL vehiclePedal(Ped vehicle, int pedal, float value, int ms)` |
+| [`vehicleWheels`](https://vicehook.com/api/c/vehicleWheels.html) | 0.29.2 | `int vehicleWheels(Ped vehicle, VhWheel* out, int cap)` |
+| [`radioStationAdd`](https://vicehook.com/api/c/radioStationAdd.html) | 0.24.0 | `uint32_t radioStationAdd(const char* id, const char* name, const wchar_t* folder)` |
+| [`radioStationRemove`](https://vicehook.com/api/c/radioStationRemove.html) | 0.24.0 | `BOOL radioStationRemove(uint32_t station)` |
+| [`radioStationIcon`](https://vicehook.com/api/c/radioStationIcon.html) | 0.24.0 | `BOOL radioStationIcon(uint32_t station, uint64_t icon)` |
+| [`radioStationTune`](https://vicehook.com/api/c/radioStationTune.html) | 0.24.0 | `BOOL radioStationTune(uint32_t station)` |
+| [`radioStationNow`](https://vicehook.com/api/c/radioStationNow.html) | 0.24.0 | `uint32_t radioStationNow()` |
+| [`vehiclePlateGet`](https://vicehook.com/api/c/vehiclePlateGet.html) | 0.21.0 | `BOOL vehiclePlateGet(Vehicle v, char* out, int cap)` |
+| [`vehiclePlateSet`](https://vicehook.com/api/c/vehiclePlateSet.html) | 0.21.0 | `BOOL vehiclePlateSet(Vehicle v, const char* text)` |
+| [`getVehicleParts`](https://vicehook.com/api/c/getVehicleParts.html) | 0.9.0 | `int getVehicleParts(Vehicle vehicle, uint32_t* out, int cap)` |
+| [`addVehiclePart`](https://vicehook.com/api/c/addVehiclePart.html) | 0.9.0 | `BOOL addVehiclePart(Vehicle vehicle, uint32_t part)` |
+| [`removeVehiclePart`](https://vicehook.com/api/c/removeVehiclePart.html) | 0.9.0 | `BOOL removeVehiclePart(Vehicle vehicle, uint32_t part)` |
+| [`paintNearest`](https://vicehook.com/api/c/paintNearest.html) | 0.27.0 | `BOOL paintNearest(int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance)` |
+| [`vehiclePaintNearest`](https://vicehook.com/api/c/vehiclePaintNearest.html) | 0.27.0 | `BOOL vehiclePaintNearest(Vehicle vehicle, int slot, uint32_t rgb, uint32_t* part, uint32_t* colour, float* distance)` |
