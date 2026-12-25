@@ -29,6 +29,8 @@ page:action("Spawn an ambulance", function() spawn("ambulance") end)
 
 `model` is the 64-bit key [`vh.find_model`](#find-a-models-name) gives, not a name. You get nil for a place or a heading that is nan or infinite, and when the game refused the model, and `ViceHook.log` says why.
 
+While a spawn waits, no mod's `vh.on_frame` runs. In our test a person took about 0.4 seconds. Since 0.34.0, what the mods and the menu drew stays on the screen as it was until the spawn is done. Before that it went away for that time, so a HUD blinked.
+
 What you spawn stays in the world when your mod closes or reloads. To take it away again, [delete it](#delete-what-you-spawned).
 
 This whole mod spawns a walking tourist and a cone, each with a tag that says it is yours. Up to 0.30.0 the count goes back to 0 after about a second, because of [a bug with tags](#say-which-entities-are-yours):
@@ -105,9 +107,13 @@ end)
 | `vh.nearby(kind, pos, radius) -> list, or nil and why` | Since 0.32.0. The entities of a kind, `"ped"`, `"vehicle"` or `"object"`, within `radius` metres of `pos`. The list is empty when there are none. Another kind, or a radius that isn't above 0, is an error. |
 | `vh.world(kind) -> list, or nil and why` | Since 0.32.0. All of that kind, in no order. |
 
+Use it in place of the native `GET_CLOSEST_VEHICLE`. That one faults and finds nothing when a car near the point has no
+seats loaded, and traffic can have such cars.
+
 - The distance is in 3D. The player's own ped is in the `"ped"` list too.
 - **They only list what the game has given a script handle.** What a mod spawns has one. Some traffic and nearly all of the world's own objects don't, so "cars near me" can miss some.
 - Objects have the most to go through, up to 27,500. Call it once a frame at most and keep the list.
+- To remember something about one of them, [use it as a table key](Lua-mods-folder-manifest-and-limits#keep-something-for-each-entity).
 
 ## Find what is between two points
 

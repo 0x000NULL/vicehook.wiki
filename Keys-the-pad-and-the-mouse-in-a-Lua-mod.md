@@ -169,7 +169,7 @@ The names are the button and trigger names in `vh.pad()`, plus `"lstick"` and `"
 
 - Call it every frame you need it. When you stop, a stick reaches the game again at once. A button or trigger that is still down reaches it with its next press.
 - `vh.pad()` still sees what you keep from the game.
-- While a call in any Lua mod waits for the game, as `vh.spawn_vehicle` does for a few frames, no mod's `vh.on_frame` runs. The game then gets what the mods kept from it until the call is done.
+- While a call in any Lua mod waits for the game, as `vh.spawn_vehicle` does for a few frames, no mod's `vh.on_frame` runs. The game then gets what the mods kept from it until the call is done. Since 0.34.0, [what the mods drew](Draw-on-the-screen-from-a-Lua-mod#how-drawing-works) stays on the screen meanwhile.
 - `pad HOLDS` in [the console](The-console-and-its-commands) lists which mod keeps what. `pad FREE` gives the game the whole pad. After that `vh.block_pad` still gives true but keeps nothing. `pad_holds=0` under `[input]` in [ViceHook.ini](ViceHook-ini-every-setting) does the same.
 - A pad the game reads itself, not through xinput1_4.dll or SDL, isn't held.
 

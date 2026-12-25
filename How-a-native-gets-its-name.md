@@ -16,6 +16,7 @@ Layout alone is never enough.
 ## Confidence
 
 - `verified-descriptive`: we ran it in the game and checked what it does. The name is ours, and it starts with `VI_`.
+- `inferred-descriptive`: the name is ours and starts with `VI_`, but it comes from the game's code or scripts. Nobody ran it in the game yet.
 - `inferred-high`: the evidence agrees and part of it is a game run. The name doesn't start with `VI_`.
 - `inferred-medium`: the evidence agrees but nothing was run in the game.
 
@@ -34,6 +35,6 @@ Every name added this way is in `data/native-names.json` in the [ViceHook source
 You need a clone of the source and Python. The release zip has neither the list nor the script.
 
 1. Run it in the game, or read its code and its scripts.
-2. Add an entry to `data/native-names.json` with two kinds of evidence.
-3. Run `python tools/nativenames.py check`. It prints `nativenames: PASS` and the number of names, or one line for each problem. It fails on a name with one kind of evidence, on a confidence that does not fit the evidence, and on an address in the text. It also fails when the native already has a name, when the name is taken, and when the evidence points to a file that isn't in the repository.
+2. Add an entry to `data/native-names.json` with two kinds of evidence. When the native has a wrong name in the NativeDB, put that name in `was`. If there is no better name yet, use the same name in `name` and say in `notes` what is wrong with it.
+3. Run `python tools/nativenames.py check`. It prints `nativenames: PASS` and the number of names, or one line for each problem. It fails on a name with one kind of evidence, on a confidence that does not fit the evidence, and on an address in the text. It also fails when the native already has a name and the entry has no `was`, when the name is taken, and when the evidence points to a file that isn't in the repository.
 4. Open a pull request.

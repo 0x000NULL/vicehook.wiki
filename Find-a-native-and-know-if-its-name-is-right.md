@@ -24,13 +24,14 @@ Every name has a word with it: on the natives page, in the console's `info`, and
 | `verified-descriptive` | Checked in the game. The real name isn't known, so ViceHook gave it one that starts with `VI_`. |
 | `verified-deny` | Checked, and it crashes the game on purpose. There are two: `VI_CRASH_NOW_INT` and `VI_CRASH_NOW_STRING`. |
 | `corroborated` | A name from other people's work, and it sits where the game's own order says it should. What it does isn't checked. |
+| `inferred-descriptive` | Named from the code or the scripts, not run in the game. The real name isn't known, so ViceHook gave it one that starts with `VI_`. |
 | `inferred-high` | Named from the code or the scripts, and a run in the game agrees. |
 | `inferred-medium` | Named from the code or the scripts. Not run in the game. |
 | `guide` | A name from other people's work that nobody checked. |
 | `guide-order-conflict` | Same, and the game's own order says it's probably wrong. |
 | `unnamed` | No name yet. It's listed as `_0x` and its id. |
 
-So test a `guide` native in the console before you build a mod on it. About 7 in 10 natives have no name.
+So test a `guide` native in the console before you build a mod on it. About half of the natives have no name.
 
 The names come from the GTA VI NativeDB of ScriptHook VI (CC BY 4.0), plus the ones ViceHook added or checked. If you share a program that contains the table, keep [NOTICE.md](https://github.com/0x000NULL/vicehook/blob/main/NOTICE.md) with it. [How native names are checked](How-a-native-gets-its-name) says what counts as proof and how to add a name.
 
