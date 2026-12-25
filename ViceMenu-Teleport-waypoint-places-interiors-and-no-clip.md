@@ -24,7 +24,7 @@ Right after a save loads, the game plays a short scene of its own and then puts 
 
 **Known issue:** after a waypoint teleport you can end up about 4 m above the ground, standing still in the air or on something you can't see. It happened in 1 of our 4 test runs of 0.34.0 with ViceMenu, and in older versions too. We don't know the cause yet. Teleport again, or turn on [No-clip](#no-clip) and go down with Ctrl on a keyboard.
 
-**Known issue up to 0.31.0:** a car you spawn in the first seconds after a teleport can sink into the ground or disappear, so wait until the street has loaded. With the two changes above we didn't see that in three test starts.
+**Known issue up to 0.31.0:** a car you spawn in the first seconds after a teleport can sink into the ground or disappear, so wait until the street has loaded. With the two changes above we didn't see that in three test starts at one street.
 
 ## Saved positions
 
