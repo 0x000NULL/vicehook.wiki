@@ -213,6 +213,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 |---|---|---|
 | [`vh.phone.show`](https://vicehook.com/api/lua/vh.phone.show.html) | 0.24.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.phone.hide`](https://vicehook.com/api/lua/vh.phone.hide.html) | 0.24.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
+| [`vh.phone.text`](https://vicehook.com/api/lua/vh.phone.text.html) | 0.33.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#read-the-phone) |
 | [`vh.phone.is_open`](https://vicehook.com/api/lua/vh.phone.is_open.html) | 0.24.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.phone.screen`](https://vicehook.com/api/lua/vh.phone.screen.html) | 0.24.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.phone.home_apps`](https://vicehook.com/api/lua/vh.phone.home_apps.html) | 0.26.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#read-the-phone) |
@@ -240,6 +241,7 @@ Each `vh` function a Lua mod can call, its first release and the page that shows
 | [`vh.phone_app_add`](https://vicehook.com/api/lua/vh.phone_app_add.html) | 0.12.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.phone_app_remove`](https://vicehook.com/api/lua/vh.phone_app_remove.html) | 0.12.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.phone_app_shown`](https://vicehook.com/api/lua/vh.phone_app_shown.html) | 0.12.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
+| [`vh.phone_app_badge`](https://vicehook.com/api/lua/vh.phone_app_badge.html) | 0.33.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#add-an-app-to-the-phone) |
 | [`vh.hud.objective`](https://vicehook.com/api/lua/vh.hud.objective.html) | 0.14.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#messages-on-the-hud) |
 | [`vh.hud.objective_clear`](https://vicehook.com/api/lua/vh.hud.objective_clear.html) | 0.14.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#messages-on-the-hud) |
 | [`vh.hud.objective_text`](https://vicehook.com/api/lua/vh.hud.objective_text.html) | 0.14.0 | [HUD and phone](HUD-messages-phone-apps-and-the-pause-menu-in-Lua#messages-on-the-hud) |

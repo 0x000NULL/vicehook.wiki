@@ -949,6 +949,8 @@ vh.page("Phone"):action("How often was it shown?", function()
 end)
 ```
 
+Recipe 74 puts a red dot on the tile.
+
 ## 51. Do something while a key is held
 
 `vh.key_down` is true while the key is down. Hold Numpad 9 to push the car forward.
@@ -1453,5 +1455,48 @@ vh.hotkey("F16", function()
   if not done then return vh.notify("No bones here: " .. refused) end
   posed = done > 0
   vh.notify("Set " .. done .. " bones, refused " .. #refused)
+end)
+```
+
+## 74. A red dot on your phone tile
+
+`vh.phone_app_badge` puts the red dot on the mod's own tile, as the game does for a new text. The tile gets it 30 seconds
+after the mod loads and loses it when the player selects the tile. Since 0.33.0.
+
+```lua
+local APP = vh.joaat("cookbookapp")
+
+vh.phone_app_add(APP, 0x7F76BAFA77B67264)
+vh.phone.selected_app()  -- the first call starts phone_select
+
+vh.after(30000, function() vh.phone_app_badge(APP, true) end)
+vh.on("phone_select", function(_, e)
+  if e.home and e.item == 0xE15DE0A1 and e.focused == APP then vh.phone_app_badge(APP, false) end
+end)
+```
+
+## 75. Send the player a text message
+
+`vh.phone.text` shows the game's own card for a text message. When the player opens the phone while the card is up, the mod's
+page is on its screen. Nothing goes in the game's messages. F17 sends it. Since 0.33.0.
+
+```lua
+local page = vh.layer_begin()
+vh.draw.rect(0, 0, 1, 1, 0x10141CFF)
+vh.draw.text("Brian", 0.08, 0.10, 0.05, 0xFFFFFFFF)
+vh.draw.text("The boat is ready.", 0.08, 0.20, 0.035, 0xFFFFFFFF)
+vh.draw.text("Meet me at the marina.", 0.08, 0.25, 0.035, 0xFFFFFFFF)
+vh.layer_end()
+
+local card
+
+vh.hotkey("F17", function()
+  local id, why = vh.phone.text("Brian", "The boat is ready.", {seconds = 10, layer = page})
+  if not id then return vh.notify("No card: " .. why) end
+  card = id
+end)
+
+vh.on("phone_card", function(_, v)
+  if v.id == card then vh.log("The player read the message") end
 end)
 ```

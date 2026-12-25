@@ -287,6 +287,10 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`hudSubtitleCount`](https://vicehook.com/api/c/hudSubtitleCount.html) | 0.14.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-objective-line-hints-and-subtitles) |
 | [`hudNotice`](https://vicehook.com/api/c/hudNotice.html) | 0.14.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-objective-line-hints-and-subtitles) |
 | [`hudNoticeClear`](https://vicehook.com/api/c/hudNoticeClear.html) | 0.14.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-objective-line-hints-and-subtitles) |
+| [`hudTextCard`](https://vicehook.com/api/c/hudTextCard.html) | 0.33.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#text-cards) |
+| [`hudTextCardStatus`](https://vicehook.com/api/c/hudTextCardStatus.html) | 0.33.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#text-cards) |
+| [`hudTextCardOpened`](https://vicehook.com/api/c/hudTextCardOpened.html) | 0.33.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#text-cards) |
+| [`hudTextCardClear`](https://vicehook.com/api/c/hudTextCardClear.html) | 0.33.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#text-cards) |
 | [`hudPrompt`](https://vicehook.com/api/c/hudPrompt.html) | 0.14.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#ask-the-player-with-a-button-prompt) |
 | [`hudPromptFor`](https://vicehook.com/api/c/hudPromptFor.html) | 0.16.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#ask-the-player-with-a-button-prompt) |
 | [`hudPromptPressed`](https://vicehook.com/api/c/hudPromptPressed.html) | 0.14.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#ask-the-player-with-a-button-prompt) |
@@ -297,6 +301,7 @@ Each function a plugin can call, its first release and the page that shows how t
 | [`textLabelGet`](https://vicehook.com/api/c/textLabelGet.html) | 0.16.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#change-a-text-of-the-game) |
 | [`phoneAppAdd`](https://vicehook.com/api/c/phoneAppAdd.html) | 0.10.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-tile) |
 | [`phoneAppRemove`](https://vicehook.com/api/c/phoneAppRemove.html) | 0.10.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-tile) |
+| [`phoneAppBadge`](https://vicehook.com/api/c/phoneAppBadge.html) | 0.33.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-tile) |
 | [`phoneAppShown`](https://vicehook.com/api/c/phoneAppShown.html) | 0.10.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#the-tile) |
 | [`phoneHomeApps`](https://vicehook.com/api/c/phoneHomeApps.html) | 0.26.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |
 | [`phoneHomeStatus`](https://vicehook.com/api/c/phoneHomeStatus.html) | 0.27.0 | [Phone and HUD](Map-markers-HUD-messages-and-phone-apps-in-Cpp#read-the-phone) |

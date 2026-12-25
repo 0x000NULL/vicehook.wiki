@@ -47,7 +47,7 @@ If the game gets an update, wait for a ViceHook release that names it.
 ## The picture
 
 - A recording of only the game doesn't show the menu, unless you set [`in_frame=1`](ViceHook-ini-every-setting#overlay).
-- On a Mac the menu often can't be drawn yet. See [Linux and Mac](ViceHook-on-Linux-and-Mac#if-theres-no-menu-on-a-mac).
+- On a Mac the menu often can't be drawn yet. See [Linux and Mac](ViceHook-on-Linux-and-Mac#mac).
 
 ## Mods that come with ViceHook
 

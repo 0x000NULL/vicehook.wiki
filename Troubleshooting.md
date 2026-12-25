@@ -62,7 +62,8 @@ There are two copies of ViceHook, and only one runs. Another mod may have brough
 if the log also has the `ready:` line. Do what the line says, but move the file to another folder instead of deleting
 it. Two mods need the ViceHook they came with:
 
-- Leonida Undead: if `ZombieMode.asi` is beside a copy, keep that copy.
+- Leonida Undead: if `ZombieMode.asi` is beside a copy, keep that copy. If your Leonida Undead already runs on the newest
+  ViceHook, the installer updates that copy for you.
 - VISE runs its plugins on its own `ViceHook.dll`. Only one ViceHook runs in a layer, so
   [keep one of the two](https://github.com/0x000NULL/vicehook/blob/main/docs/INSTALL.md#when-theres-already-a-vicehookdll).
 
@@ -83,6 +84,11 @@ ViceHook couldn't find the game in the program that loaded it. Check that your l
 `anti-cheat ... in the process: ViceHook stays off (offline story mode only)`
 
 ViceHook only runs in offline story mode. There is no setting to change that.
+
+`out of memory while looking for the game's natives: ViceHook stays off`
+
+Windows had no memory left when the game started. Close other programs or make the page file bigger, then start the game
+again.
 
 `PLAYER_PED_ID, GET_FRAME_COUNT or GET_ID_OF_THIS_THREAD missing after 30 s: ViceHook stays off`
 
@@ -129,7 +135,8 @@ minimized. If that doesn't help, set `in_frame=1` under `[overlay]` in `ViceHook
 game's own picture instead of a window over it.
 
 On a Mac, look for `this WinMac has no winmac_overlay_* exports`. With `WINMAC_GPU=metal` that WinMac can't show the
-menu. The [Mac steps](https://github.com/0x000NULL/vicehook/blob/main/docs/INSTALL.md#mac-winmac-preview) say what to use instead.
+menu. The [Mac steps](https://github.com/0x000NULL/vicehook/blob/main/docs/INSTALL.md#mac-winmac-preview) say what to use instead. In Florida Driving Sim, look for the lines
+that start with `Florida Driving Sim:`. They say if it took ViceHook's picture.
 
 ## A mod doesn't load
 

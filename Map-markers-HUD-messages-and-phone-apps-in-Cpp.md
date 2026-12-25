@@ -157,6 +157,33 @@ These use the game's own HUD, so they look like the game's. All of them are scri
 
 For a message that doesn't depend on the game's HUD, use [showNotification](Draw-on-the-screen-from-a-Cpp-plugin#a-message-in-the-corner).
 
+## Text cards
+
+`hudTextCard` shows the game's own card for a text message. It is only shown: nothing goes in the game's messages, and nothing in the save. Since 0.33.0, build 1.0.2.1.
+
+```cpp
+int page = layerBegin(0);
+drawRect(0, 0, 1, 1, 0x10141CFF);
+layerEnd();
+int card = hudTextCard("Brian", "Come over when you can.", 0, 8.0f, page);
+```
+
+| Export | |
+|---|---|
+| `hudTextCard(sender, text, picture, seconds, layer)` | Shows the card and gives its id, 0 when it can't. Script thread only. Since 0.33.0. |
+| `hudTextCardStatus(id)` | The game's number for its state. Script thread only. Since 0.33.0. |
+| `hudTextCardOpened(id)` | Whether the player opened the phone on it. Script thread only. Since 0.33.0. |
+| `hudTextCardClear(id)` | Takes the card or its page down. Script thread only. Since 0.33.0. |
+
+- When the player opens the phone while the card is up, `page` becomes the phone's screen, as with `phoneScreenShow`, and the card is taken down. The page comes off when the phone closes, when an item of the phone is chosen, or with `hudTextCardClear(card)`. The phone then shows the layer it had before, if there was one.
+- The event `phone_card` comes with `{"id":card}`. `hudTextCardOpened(card)` says the same for the last 16 cards.
+- `picture` is the name64 of a texture's name, 0 for none. A contact's own is what `PED::_0xDA5A36CE85898F68` returns for the hash of the character's name.
+- The game puts its cards in a line and can hold one back, so an id is no promise that the card was seen. `hudTextCardStatus(card)` is the game's own number for its state. 6 is gone.
+- The card has no button prompt. The game's home screen stays under the page and still gets the buttons.
+- It was made from the game's scripts.
+
+Lua: `vh.phone.text(sender, text, {picture =, seconds =, layer =})` and `vh.on("phone_card", fn)`.
+
 ## Ask the player with a button prompt
 
 | Export | |
@@ -268,23 +295,30 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
 |---|---|
 | `phoneAppAdd(id, icon)` | Adds a tile after the game's own. `id` is a number no game app uses. `icon` is the name64 of a picture's name in the game. Adding an id again changes its icon. Script only. Since 0.10.0. |
 | `phoneAppRemove(id)` | Takes it off. Any thread. Since 0.10.0. |
+| `phoneAppBadge(id, on)` | Turns the red dot on your own tile on or off, without adding the tile again. FALSE for a tile you didn't add. Any thread. Since 0.33.0. |
 | `phoneAppShown(id)` | How many times it was put on the phone, once each time the phone opens. -1 for an id you didn't add. Any thread. Since 0.10.0. |
 
 - A tile shows the next time the phone opens.
-- You get up to 14 tiles, all plugins and mods together. It was 6 up to 0.28.1. The home screen shows 24 and doesn't scroll, and the game puts 10 there.
+- Each new app takes the next free place after the ones added before it, so mods don't fight over a place. Two mods with the same `id` share one tile. Make yours the joaat of your mod's name.
+- You get up to 14 tiles, all plugins and mods together. The home screen holds 24 with the game's own, which are 10 or more, and shows four rows of four and scrolls to the rest. More than that can crash the game.
 - The 15th is refused. `phoneAppAdd` returns FALSE and nothing is logged.
 - `[phone] tiles=0` in `ViceHook.ini` turns tiles off. Every `phoneAppAdd` returns FALSE then, and `ViceHook.log` says so once. Since 0.32.0.
+- `[phone] scroll=0` in `ViceHook.ini` keeps the game's own home screen. It doesn't scroll, so the lowest rows can be cut off. Since 0.33.0.
 - When `phoneAppShown` is still 0 after the phone was opened, the tile is not there. That happens when the game's list isn't as ViceHook expects, and `ViceHook.log` says so once.
+- The red dot stays until you change it, take the tile off or the plugins reload. An open phone gets it within a moment. Now and then it only shows the next time the phone opens. The dot has no number, and a game app's tile isn't yours to change.
+- Your tile is still added when a game app has the same `id`, since 0.33.0. Before that it stayed away. `phoneFocusedApp` and `phone_select` give only the `id`, so they can't tell the two apart. Pick another `id` then.
 - For your own picture on the tile, use a stock icon's key and answer that key with [`uiPictureSwap`](#your-own-map-icons). Every tile with that icon changes.
 
 ### The screen
 
 | Export | |
 |---|---|
-| `phoneScreenShow(layer)` | Draws a [layer](Draw-on-the-screen-from-a-Cpp-plugin#keep-a-panel-in-a-layer) over the phone's screen while the phone is open. 0 gives the game's screen back. FALSE when the layer isn't there or the phone can't be drawn on. Any thread. Since 0.24.0. |
+| `phoneScreenShow(layer)` | Draws a [layer](Draw-on-the-screen-from-a-Cpp-plugin#keep-a-panel-in-a-layer) over the phone's screen while the phone is open. 0 takes your layer off again. FALSE when the layer isn't there or the phone can't be drawn on. Any thread. Since 0.24.0. |
 | `phoneScreenOpen()` | Whether the phone is open. The first call starts the looking, so it is FALSE until the phone has been seen after it. Any thread. Since 0.24.0. |
 
-The screen is a picture of 512 x 1024. x and y run from 0 to 1 across it and down it, and a text size of 0.03 is 30 pixels. Record the layer again to change what it shows. There is one layer at a time for all plugins, and the last call wins.
+The screen is a picture of 512 x 1024. x and y run from 0 to 1 across it and down it, and a text size of 0.03 is 30 pixels. Record the layer again to change what it shows. There is one layer at a time for all plugins, and the last one shown wins. `phoneScreenShow(0)` takes off only your own layer, and your layer comes off when you free it or your plugin is unloaded. It returns TRUE too when there was nothing of yours to take off. Since 0.33.0. Before that, 0 took off any plugin's layer.
+
+Don't make `phoneScreenShow` the last statement of a thread's main function, a present callback, a native watcher or a function put in with `hookInstall`. The compiler can make that call a jump, and ViceHook can't tell whose layer it is then: it stays on after an unload, and any plugin's 0 takes it off.
 
 ViceHook doesn't handle Back for your app. Take the drawing away yourself, as the sample does when the focus moves or the phone closes.
 
@@ -309,6 +343,7 @@ ViceHook doesn't handle Back for your app. Take the drawing away yourself, as th
 - `phoneThreads` has the threads of both leads. The Messages app shows only those of the lead you play.
 - `phoneFocusedApp`, `phoneReminders` and the three `phoneHome` calls start looking at the first call. Make it in `scriptMain`, before the phone opens. After a reload, call again.
 - ViceHook raises the event `phone_select` with `{"focused":ID,"item":N,"home":true}` when the player chooses something on the phone. `home` is true when a tile of the home screen had focus last. It comes only after the looking has started.
+- A script's phone press may do nothing when nobody has touched the pad for a while. `phoneScreenOpen()` starts looking at its first call and is false until the phone was drawn. Call it once before the press and look again about a second later. If it's still false, ask the player to press a button on the pad and try again.
 - `[phone] read=0` in `ViceHook.ini` turns the home screen part off.
 - The message, contact, SIM and reminder calls work on game build 1.0.2.1 only. The message, contact and SIM calls give -1 before the story is loaded.
 
@@ -407,6 +442,10 @@ From `main.h`. Each name opens its own page.
 | [`hudSubtitleCount`](https://vicehook.com/api/c/hudSubtitleCount.html) | 0.14.0 | `int hudSubtitleCount()` |
 | [`hudNotice`](https://vicehook.com/api/c/hudNotice.html) | 0.14.0 | `int hudNotice(int kind, const char* text, float seconds)` |
 | [`hudNoticeClear`](https://vicehook.com/api/c/hudNoticeClear.html) | 0.14.0 | `void hudNoticeClear(int kind, int id)` |
+| [`hudTextCard`](https://vicehook.com/api/c/hudTextCard.html) | 0.33.0 | `int hudTextCard(const char* sender, const char* text, uint64_t picture, float seconds, int layer)` |
+| [`hudTextCardStatus`](https://vicehook.com/api/c/hudTextCardStatus.html) | 0.33.0 | `int hudTextCardStatus(int id)` |
+| [`hudTextCardOpened`](https://vicehook.com/api/c/hudTextCardOpened.html) | 0.33.0 | `BOOL hudTextCardOpened(int id)` |
+| [`hudTextCardClear`](https://vicehook.com/api/c/hudTextCardClear.html) | 0.33.0 | `void hudTextCardClear(int id)` |
 | [`hudPrompt`](https://vicehook.com/api/c/hudPrompt.html) | 0.14.0 | `int hudPrompt(const char* text)` |
 | [`hudPromptFor`](https://vicehook.com/api/c/hudPromptFor.html) | 0.16.0 | `int hudPromptFor(const char* text, uint32_t controlAction)` |
 | [`hudPromptPressed`](https://vicehook.com/api/c/hudPromptPressed.html) | 0.14.0 | `BOOL hudPromptPressed(int handle)` |
@@ -417,6 +456,7 @@ From `main.h`. Each name opens its own page.
 | [`textLabelGet`](https://vicehook.com/api/c/textLabelGet.html) | 0.16.0 | `int textLabelGet(uint32_t label, char* out, int cap)` |
 | [`phoneAppAdd`](https://vicehook.com/api/c/phoneAppAdd.html) | 0.10.0 | `BOOL phoneAppAdd(uint32_t id, uint64_t icon)` |
 | [`phoneAppRemove`](https://vicehook.com/api/c/phoneAppRemove.html) | 0.10.0 | `BOOL phoneAppRemove(uint32_t id)` |
+| [`phoneAppBadge`](https://vicehook.com/api/c/phoneAppBadge.html) | 0.33.0 | `BOOL phoneAppBadge(uint32_t id, BOOL on)` |
 | [`phoneAppShown`](https://vicehook.com/api/c/phoneAppShown.html) | 0.10.0 | `int phoneAppShown(uint32_t id)` |
 | [`phoneHomeApps`](https://vicehook.com/api/c/phoneHomeApps.html) | 0.26.0 | `int phoneHomeApps(uint32_t* out, int cap)` |
 | [`phoneHomeStatus`](https://vicehook.com/api/c/phoneHomeStatus.html) | 0.27.0 | `int phoneHomeStatus(uint32_t* ids, uint32_t* flags, int cap)` |

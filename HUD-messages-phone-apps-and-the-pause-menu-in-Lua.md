@@ -42,7 +42,7 @@ Since 0.14.0.
 | `vh.hud.pressed(id) -> bool` | Whether that prompt was pressed this frame. Ask in a `vh.on_frame` function. |
 | `vh.hud.choices(choices [, title]) -> id or nil` | Since 0.16.0. Up to 4 prompts at once: A (E on the keyboard), then B, X and Y. `title` shows above them as a hint, for a minute at most. |
 | `vh.hud.chosen(id) -> number or nil` | Since 0.16.0. The place in the list of the one pressed this frame. |
-| `vh.hud.clear(id, kind)` | Takes one down. `kind` is `"hint"`, `"subtitle"`, `"tip"`, `"toast"`, `"prompt"` or `"choices"`. |
+| `vh.hud.clear(id, kind)` | Takes one down: `kind` is `"hint"`, `"subtitle"`, `"tip"`, `"toast"`, `"prompt"`, `"choices"` or `"card"` (from `vh.phone.text`). |
 
 - A text is UTF-8, 1 to 255 bytes, with no line breaks or other control characters. Seconds are above 0 and at most 60. Anything else is an error.
 - Prompts and choices stay until you clear them. They go when the mod reloads, is turned off or fails. The other messages end by themselves.
@@ -134,6 +134,7 @@ end)
 |---|---|
 | `vh.phone_app_add(id, icon) -> bool` | Since 0.12.0. Adds a tile. `id` is a number no app of the game has. `icon` is the 64-bit key of a picture of the game's UI. |
 | `vh.phone_app_remove(id) -> bool` | Since 0.12.0. Takes your tile away. Since 0.31.0, false for one that isn't your mod's. |
+| `vh.phone_app_badge(id, on) -> bool` | Since 0.33.0. Turns the red dot on your own tile on or off, without adding the tile again. false for a tile that isn't your mod's. For your own, nil and `"needs a newer ViceHook"` without it. |
 | `vh.phone_app_shown(id) -> number or nil` | Since 0.12.0. How often the home screen has shown the tile. |
 | `vh.phone.show(layer) -> true, or nil and a reason` | Since 0.24.0. Puts one of your [layers](Draw-on-the-screen-from-a-Lua-mod#keep-a-panel-in-a-layer) on the phone's screen. |
 | `vh.phone.hide() -> bool` | Since 0.24.0. Gives the game's own screen back. false when your layer isn't on it. |
@@ -144,6 +145,7 @@ end)
 
 - There is room for 14 tiles from all mods together, since 0.29.2. It was 6 before. One more gives false. Since 0.32.0, every one does with `[phone] tiles=0` in [ViceHook.ini](ViceHook-ini-every-setting).
 - Tiles go when the mod reloads or is turned off.
+- The red dot stays until you change it, take the tile off or the mod reloads. An open phone gets it within a moment. Now and then it only shows the next time the phone opens. The dot has no number.
 - To give the tile your own icon, add a picture to the game's UI with vicerpf, or [swap a stock one](#swap-the-phones-icons-and-wallpaper).
 
 ### The screen
@@ -229,6 +231,7 @@ Messages and contacts:
 | `vh.phone.contacts() -> {{contact, sims, sim_count}, ...}` | Since 0.29.2. The contacts. `contact` is the joaat of a name, like `vh.joaat("brian")`. `sims` has the first 4 SIMs they are on. |
 | `vh.phone.sims() -> {{sim, lead, newest}, ...}` | Since 0.29.2. The SIMs, one for each character's phone. `lead` is the joaat of `"player_jason"` or `"player_lucia"`, or nil. |
 | `vh.phone.sim_threads(sim) -> {thread, ...}` | Since 0.29.2. The threads on that SIM's phone, newest first. |
+| `vh.phone.text(sender, text, options) -> id, or nil and a reason` | Since 0.33.0. The small card the game shows for a text message, with `sender` and `text` (1 to 255 bytes each). It is shown only: nothing goes in the game's messages, and nothing in the save. `options` may have `picture` (the name or key of a UI picture; a contact's own is what `PED::_0xDA5A36CE85898F68` returns for the character's hash), `seconds` (8 by default, up to 60) and `layer`. `layer` is a layer of the mod's own: when the player opens the phone while the card is up, it becomes the phone's screen, as with `vh.phone.show`. It comes off when the phone closes, when an item of the phone is chosen, and with `vh.hud.clear(id, "card")`. `vh.phone.hide()` is `false` for it. The event `phone_card` says the phone was opened on a card. The game shows its cards one after another and can hold one back, so an id is no promise that it was seen. |
 
 - They only read. No function writes a message or adds a contact.
 - They work on game build 1.0.2.1 only, and once the story is loaded. Before that, or on another build, the lists are empty.
@@ -269,6 +272,8 @@ vh.hotkey("F13", function()
   end)
 end)
 ```
+
+- A script's phone press may do nothing when nobody has touched the pad for a while. `vh.phone.is_open()` starts looking at its first call and is false until the phone was drawn. Call it once before the press and look again about a second later. If it's still false, ask the player to press a button on the pad and try again.
 
 ## Add a row to the pause menu
 
@@ -375,6 +380,7 @@ From the type stubs an editor reads. Each name opens its own page.
 |---|---|---|
 | [`vh.phone.show`](https://vicehook.com/api/lua/vh.phone.show.html) | `layer: integer` | `boolean` or nil, `string` or nil |
 | [`vh.phone.hide`](https://vicehook.com/api/lua/vh.phone.hide.html) |  | `boolean` |
+| [`vh.phone.text`](https://vicehook.com/api/lua/vh.phone.text.html) | `sender: string`, `text: string`, `options: {picture?: string\|integer, seconds?: number, layer?: integer}` or nil | `integer` or nil, `string` or nil |
 | [`vh.phone.is_open`](https://vicehook.com/api/lua/vh.phone.is_open.html) |  | `boolean` |
 | [`vh.phone.screen`](https://vicehook.com/api/lua/vh.phone.screen.html) |  | `{w: integer, h: integer}` |
 | [`vh.phone.home_apps`](https://vicehook.com/api/lua/vh.phone.home_apps.html) |  | `integer[]` or nil, `string` or nil |
@@ -402,6 +408,7 @@ From the type stubs an editor reads. Each name opens its own page.
 | [`vh.phone_app_add`](https://vicehook.com/api/lua/vh.phone_app_add.html) | `id`, `icon` | `boolean` |
 | [`vh.phone_app_remove`](https://vicehook.com/api/lua/vh.phone_app_remove.html) | `id` | `boolean` |
 | [`vh.phone_app_shown`](https://vicehook.com/api/lua/vh.phone_app_shown.html) | `id` | `integer` or nil |
+| [`vh.phone_app_badge`](https://vicehook.com/api/lua/vh.phone_app_badge.html) | `id`, `on` | `boolean` or nil, `string` or nil |
 | [`vh.hud.objective`](https://vicehook.com/api/lua/vh.hud.objective.html) | `text`, `seconds` | `boolean` |
 | [`vh.hud.objective_clear`](https://vicehook.com/api/lua/vh.hud.objective_clear.html) |  |  |
 | [`vh.hud.objective_text`](https://vicehook.com/api/lua/vh.hud.objective_text.html) |  | `string` |
@@ -413,7 +420,7 @@ From the type stubs an editor reads. Each name opens its own page.
 | [`vh.hud.pressed`](https://vicehook.com/api/lua/vh.hud.pressed.html) | `id` | `boolean` |
 | [`vh.hud.choices`](https://vicehook.com/api/lua/vh.hud.choices.html) | `choices: string[]`, `title: string` or nil | `integer` or nil |
 | [`vh.hud.chosen`](https://vicehook.com/api/lua/vh.hud.chosen.html) | `id` | `integer` or nil |
-| [`vh.hud.clear`](https://vicehook.com/api/lua/vh.hud.clear.html) | `id`, `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"` |  |
+| [`vh.hud.clear`](https://vicehook.com/api/lua/vh.hud.clear.html) | `id`, `kind: "hint"\|"subtitle"\|"tip"\|"toast"\|"prompt"\|"choices"\|"card"` |  |
 | [`vh.text_label`](https://vicehook.com/api/lua/vh.text_label.html) | `label`, `text` | `boolean` |
 | [`vh.text_label_clear`](https://vicehook.com/api/lua/vh.text_label_clear.html) | `label` |  |
 | [`vh.text_label_get`](https://vicehook.com/api/lua/vh.text_label_get.html) | `label` | `string` or nil |
